@@ -29,5 +29,13 @@
     <string name="hire_text_one">Lets build</string>
     <string name="hire_text_two">something great</string>
     <string name="hire_text_three"> Choose how you would like to start.</string>
-
+    <string name="hire_custom_text_one">Custom project</string>
+    <string name="hire_custom_text_two">Describe your idea and get a tailored proposal within 24 hours.</string>
+    <string name="hire_custom_text_three">Request a quote</string>
+    <string name="hire_service_text_one">Service package</string>
+    <string name="hire_service_text_two">Fixed price, fixed scope. Pick a package and start today.</string>
+    <string name="hire_service_text_three">From $600</string>
+    <string name="hire_call_text_one">Free consultation</string>
+    <string name="hire_call_text_two">30-minute video call to talk through your idea.</string>
+    <string name="hire_call_text_three">Book a call</string>
 </resources>

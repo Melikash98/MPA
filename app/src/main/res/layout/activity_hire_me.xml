@@ -123,17 +123,26 @@
             android:gravity="center_horizontal">
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="350dp"
-                android:layout_height="150dp"
+                android:layout_height="120dp"
                 android:background="@drawable/bg_status">
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="50dp"
                     android:layout_height="50dp"
                     android:id="@+id/icon_card_c"
-                    android:layout_margin="30dp"
+                    android:layout_margin="20dp"
                     android:background="@drawable/bg_custom_hire_option"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintStart_toStartOf="parent">
-
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:tint="@color/bg_color"
+                        android:src="@drawable/work"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        tools:ignore="UseAppTint" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
