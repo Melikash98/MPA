@@ -11,6 +11,8 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.melikash98.mpa.Models.NavigationCardModel;
+
 import java.util.List;
 
 public class HomeActivity extends AppCompatActivity {
@@ -18,7 +20,7 @@ public class HomeActivity extends AppCompatActivity {
     private AppCompatButton hireBtn, projectBtn;
     private RecyclerView navCard,projectRec;
     private List<NavigationCardModel> models;
-    private ContributionGraphView githubGraph;
+    //private ContributionGraphView githubGraph;
     private TextView githubTotal;
 
     @Override
