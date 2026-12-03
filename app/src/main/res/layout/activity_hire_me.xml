@@ -12,13 +12,28 @@
         android:layout_height="34dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        android:layout_margin="30dp"
+        android:layout_margin="40dp"
         android:background="@drawable/bg_status"
         android:id="@+id/back_hire_activity">
         <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="back"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:src="@drawable/back_icon"
+            android:tint="@color/white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
     </androidx.constraintlayout.widget.ConstraintLayout>
-
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="@id/back_hire_activity"
+        app:layout_constraintBottom_toBottomOf="@id/back_hire_activity"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:text="@string/hire_meli"
+        android:fontFamily="@font/subtittle_entry_font"
+        android:textFontWeight="800"
+        android:textColor="@color/white"/>
 </androidx.constraintlayout.widget.ConstraintLayout>
