@@ -5,6 +5,41 @@
     <color name="purple_700">#FF3700B3</color>
     <color name="teal_200">#FF03DAC5</color>
     <color name="teal_700">#FF018786</color>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="bg_color">#080B14</color>
+    <color name="portfolio_teal">#1FA88F</color>
+
+
+    <color name="background">#FBF5EA</color>
+    <color name="background_alt">#F5EDDD</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F7EFE0</color>
+    <color name="surface_high">#EBDFC9</color>
+    <color name="outline">#E8DCC6</color>
+    <color name="outline_strong">#DACBAE</color>
+    <color name="gold_light">#F7DDB0</color>
+    <color name="gold">#E0AC68</color>
+    <color name="gold_dark">#B3742F</color>
+    <color name="gold_deep">#7C4A17</color>
+    <color name="teal_light">#5BE3C8</color>
+    <color name="teal_dark">#1FA88F</color>
+    <color name="ic_launcher_background">#080B14</color>
+    <color name="white">#e0f0fe</color>
+    <color name="black">#000000</color>
+    <color name="red_medium">#871515</color>
+
+    // banner Back Color
+    <color name="bg_dark">#0B1020</color>
+    <color name="bg_dark_2">#1B2036</color>
+    <color name="gold_border">#B08D57</color>
+    <color name="text_muted">#B8BCC8</color>
+    <color name="green_dot">#2ED8A3</color>
+    <color name="badge_bg">#12342F</color>
+    <color name="outline_blue">#3B82F6</color>
+
+
+    <!-- Icon Circle Background Colors -->
+    <color name="gold_circle">#49391F</color>
+    <color name="teal_circle">#123F3C</color>
+    <color name="purple_circle">#342746</color>
+    <color name="blue_circle">#183552</color>
 </resources>
