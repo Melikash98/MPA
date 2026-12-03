@@ -9,6 +9,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.melikash98.mpa.Models.OnboardingPage;
 import com.melikash98.mpa.R;
 
 import java.util.List;
