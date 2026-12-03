@@ -26,4 +26,8 @@
     <string name="name_project">Hod Hod</string>
     <string name="des_project_item">Each code product has three licences. </string>
     <string name="app">Application</string>
+    <string name="hire_text_one">Lets build</string>
+    <string name="hire_text_two">something great</string>
+    <string name="hire_text_three"> Choose how you would like to start.</string>
+
 </resources>
