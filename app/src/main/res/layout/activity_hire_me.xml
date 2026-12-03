@@ -305,7 +305,7 @@
                     android:layout_height="50dp"
                     android:id="@+id/bg_icon_card_ca"
                     android:layout_margin="20dp"
-                    android:background="@drawable/bg_services_hire_option"
+                    android:background="@drawable/bg_meeting_hire_option"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintStart_toStartOf="parent">
                     <ImageView
