@@ -23,6 +23,8 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.Lifecycle;
 
+import com.melikash98.mpa.Class.SignatureImageView;
+
 public class SplashActivity extends AppCompatActivity {
     private static final long LOADING_DURATION_MS = 9 * 1000L;
     private static final long DOT_STEP_MS = 1000L;
