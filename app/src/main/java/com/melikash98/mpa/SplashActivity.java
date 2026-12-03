@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
+import android.view.ViewTreeObserver;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.widget.ImageView;
@@ -24,6 +25,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.Lifecycle;
 
+import com.google.android.gms.ads.MobileAds;
 import com.melikash98.mpa.Class.SignatureImageView;
 
 public class SplashActivity extends AppCompatActivity {
@@ -68,12 +70,22 @@ public class SplashActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        SplashScreen.installSplashScreen(this);
+        SplashScreen splash = SplashScreen.installSplashScreen(this);
+        splash.setOnExitAnimationListener(provider -> provider.remove());
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_splash);
         findID();
         selectDot(0);
+        final View root = findViewById(android.R.id.content);
+        root.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                root.getViewTreeObserver().removeOnPreDrawListener(this);
+                startAllAnimations();
+                return true;
+            }
+        });
         handler.postDelayed(dotsRunnable, DOT_STEP_MS);
         logoImg.setVisibility(View.VISIBLE);
         logoImg.startAnimation(fade);
@@ -106,7 +118,18 @@ public class SplashActivity extends AppCompatActivity {
             goToIntro();
         }
     }
+    private void startAllAnimations() {
+        handler.postDelayed(dotsRunnable, DOT_STEP_MS);
+        handler.postDelayed(finishLoadingRunnable, LOADING_DURATION_MS);
 
+        logoImg.setVisibility(View.VISIBLE);
+        startStarsAnimation();
+        textImg.setVisibility(View.VISIBLE);
+        textImg.startWritingAnimation();
+        startTextAnimation();
+
+        new Thread(() -> MobileAds.initialize(getApplicationContext())).start();
+    }
     private void goToIntro() {
         if (navigationStarted || isFinishing() || isDestroyed()) return;
         if (!getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED)) {

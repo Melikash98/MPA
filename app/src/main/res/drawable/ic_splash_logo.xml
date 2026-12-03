@@ -1,0 +1,6 @@
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/img_avatar_ms_dark"
+    android:insetLeft="64dp"
+    android:insetTop="64dp"
+    android:insetRight="64dp"
+    android:insetBottom="64dp" />

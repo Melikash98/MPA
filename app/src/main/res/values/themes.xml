@@ -15,10 +15,14 @@
     </style>
     <style name="Theme.MPA.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/bg_dark</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_empty</item>
-        <item name="windowSplashScreenIconBackgroundColor">@color/bg_dark</item>
-        <item name="postSplashScreenTheme">@style/Theme.MPA</item>
-        <!-- برای اندروید زیر ۱۲ -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.MPA.AfterSplash</item>
+        <item name="android:windowBackground">@drawable/splash_window_bg</item>
+    </style>
+
+    <style name="Theme.MPA.AfterSplash" parent="Theme.MPA">
         <item name="android:windowBackground">@color/bg_dark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 </resources>
