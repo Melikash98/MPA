@@ -14,6 +14,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.melikash98.mpa.Adapter.NavigationCardAdapter;
 import com.melikash98.mpa.GitHub.ContributionGraphView;
 import com.melikash98.mpa.Models.NavigationCardModel;
 
