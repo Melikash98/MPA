@@ -34,7 +34,7 @@ public class HomeActivity extends AppCompatActivity {
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_home);
         findID();
-        loadGithubContributions();
+        //loadGithubContributions();
         setupNavigationRecycler();
         hireBtn.setOnClickListener(new View.OnClickListener() {
             @Override
