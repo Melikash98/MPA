@@ -14,6 +14,8 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.melikash98.morphnavbar.MorphNavBar;
+import com.melikash98.morphnavbar.MorphNavTabItem;
 import com.melikash98.mpa.Adapter.NavigationCardAdapter;
 import com.melikash98.mpa.GitHub.ContributionGraphView;
 import com.melikash98.mpa.Models.NavigationCardModel;
@@ -26,8 +28,7 @@ public class HomeActivity extends AppCompatActivity {
     private AppCompatButton hireBtn, projectBtn;
     private RecyclerView navCard,projectRec;
     private List<NavigationCardModel> models;
-    private ContributionGraphView githubGraph;
-    private TextView githubTotal;
+    private MorphNavBar navBar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,6 +38,7 @@ public class HomeActivity extends AppCompatActivity {
         findID();
         //loadGithubContributions();
         setupNavigationRecycler();
+        setUpNavigationBottom();
         hireBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -58,6 +60,42 @@ public class HomeActivity extends AppCompatActivity {
                 finish();
             }
         });
+    }
+    private void setUpNavigationBottom(){
+        navBar.setTabs(
+                new MorphNavTabItem.Model("Home",    R.drawable.home_icon),
+                new MorphNavTabItem.Model("Projects",  R.drawable.projects),
+                new MorphNavTabItem.Model("Videos",   R.drawable.study),
+                new MorphNavTabItem.Model("ChatGpt", R.drawable.gpt),
+                new MorphNavTabItem.Model("About", R.drawable.me)
+        );
+        navBar.setOnTabSelectedListener((index, item) -> {
+
+            switch (index) {
+
+                case 0:
+                    startActivity(new Intent(HomeActivity.this,HomeActivity.class));
+                    break;
+
+                case 1:
+                    startActivity(new Intent(HomeActivity.this,ProjectsLibActivity.class));
+                    break;
+
+                case 2:
+                    startActivity(new Intent(HomeActivity.this,StudyMainActivity.class));
+                    break;
+
+                case 3:
+                    startActivity(new Intent(HomeActivity.this,GPTActivity.class));
+                    break;
+
+                case 4:
+                    startActivity(new Intent(HomeActivity.this,MeActivity.class));
+                    break;
+            }
+
+        });
+        navBar.show(0);
     }
     private void setupNavigationRecycler() {
         navCard.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
@@ -113,9 +151,8 @@ public class HomeActivity extends AppCompatActivity {
         hireBtn = findViewById(R.id.hire_btn);
         projectBtn = findViewById(R.id.work_btn);
         navCard = findViewById(R.id.navigation_card_rec);
+        navBar= findViewById(R.id.homeNav);
         projectMBtn = findViewById(R.id.go_to_project_btn);
         projectRec = findViewById(R.id.new_project_rec);
-        githubGraph = findViewById(R.id.github_contribution_graph);
-        githubTotal = findViewById(R.id.github_contribution_total);
     }
 }

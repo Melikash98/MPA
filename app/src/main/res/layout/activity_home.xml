@@ -332,144 +332,12 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/section_sex"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        app:layout_constraintTop_toBottomOf="@id/section_three"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/github_contribution_card"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_github_card"
-            android:padding="16dp"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
-
-            <ImageView
-                android:id="@+id/github_icon"
-                android:layout_width="23dp"
-                android:layout_height="23dp"
-                android:src="@drawable/github"
-                android:scaleType="fitCenter"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"/>
-            <TextView
-                android:id="@+id/github_contribution_title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="GitHub Contributions"
-                android:textColor="@color/white"
-                android:textSize="16sp"
-                android:fontFamily="@font/tittle_font"
-                app:layout_constraintStart_toEndOf="@id/github_icon"
-                app:layout_constraintTop_toTopOf="@id/github_icon"
-                app:layout_constraintBottom_toBottomOf="@id/github_icon" />
-            <TextView
-                android:id="@+id/github_contribution_total"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Loading contributions..."
-                android:textColor="@color/gray"
-                android:textSize="12sp"
-                android:fontFamily="@font/body_entry_font"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/github_contribution_title"/>
-
-            <HorizontalScrollView
-                android:id="@+id/github_graph_scroll"
-                android:layout_width="0dp"
-                android:layout_height="112dp"
-                android:layout_marginTop="14dp"
-                android:fillViewport="false"
-                android:scrollbars="none"
-                android:overScrollMode="never"
-                app:layout_constraintTop_toBottomOf="@id/github_contribution_total"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent">
-
-                <com.melikash98.mpa.GitHub.ContributionGraphView
-                    android:id="@+id/github_contribution_graph"
-                    android:layout_width="wrap_content"
-                    android:layout_height="112dp" />
-
-            </HorizontalScrollView>
-
-            <LinearLayout
-                android:id="@+id/github_graph_legend"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                app:layout_constraintTop_toBottomOf="@id/github_graph_scroll"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Less"
-                    android:textColor="@color/gray"
-                    android:textSize="10sp"/>
-
-                <View
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginStart="5dp"
-                    android:background="#161B22"/>
-
-                <View
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginStart="3dp"
-                    android:background="#0E4429"/>
-
-                <View
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginStart="3dp"
-                    android:background="#006D32"/>
-
-                <View
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginStart="3dp"
-                    android:background="#26A641"/>
-
-                <View
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:layout_marginStart="3dp"
-                    android:background="#39D353"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:text="More"
-                    android:textColor="@color/gray"
-                    android:textSize="10sp"/>
-
-            </LinearLayout>
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/section_sex"
-        android:layout_marginTop="10dp"
+        app:layout_constraintTop_toBottomOf="@id/section_three"
+        android:layout_marginTop="30dp"
         android:id="@+id/section_four"
         android:paddingStart="20dp"
         android:paddingEnd="20dp">
@@ -553,4 +421,36 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/section_five"
         android:layout_margin="10dp"/>
+
+    <com.melikash98.morphnavbar.MorphNavBar
+        android:id="@+id/homeNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="12dp"
+        app:lbv_barColor="@color/bg_dark_2"
+        app:lbv_shadowColor="#66000000"
+        app:lbv_selectedColor="@color/gold"
+        app:lbv_unselectedColor="@color/teal_dark"
+        app:lbv_activeIconColor="@color/bg_color"
+        app:lbv_inactiveIconColor="@color/text_muted"
+        app:lbv_barRadius="28dp"
+        app:lbv_barHeight="82dp"
+        app:lbv_barSideMargin="0dp"
+        app:lbv_barBottomMargin="0dp"
+        app:lbv_itemIconSize="25dp"
+        app:lbv_shadowBlur="14dp"
+        app:lbv_shadowDy="4dp"
+        app:lbv_animationDuration="480"
+        app:lbv_showLabels="true"
+        app:lbv_showLabelOnlyOnSelected="true"
+        app:lbv_labelTextSize="11sp"
+        app:lbv_labelFontFamily="sans-serif-medium"
+        app:lbv_badgeBackgroundColor="@color/red_medium"
+        app:lbv_badgeTextColor="@color/white"
+        app:lbv_badgeTextSize="10sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>
