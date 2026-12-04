@@ -5,27 +5,30 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".HireMeActivity"
-    android:background="@color/bg_color">
+    android:background="@color/bg_color"
+    tools:context=".HireMeActivity">
+
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/back_hire_activity"
         android:layout_width="34dp"
         android:layout_height="34dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
         android:layout_margin="40dp"
         android:background="@drawable/bg_status"
-        android:id="@+id/back_hire_activity">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
         <ImageView
             android:layout_width="14dp"
             android:layout_height="14dp"
             android:src="@drawable/back_icon"
             android:tint="@color/white"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
             tools:ignore="UseAppTint" />
     </androidx.constraintlayout.widget.ConstraintLayout>
+
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="300dp"
@@ -33,357 +36,649 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
     <TextView
         android:id="@+id/name_page"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toTopOf="@id/back_hire_activity"
-        app:layout_constraintBottom_toBottomOf="@id/back_hire_activity"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:text="@string/hire_meli"
-        android:textSize="20sp"
         android:fontFamily="@font/tittle_font"
+        android:text="@string/hire_meli"
+        android:textColor="@color/white"
         android:textFontWeight="800"
-        android:textColor="@color/white"/>
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/hire_section_one"
-        android:layout_width="wrap_content"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toBottomOf="@id/back_hire_activity"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/back_hire_activity" />
+
+    <ScrollView
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="@id/back_hire_activity"
-        app:layout_constraintTop_toBottomOf="@id/back_hire_activity"
-        android:layout_marginTop="30dp">
-       <LinearLayout
-           android:layout_width="wrap_content"
-           android:layout_height="wrap_content"
-           android:orientation="vertical"
-           app:layout_constraintStart_toStartOf="parent"
-           app:layout_constraintTop_toTopOf="parent"
-           app:layout_constraintBottom_toBottomOf="parent"
-           app:layout_constraintEnd_toEndOf="parent">
-           <TextView
-               android:layout_width="wrap_content"
-               android:layout_height="wrap_content"
-               app:layout_constraintStart_toStartOf="parent"
-               app:layout_constraintTop_toTopOf="parent"
-               android:layout_marginStart="10dp"
-               android:text="@string/hire_text_one"
-               android:fontFamily="@font/tittle_font"
-               android:textFontWeight="600"
-               android:textColor="@color/white"
-               android:textSize="24sp"/>
-           <TextView
-               android:layout_marginTop="2dp"
-               android:layout_width="wrap_content"
-               android:layout_height="wrap_content"
-               app:layout_constraintStart_toStartOf="parent"
-               app:layout_constraintTop_toTopOf="parent"
-               android:layout_marginStart="10dp"
-               android:text="@string/hire_text_two"
-               android:textDirection="ltr"
-               android:textAlignment="gravity"
-               android:textStyle="italic"
-               android:layout_marginRight="10dp"
-               android:paddingLeft="10dp"
-               android:fontFamily="@font/tittle_font"
-               android:textFontWeight="600"
-               android:textColor="@color/gold_dark"
-               android:textSize="26sp"/>
-           <TextView
-               android:layout_width="wrap_content"
-               android:layout_height="wrap_content"
-               app:layout_constraintStart_toStartOf="parent"
-               app:layout_constraintTop_toTopOf="parent"
-               android:text="@string/hire_text_three"
-               android:textDirection="ltr"
-               android:alpha="0.4"
-               android:textAlignment="gravity"
-               android:textStyle="italic"
-               android:layout_marginTop="2dp"
-               android:paddingLeft="10dp"
-               android:fontFamily="@font/body_entry_font"
-               android:textFontWeight="600"
-               android:textColor="@color/gray"
-               android:textSize="14sp"/>
-       </LinearLayout>
-    </androidx.constraintlayout.widget.ConstraintLayout>
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="@id/hire_section_one"
-        app:layout_constraintTop_toBottomOf="@id/hire_section_one"
-        android:layout_marginTop="20dp"
-        android:id="@+id/hire_section_two">
+        android:layout_marginTop="30dp"
+        android:paddingLeft="20dp"
+        android:paddingBottom="80dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/back_hire_activity">
+
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:gravity="center_horizontal"
-            android:orientation="vertical">
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="350dp"
-                android:layout_height="120dp"
-                android:background="@drawable/bg_status">
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:id="@+id/bg_icon_card_c"
-                    android:layout_margin="20dp"
-                    android:background="@drawable/bg_custom_hire_option"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintStart_toStartOf="parent">
-                    <ImageView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:tint="@color/bg_color"
-                        android:src="@drawable/work"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        tools:ignore="UseAppTint" />
+            android:orientation="vertical"
+            android:paddingBottom="80dp">
 
-                </androidx.constraintlayout.widget.ConstraintLayout>
-                <LinearLayout
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingBottom="80dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/hire_section_one"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:layout_constraintStart_toEndOf="@id/bg_icon_card_c"
-                    app:layout_constraintTop_toTopOf="@id/bg_icon_card_c"
-                    android:orientation="vertical">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/hire_custom_text_one"
-                        android:textAlignment="center"
-                        android:textColor="@color/white"
-                        android:textSize="18sp"
-                        android:layout_marginStart="15dp"
-                        android:fontFamily="@font/tittle_font"
-                        android:textFontWeight="800"/>
-                    <TextView
-                        android:layout_width="250dp"
-                        android:layout_height="wrap_content"
-                        android:text="@string/hire_custom_text_two"
-                        android:alpha="0.4"
-                        android:layout_marginTop="3dp"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="12sp"
-                        android:textDirection="ltr"
-                        android:textAllCaps="false"
-                        android:layout_gravity="start"
-                        android:gravity="start"
-                        app:layout_constraintStart_toEndOf="@id/bg_icon_card_c"
-                        app:layout_constraintTop_toTopOf="@id/bg_icon_card_c"
-                        android:layout_marginStart="15dp"
-                        android:fontFamily="@font/body_entry_font"
-                        android:textFontWeight="500"/>
-                   <RelativeLayout
-                       android:id="@+id/customBtn"
-                       android:layout_width="160dp"
-                       android:layout_height="wrap_content"
-                       android:layout_marginTop="7dp">
-                       <TextView
-                           android:layout_width="wrap_content"
-                           android:layout_height="wrap_content"
-                           android:text="@string/hire_custom_text_three"
-                           android:textAlignment="center"
-                           android:textColor="@color/gold"
-                           android:textSize="14sp"
-                           android:layout_marginStart="15dp"
-                           android:fontFamily="@font/subtittle_entry_font"
-                           android:textFontWeight="800"/>
-                       <ImageView
-                           android:layout_width="14dp"
-                           android:layout_height="14dp"
-                           android:src="@drawable/arrow_right"
-                           android:tint="@color/gold"
-                           android:layout_marginStart="10dp"
-                           tools:ignore="UseAppTint"
-                           android:layout_marginTop="8dp"
-                           android:layout_marginLeft="10dp"
-                           android:layout_alignParentRight="true"/>
-                   </RelativeLayout>
-                </LinearLayout>
-            </androidx.constraintlayout.widget.ConstraintLayout>
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="350dp"
-                android:layout_height="120dp"
-                android:layout_marginTop="20dp"
-                android:background="@drawable/bg_status">
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:id="@+id/bg_icon_card_s"
-                    android:layout_margin="20dp"
-                    android:background="@drawable/bg_services_hire_option"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintStart_toStartOf="parent">
-                    <ImageView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:tint="@color/bg_color"
-                        android:src="@drawable/service_icon"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        tools:ignore="UseAppTint" />
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
 
-                </androidx.constraintlayout.widget.ConstraintLayout>
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintStart_toEndOf="@id/bg_icon_card_s"
-                    app:layout_constraintTop_toTopOf="@id/bg_icon_card_s"
-                    android:orientation="vertical">
-                    <TextView
+                    <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/hire_service_text_one"
-                        android:textAlignment="center"
-                        android:textColor="@color/white"
-                        android:textSize="18sp"
-                        android:layout_marginStart="15dp"
-                        android:fontFamily="@font/tittle_font"
-                        android:textFontWeight="800"/>
-                    <TextView
-                        android:layout_width="250dp"
-                        android:layout_height="wrap_content"
-                        android:text="@string/hire_service_text_two"
-                        android:alpha="0.4"
-                        android:layout_marginTop="3dp"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="12sp"
-                        android:textDirection="ltr"
-                        android:textAllCaps="false"
-                        android:layout_gravity="start"
-                        android:gravity="start"
-                        app:layout_constraintStart_toEndOf="@id/bg_icon_card_c"
-                        app:layout_constraintTop_toTopOf="@id/bg_icon_card_c"
-                        android:layout_marginStart="15dp"
-                        android:fontFamily="@font/body_entry_font"
-                        android:textFontWeight="500"/>
-                    <RelativeLayout
-                        android:id="@+id/servicesHBtn"
-                        android:layout_width="100dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="7dp">
+                        android:orientation="vertical"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/hire_service_text_three"
-                            android:textAlignment="center"
-                            android:textColor="@color/gold"
-                            android:textSize="14sp"
-                            android:layout_marginStart="15dp"
-                            android:fontFamily="@font/subtittle_entry_font"
-                            android:textFontWeight="800"/>
-                        <ImageView
-                            android:layout_width="14dp"
-                            android:layout_height="14dp"
-                            android:src="@drawable/arrow_right"
-                            android:tint="@color/gold"
                             android:layout_marginStart="10dp"
-                            tools:ignore="UseAppTint"
-                            android:layout_marginTop="5dp"
-                            android:layout_marginLeft="10dp"
-                            android:layout_alignParentRight="true"/>
-                    </RelativeLayout>
-                </LinearLayout>
-            </androidx.constraintlayout.widget.ConstraintLayout>
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="350dp"
-                android:layout_height="120dp"
-                android:layout_marginTop="20dp"
-                android:background="@drawable/bg_status">
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:id="@+id/bg_icon_card_ca"
-                    android:layout_margin="20dp"
-                    android:background="@drawable/bg_meeting_hire_option"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintStart_toStartOf="parent">
-                    <ImageView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:tint="@color/bg_color"
-                        android:src="@drawable/"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        tools:ignore="UseAppTint" />
+                            android:fontFamily="@font/tittle_font"
+                            android:text="@string/hire_text_one"
+                            android:textColor="@color/white"
+                            android:textFontWeight="600"
+                            android:textSize="24sp"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
 
-                </androidx.constraintlayout.widget.ConstraintLayout>
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintStart_toEndOf="@id/bg_icon_card_ca"
-                    app:layout_constraintTop_toTopOf="@id/bg_icon_card_ca"
-                    android:orientation="vertical">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/hire_call_text_one"
-                        android:textAlignment="center"
-                        android:textColor="@color/white"
-                        android:textSize="18sp"
-                        android:layout_marginStart="15dp"
-                        android:fontFamily="@font/tittle_font"
-                        android:textFontWeight="800"/>
-                    <TextView
-                        android:layout_width="250dp"
-                        android:layout_height="wrap_content"
-                        android:text="@string/hire_call_text_two"
-                        android:alpha="0.4"
-                        android:layout_marginTop="3dp"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="12sp"
-                        android:textDirection="ltr"
-                        android:textAllCaps="false"
-                        android:layout_gravity="start"
-                        android:gravity="start"
-                        app:layout_constraintStart_toEndOf="@id/bg_icon_card_c"
-                        app:layout_constraintTop_toTopOf="@id/bg_icon_card_c"
-                        android:layout_marginStart="15dp"
-                        android:fontFamily="@font/body_entry_font"
-                        android:textFontWeight="500"/>
-                    <RelativeLayout
-                        android:id="@+id/callBookBtn"
-                        android:layout_width="120dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="7dp">
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/hire_call_text_three"
-                            android:textAlignment="center"
-                            android:textColor="@color/gold"
-                            android:textSize="14sp"
-                            android:layout_marginStart="15dp"
-                            android:fontFamily="@font/subtittle_entry_font"
-                            android:textFontWeight="800"/>
-                        <ImageView
-                            android:layout_width="14dp"
-                            android:layout_height="14dp"
-                            android:src="@drawable/arrow_right"
-                            android:tint="@color/gold"
                             android:layout_marginStart="10dp"
-                            tools:ignore="UseAppTint"
-                            android:layout_marginTop="5dp"
-                            android:layout_marginLeft="10dp"
-                            android:layout_alignParentRight="true"/>
-                    </RelativeLayout>
-                </LinearLayout>
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                            android:layout_marginTop="2dp"
+                            android:layout_marginRight="10dp"
+                            android:fontFamily="@font/tittle_font"
+                            android:paddingLeft="10dp"
+                            android:text="@string/hire_text_two"
+                            android:textAlignment="gravity"
+                            android:textColor="@color/gold_dark"
+                            android:textDirection="ltr"
+                            android:textFontWeight="600"
+                            android:textSize="26sp"
+                            android:textStyle="italic"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
 
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:alpha="0.4"
+                            android:fontFamily="@font/body_entry_font"
+                            android:paddingLeft="10dp"
+                            android:text="@string/hire_text_three"
+                            android:textAlignment="gravity"
+                            android:textColor="@color/gray"
+                            android:textDirection="ltr"
+                            android:textFontWeight="600"
+                            android:textSize="14sp"
+                            android:textStyle="italic"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/hire_section_two"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    app:layout_constraintStart_toStartOf="@id/hire_section_one"
+                    app:layout_constraintTop_toBottomOf="@id/hire_section_one">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="360dp"
+                            android:layout_height="120dp"
+                            android:background="@drawable/bg_status">
+
+                            <androidx.constraintlayout.widget.ConstraintLayout
+                                android:id="@+id/bg_icon_card_c"
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_margin="20dp"
+                                android:background="@drawable/bg_custom_hire_option"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent">
+
+                                <ImageView
+                                    android:layout_width="28dp"
+                                    android:layout_height="28dp"
+                                    android:src="@drawable/work"
+                                    android:tint="@color/bg_color"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintEnd_toEndOf="parent"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent"
+                                    tools:ignore="UseAppTint" />
+
+                            </androidx.constraintlayout.widget.ConstraintLayout>
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                app:layout_constraintStart_toEndOf="@id/bg_icon_card_c"
+                                app:layout_constraintTop_toTopOf="@id/bg_icon_card_c">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="15dp"
+                                    android:fontFamily="@font/tittle_font"
+                                    android:text="@string/hire_custom_text_one"
+                                    android:textAlignment="center"
+                                    android:textColor="@color/white"
+                                    android:textFontWeight="800"
+                                    android:textSize="18sp" />
+
+                                <TextView
+                                    android:layout_width="250dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="start"
+                                    android:layout_marginStart="15dp"
+                                    android:layout_marginTop="3dp"
+                                    android:alpha="0.4"
+                                    android:fontFamily="@font/body_entry_font"
+                                    android:gravity="start"
+                                    android:text="@string/hire_custom_text_two"
+                                    android:textAlignment="textStart"
+                                    android:textAllCaps="false"
+                                    android:textColor="@color/gray"
+                                    android:textDirection="ltr"
+                                    android:textFontWeight="500"
+                                    android:textSize="12sp"
+                                    app:layout_constraintStart_toEndOf="@id/bg_icon_card_c"
+                                    app:layout_constraintTop_toTopOf="@id/bg_icon_card_c" />
+
+                                <RelativeLayout
+                                    android:id="@+id/customBtn"
+                                    android:layout_width="160dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="7dp">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="15dp"
+                                        android:fontFamily="@font/subtittle_entry_font"
+                                        android:text="@string/hire_custom_text_three"
+                                        android:textAlignment="center"
+                                        android:textColor="@color/gold"
+                                        android:textFontWeight="800"
+                                        android:textSize="14sp" />
+
+                                    <ImageView
+                                        android:layout_width="14dp"
+                                        android:layout_height="14dp"
+                                        android:layout_alignParentRight="true"
+                                        android:layout_marginStart="10dp"
+                                        android:layout_marginLeft="10dp"
+                                        android:layout_marginTop="8dp"
+                                        android:src="@drawable/arrow_right"
+                                        android:tint="@color/gold"
+                                        tools:ignore="UseAppTint" />
+                                </RelativeLayout>
+                            </LinearLayout>
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="360dp"
+                            android:layout_height="120dp"
+                            android:layout_marginTop="20dp"
+                            android:background="@drawable/bg_status">
+
+                            <androidx.constraintlayout.widget.ConstraintLayout
+                                android:id="@+id/bg_icon_card_s"
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_margin="20dp"
+                                android:background="@drawable/bg_services_hire_option"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent">
+
+                                <ImageView
+                                    android:layout_width="28dp"
+                                    android:layout_height="28dp"
+                                    android:src="@drawable/service_icon"
+                                    android:tint="@color/bg_color"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintEnd_toEndOf="parent"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent"
+                                    tools:ignore="UseAppTint" />
+
+                            </androidx.constraintlayout.widget.ConstraintLayout>
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                app:layout_constraintStart_toEndOf="@id/bg_icon_card_s"
+                                app:layout_constraintTop_toTopOf="@id/bg_icon_card_s">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="15dp"
+                                    android:fontFamily="@font/tittle_font"
+                                    android:text="@string/hire_service_text_one"
+                                    android:textAlignment="center"
+                                    android:textColor="@color/white"
+                                    android:textFontWeight="800"
+                                    android:textSize="18sp" />
+
+                                <TextView
+                                    android:layout_width="250dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="start"
+                                    android:layout_marginStart="15dp"
+                                    android:layout_marginTop="3dp"
+                                    android:alpha="0.4"
+                                    android:fontFamily="@font/body_entry_font"
+                                    android:gravity="start"
+                                    android:text="@string/hire_service_text_two"
+                                    android:textAlignment="textStart"
+                                    android:textAllCaps="false"
+                                    android:textColor="@color/gray"
+                                    android:textDirection="ltr"
+                                    android:textFontWeight="500"
+                                    android:textSize="12sp"
+                                    app:layout_constraintStart_toEndOf="@id/bg_icon_card_c"
+                                    app:layout_constraintTop_toTopOf="@id/bg_icon_card_c" />
+
+                                <RelativeLayout
+                                    android:id="@+id/servicesHBtn"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="7dp">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="15dp"
+                                        android:fontFamily="@font/subtittle_entry_font"
+                                        android:text="@string/hire_service_text_three"
+                                        android:textAlignment="center"
+                                        android:textColor="@color/gold"
+                                        android:textFontWeight="800"
+                                        android:textSize="14sp" />
+
+                                    <ImageView
+                                        android:layout_width="14dp"
+                                        android:layout_height="14dp"
+                                        android:layout_alignParentRight="true"
+                                        android:layout_marginStart="10dp"
+                                        android:layout_marginLeft="10dp"
+                                        android:layout_marginTop="5dp"
+                                        android:src="@drawable/arrow_right"
+                                        android:tint="@color/gold"
+                                        tools:ignore="UseAppTint" />
+                                </RelativeLayout>
+                            </LinearLayout>
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="360dp"
+                            android:layout_height="120dp"
+                            android:layout_marginTop="20dp"
+                            android:background="@drawable/bg_status">
+
+                            <androidx.constraintlayout.widget.ConstraintLayout
+                                android:id="@+id/bg_icon_card_ca"
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_margin="20dp"
+                                android:background="@drawable/bg_meeting_hire_option"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent">
+
+                                <ImageView
+                                    android:layout_width="28dp"
+                                    android:layout_height="28dp"
+                                    android:src="@drawable/call_meet"
+                                    android:tint="@color/bg_color"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintEnd_toEndOf="parent"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent"
+                                    tools:ignore="UseAppTint" />
+
+                            </androidx.constraintlayout.widget.ConstraintLayout>
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                app:layout_constraintStart_toEndOf="@id/bg_icon_card_ca"
+                                app:layout_constraintTop_toTopOf="@id/bg_icon_card_ca">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="15dp"
+                                    android:fontFamily="@font/tittle_font"
+                                    android:text="@string/hire_call_text_one"
+                                    android:textAlignment="center"
+                                    android:textColor="@color/white"
+                                    android:textFontWeight="800"
+                                    android:textSize="18sp" />
+
+                                <TextView
+                                    android:layout_width="250dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="start"
+                                    android:layout_marginStart="15dp"
+                                    android:layout_marginTop="3dp"
+                                    android:alpha="0.4"
+                                    android:fontFamily="@font/body_entry_font"
+                                    android:gravity="start"
+                                    android:text="@string/hire_call_text_two"
+                                    android:textAlignment="textStart"
+                                    android:textAllCaps="false"
+                                    android:textColor="@color/gray"
+                                    android:textDirection="ltr"
+                                    android:textFontWeight="500"
+                                    android:textSize="12sp"
+                                    app:layout_constraintStart_toEndOf="@id/bg_icon_card_c"
+                                    app:layout_constraintTop_toTopOf="@id/bg_icon_card_c" />
+
+                                <RelativeLayout
+                                    android:id="@+id/callBookBtn"
+                                    android:layout_width="120dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="7dp">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="15dp"
+                                        android:fontFamily="@font/subtittle_entry_font"
+                                        android:text="@string/hire_call_text_three"
+                                        android:textAlignment="center"
+                                        android:textColor="@color/gold"
+                                        android:textFontWeight="800"
+                                        android:textSize="14sp" />
+
+                                    <ImageView
+                                        android:layout_width="14dp"
+                                        android:layout_height="14dp"
+                                        android:layout_alignParentRight="true"
+                                        android:layout_marginStart="10dp"
+                                        android:layout_marginLeft="10dp"
+                                        android:layout_marginTop="5dp"
+                                        android:src="@drawable/arrow_right"
+                                        android:tint="@color/gold"
+                                        tools:ignore="UseAppTint" />
+                                </RelativeLayout>
+                            </LinearLayout>
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    </LinearLayout>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/hire_section_three"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:padding="5dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/hire_section_two">
+
+                    <TextView
+                        android:id="@+id/howText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/tittle_font"
+                        android:text="@string/hire_how_txt"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textFontWeight="800"
+                        android:textSize="18sp" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/bg_img_one"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="20dp"
+                        android:background="@drawable/bg_status"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/howText">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/request"
+                            android:tint="@color/gold_light"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            tools:ignore="UseAppTint" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <TextView
+                        android:id="@+id/t_one"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:alpha="0.4"
+                        android:fontFamily="@font/subtittle_entry_font"
+                        android:text="@string/t_one"
+                        android:textColor="@color/white"
+                        android:textFontWeight="600"
+                        app:layout_constraintEnd_toEndOf="@id/bg_img_one"
+                        app:layout_constraintStart_toStartOf="@id/bg_img_one"
+                        app:layout_constraintTop_toBottomOf="@id/bg_img_one" />
+
+                    <View
+                        android:id="@+id/line_one"
+                        android:layout_width="50dp"
+                        android:layout_height="23dp"
+                        android:layout_marginStart="3dp"
+                        android:layout_marginEnd="3dp"
+                        android:alpha="0.4"
+                        android:background="@drawable/line_hire"
+                        app:layout_constraintBottom_toBottomOf="@+id/bg_img_one"
+                        app:layout_constraintStart_toEndOf="@+id/bg_img_one"
+                        app:layout_constraintTop_toTopOf="@+id/bg_img_one" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/bg_img_two"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:background="@drawable/bg_status"
+                        app:layout_constraintBottom_toBottomOf="@id/bg_img_one"
+                        app:layout_constraintStart_toEndOf="@id/line_one"
+                        app:layout_constraintTop_toTopOf="@id/bg_img_one">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/proposal"
+                            android:tint="@color/gold_light"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            tools:ignore="UseAppTint" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <TextView
+                        android:id="@+id/t_two"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:alpha="0.4"
+                        android:fontFamily="@font/subtittle_entry_font"
+                        android:text="@string/t_two"
+                        android:textColor="@color/white"
+                        android:textFontWeight="600"
+                        app:layout_constraintEnd_toEndOf="@id/bg_img_two"
+                        app:layout_constraintStart_toStartOf="@id/bg_img_two"
+                        app:layout_constraintTop_toBottomOf="@id/bg_img_two" />
+
+                    <View
+                        android:id="@+id/line_two"
+                        android:layout_width="50dp"
+                        android:layout_height="23dp"
+                        android:layout_marginStart="3dp"
+                        android:layout_marginEnd="3dp"
+                        android:alpha="0.4"
+                        android:background="@drawable/line_hire"
+                        app:layout_constraintBottom_toBottomOf="@+id/bg_img_two"
+                        app:layout_constraintStart_toEndOf="@+id/bg_img_two"
+                        app:layout_constraintTop_toTopOf="@+id/bg_img_two" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/bg_img_three"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:background="@drawable/bg_status"
+                        app:layout_constraintBottom_toBottomOf="@id/bg_img_one"
+                        app:layout_constraintStart_toEndOf="@id/line_two"
+                        app:layout_constraintTop_toTopOf="@id/bg_img_one">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/sign"
+                            android:tint="@color/gold_light"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            tools:ignore="UseAppTint" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <TextView
+                        android:id="@+id/t_three"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:alpha="0.4"
+                        android:fontFamily="@font/subtittle_entry_font"
+                        android:text="@string/t_three"
+                        android:textColor="@color/white"
+                        android:textFontWeight="600"
+                        app:layout_constraintEnd_toEndOf="@id/bg_img_three"
+                        app:layout_constraintStart_toStartOf="@id/bg_img_three"
+                        app:layout_constraintTop_toBottomOf="@id/bg_img_three" />
+
+                    <View
+                        android:id="@+id/line_three"
+                        android:layout_width="50dp"
+                        android:layout_height="23dp"
+                        android:layout_marginStart="3dp"
+                        android:layout_marginEnd="3dp"
+                        android:alpha="0.4"
+                        android:background="@drawable/line_hire"
+                        app:layout_constraintBottom_toBottomOf="@+id/bg_img_three"
+                        app:layout_constraintStart_toEndOf="@+id/bg_img_three"
+                        app:layout_constraintTop_toTopOf="@+id/bg_img_three" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/bg_img_foure"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:background="@drawable/bg_status"
+                        app:layout_constraintBottom_toBottomOf="@id/bg_img_one"
+                        app:layout_constraintStart_toEndOf="@id/line_three"
+                        app:layout_constraintTop_toTopOf="@id/bg_img_one">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/delivery"
+                            android:tint="@color/gold_light"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            tools:ignore="UseAppTint" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <TextView
+                        android:id="@+id/t_foure"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:alpha="0.4"
+                        android:fontFamily="@font/subtittle_entry_font"
+                        android:text="@string/t_foure"
+                        android:textColor="@color/white"
+                        android:textFontWeight="600"
+                        app:layout_constraintEnd_toEndOf="@id/bg_img_foure"
+                        app:layout_constraintStart_toStartOf="@id/bg_img_foure"
+                        app:layout_constraintTop_toBottomOf="@id/bg_img_foure" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
         </LinearLayout>
+    </ScrollView>
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    <com.melikash98.morphnavbar.MorphNavBar
+        android:id="@+id/hireMeNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:lbv_activeIconColor="@color/bg_color"
+        app:lbv_animationDuration="1400"
+        app:lbv_badgeBackgroundColor="@color/red_medium"
+        app:lbv_badgeTextColor="@color/white"
+        app:lbv_badgeTextSize="11sp"
+        app:lbv_barBottomMargin="0dp"
+        app:lbv_barColor="@android:color/transparent"
+        app:lbv_barHeight="100dp"
+        app:lbv_barRadius="26dp"
+        app:lbv_barSideMargin="0dp"
+        app:lbv_inactiveIconColor="@color/gray"
+        app:lbv_itemIconSize="24dp"
+        app:lbv_labelFontFamily="sans-serif"
+        app:lbv_labelTextSize="14sp"
+        app:lbv_selectedColor="@color/gold"
+        app:lbv_shadowBlur="12dp"
+        app:lbv_shadowColor="#66000000"
+        app:lbv_shadowDy="4dp"
+        app:lbv_showLabelOnlyOnSelected="false"
+        app:lbv_showLabels="true"
+        app:lbv_unselectedColor="@color/gray" />
 </androidx.constraintlayout.widget.ConstraintLayout>

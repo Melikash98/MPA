@@ -38,4 +38,9 @@
     <string name="hire_call_text_one">Free consultation</string>
     <string name="hire_call_text_two">30-minute video call to talk through your idea.</string>
     <string name="hire_call_text_three">Book a call</string>
+    <string name="hire_how_txt">How it works</string>
+    <string name="t_one">Request</string>
+    <string name="t_two">Proposal</string>
+    <string name="t_three">Sign</string>
+    <string name="t_foure">Delivery</string>
 </resources>
