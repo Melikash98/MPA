@@ -11,6 +11,9 @@ public class ServicesModel {
     private String price;
     private List<ServicesOptionModel> servicesOptions;
 
+    public ServicesModel() {
+    }
+
     public ServicesModel(String id, String tittle, String description, String owerView, String textButten, String price, List<ServicesOptionModel> servicesOptions) {
         this.id = id;
         this.tittle = tittle;

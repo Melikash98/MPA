@@ -4,6 +4,7 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -30,6 +31,7 @@ public class ServicesFragment extends Fragment {
     private ServicesAdapter adapter;
     private DatabaseReference ref;
     private ValueEventListener listener;
+    private ConstraintLayout back;
 
     private List<ServicesModel> list = new ArrayList<>();
 
@@ -52,10 +54,18 @@ public class ServicesFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        back=view.findViewById(R.id.back_service_activity);
         rec = view.findViewById(R.id.listCardRec);
         rec.setLayoutManager(new LinearLayoutManager(requireContext()));
+        adapter = new ServicesAdapter(requireContext(), list);
         rec.setAdapter(adapter);
         loadServices();
+        back.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                requireActivity().getOnBackPressedDispatcher().onBackPressed();
+            }
+        });
     }
 
     private void loadServices() {

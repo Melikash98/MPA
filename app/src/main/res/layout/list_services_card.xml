@@ -5,24 +5,25 @@
     android:layout_width="350dp"
     android:id="@+id/list_service_card"
     android:layout_height="wrap_content"
-    android:layout_margin="20dp"
+    android:layout_margin="5dp"
     android:background="@drawable/bg_status"
-    android:padding="10dp">
+    android:padding="5dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/bg_img_back"
-        android:layout_width="70dp"
-        android:layout_height="70dp"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
         android:background="@drawable/bg_service_icon"
         android:padding="1dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginTop="15dp"
+        android:layout_marginStart="15dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
             android:id="@+id/img_service_list_card"
-            android:layout_width="34dp"
-            android:layout_height="34dp"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:src="@drawable/work"
             android:tint="@color/gold"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -58,32 +59,32 @@
                 android:textColor="@color/white"
                 android:textDirection="ltr"
                 android:textFontWeight="800"
-                android:textSize="18sp" />
+                android:textSize="16sp" />
 
             <TextView
                 android:id="@+id/description_services_list_card"
                 android:layout_width="200dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
+                android:layout_marginTop="1dp"
                 android:alpha="0.4"
                 android:fontFamily="@font/body_entry_font"
                 android:text="@string/list_text_two"
                 android:textAlignment="textStart"
                 android:textColor="@color/gray"
                 android:textDirection="ltr"
-                android:textSize="14sp" />
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/end_services_list_card"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
+                android:layout_marginTop="1dp"
                 android:fontFamily="@font/subtittle_entry_font"
                 android:text="@string/list_text_three"
                 android:textAlignment="textStart"
                 android:textColor="@color/gold"
                 android:textDirection="ltr"
-                android:textSize="16sp" />
+                android:textSize="14sp" />
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 

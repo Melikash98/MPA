@@ -26,20 +26,15 @@ public class ServicesAdapter extends RecyclerView.Adapter<ServicesAdapter.ViewHo
     private Context context;
     private List<ServicesOptionModel> servicesOptionModels;
 
-    public interface OnOptionClickListener {
-        void onNavigationClick(String id);
-    }
-
-    public ServicesAdapter(List<ServicesModel> servicesModels, Context context, List<ServicesOptionModel> servicesOptionModels) {
-        this.servicesModels = servicesModels;
+    public ServicesAdapter(Context context, List<ServicesModel> servicesModels) {
         this.context = context;
-        this.servicesOptionModels = servicesOptionModels;
+        this.servicesModels = servicesModels;
     }
 
     @NonNull
     @Override
     public ServicesAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.list_navigation_card, parent, false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.list_services_card, parent, false);
         return new ViewHolder(view);
     }
 

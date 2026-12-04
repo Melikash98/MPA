@@ -4,6 +4,9 @@ public class ServicesOptionModel {
     private String id;
     private  String text;
 
+    public ServicesOptionModel() {
+    }
+
     public ServicesOptionModel(String id, String text) {
         this.id = id;
         this.text = text;
