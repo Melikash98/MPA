@@ -5,6 +5,109 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ProjectsLibActivity">
+    tools:context=".ProjectsLibActivity"
+    android:background="@color/bg_color">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/section_one"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="30dp"
+        android:layout_marginRight="30dp"
+        android:layout_marginTop="40dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/project"
+            android:textColor="@color/gold"
+            android:textSize="24sp"
+            android:textFontWeight="800"
+            android:fontFamily="@font/tittle_entry_font"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/s"
+            app:layout_constraintBottom_toBottomOf="@id/s"/>
 
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/s"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/search_icon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/search"
+                android:backgroundTint="@color/gray"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/notif_bell"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/notif_bell"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:background="@drawable/bell"
+                android:backgroundTint="@color/gray"
+                app:layout_constraintBottom_toBottomOf="@id/notif_bell"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/notif_bell" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <com.melikash98.morphnavbar.MorphNavBar
+        android:id="@+id/projectNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:lbv_activeIconColor="@color/bg_color"
+        app:lbv_animationDuration="1400"
+        app:lbv_badgeBackgroundColor="@color/red_medium"
+        app:lbv_badgeTextColor="@color/white"
+        app:lbv_badgeTextSize="11sp"
+        app:lbv_barBottomMargin="0dp"
+        app:lbv_barColor="@android:color/transparent"
+        app:lbv_barHeight="100dp"
+        app:lbv_barRadius="26dp"
+        app:lbv_barSideMargin="0dp"
+        app:lbv_inactiveIconColor="@color/gray"
+        app:lbv_itemIconSize="24dp"
+        app:lbv_labelFontFamily="sans-serif"
+        app:lbv_labelTextSize="14sp"
+        app:lbv_selectedColor="@color/gold"
+        app:lbv_shadowBlur="12dp"
+        app:lbv_shadowColor="#66000000"
+        app:lbv_shadowDy="4dp"
+        app:lbv_showLabelOnlyOnSelected="false"
+        app:lbv_showLabels="true"
+        app:lbv_unselectedColor="@color/gray" />
 </androidx.constraintlayout.widget.ConstraintLayout>

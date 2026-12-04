@@ -61,42 +61,52 @@ public class HomeActivity extends AppCompatActivity {
             }
         });
     }
-    private void setUpNavigationBottom(){
+
+    private void setUpNavigationBottom() {
+
         navBar.setTabs(
-                new MorphNavTabItem.Model("Home",    R.drawable.home_icon),
-                new MorphNavTabItem.Model("Projects",  R.drawable.projects),
-                new MorphNavTabItem.Model("Videos",   R.drawable.study),
+                new MorphNavTabItem.Model("Home", R.drawable.home_icon),
+                new MorphNavTabItem.Model("Projects", R.drawable.projects),
+                new MorphNavTabItem.Model("Videos", R.drawable.study),
                 new MorphNavTabItem.Model("ChatGpt", R.drawable.gpt),
                 new MorphNavTabItem.Model("About", R.drawable.me)
         );
+
+        navBar.setSelectedIndex(0, false);
+
         navBar.setOnTabSelectedListener((index, item) -> {
+
+            Intent intent = null;
 
             switch (index) {
 
                 case 0:
-                    startActivity(new Intent(HomeActivity.this,HomeActivity.class));
-                    break;
+                    // Already on Home page
+                    return;
 
                 case 1:
-                    startActivity(new Intent(HomeActivity.this,ProjectsLibActivity.class));
+                    intent = new Intent(HomeActivity.this, ProjectsLibActivity.class);
                     break;
 
                 case 2:
-                    startActivity(new Intent(HomeActivity.this,StudyMainActivity.class));
+                    intent = new Intent(HomeActivity.this, StudyMainActivity.class);
                     break;
 
                 case 3:
-                    startActivity(new Intent(HomeActivity.this,GPTActivity.class));
+                    intent = new Intent(HomeActivity.this, GPTActivity.class);
                     break;
 
                 case 4:
-                    startActivity(new Intent(HomeActivity.this,MeActivity.class));
+                    intent = new Intent(HomeActivity.this, MeActivity.class);
                     break;
             }
 
+            if (intent != null) {
+                startActivity(intent);
+            }
         });
-        navBar.show(0);
     }
+
     private void setupNavigationRecycler() {
         navCard.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
         models = new ArrayList<>();
