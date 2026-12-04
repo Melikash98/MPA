@@ -27,6 +27,7 @@ import com.google.firebase.database.ValueEventListener;
 import com.melikash98.mpa.Adapter.OptionsServicesAdapter;
 import com.melikash98.mpa.Models.ServicesModel;
 import com.melikash98.mpa.Models.ServicesOptionModel;
+import com.melikash98.mpa.QeustionFragment;
 import com.melikash98.mpa.R;
 
 import java.util.ArrayList;
@@ -47,6 +48,7 @@ public class ServiceDetailsBottomSheet extends BottomSheetDialogFragment {
 
     private Query query;
     private ValueEventListener listener;
+    private AppCompatButton request, question;
 
     public static ServiceDetailsBottomSheet newInstance(String serviceId, String serviceName) {
         ServiceDetailsBottomSheet sheet = new ServiceDetailsBottomSheet();
@@ -87,6 +89,30 @@ public class ServiceDetailsBottomSheet extends BottomSheetDialogFragment {
         loadingService(serviceId);
 
         closeBtn.setOnClickListener(v -> dismiss());
+        request.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+            }
+        });
+        question.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                QeustionFragment fragment = QeustionFragment.newInstance(
+                        serviceId,
+                        serviceName
+                );
+
+                dismiss();
+
+                requireActivity().getSupportFragmentManager()
+                        .beginTransaction()
+                        .setReorderingAllowed(true)
+                        .replace(R.id.fragment_container, fragment)
+                        .addToBackStack("question")
+                        .commit();
+            }
+        });
     }
 
     private void loadingService(String serviceId) {
@@ -155,6 +181,8 @@ public class ServiceDetailsBottomSheet extends BottomSheetDialogFragment {
         closeBtn = view.findViewById(R.id.closed_sheet_services_list);
         optionsRec = view.findViewById(R.id.options_serviceRec);
         requestBtn = view.findViewById(R.id.requestBtn);
+        request = view.findViewById(R.id.requestBtn);
+        question = view.findViewById(R.id.questiontBtn);
     }
 
     @Override
