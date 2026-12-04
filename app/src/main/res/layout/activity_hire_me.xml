@@ -7,7 +7,13 @@
     android:layout_height="match_parent"
     android:background="@color/bg_color"
     tools:context=".HireMeActivity">
-
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        android:background="@drawable/bg_splash_circle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/back_hire_activity"
         android:layout_width="34dp"
@@ -20,22 +26,15 @@
         <ImageView
             android:layout_width="14dp"
             android:layout_height="14dp"
-            android:src="@drawable/back_icon"
-            android:tint="@color/white"
+            android:background="@drawable/back_icon"
+            android:backgroundTint="@color/white"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:ignore="UseAppTint" />
+            app:layout_constraintTop_toTopOf="parent"/>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <ImageView
-        android:layout_width="match_parent"
-        android:layout_height="300dp"
-        android:background="@drawable/bg_splash_circle"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+
 
     <TextView
         android:id="@+id/name_page"
@@ -464,13 +463,15 @@
                         android:textAllCaps="false"
                         android:textColor="@color/white"
                         android:textFontWeight="800"
-                        android:textSize="18sp" />
+                        android:textSize="18sp"
+                        tools:ignore="MissingConstraints" />
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/bg_img_one"
                         android:layout_width="50dp"
                         android:layout_height="50dp"
-                        android:layout_marginTop="20dp"
+                        android:layout_marginLeft="15dp"
+                        android:layout_marginTop="0dp"
                         android:background="@drawable/bg_status"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
@@ -505,7 +506,7 @@
 
                     <View
                         android:id="@+id/line_one"
-                        android:layout_width="50dp"
+                        android:layout_width="40dp"
                         android:layout_height="23dp"
                         android:layout_marginStart="3dp"
                         android:layout_marginEnd="3dp"
@@ -553,7 +554,7 @@
 
                     <View
                         android:id="@+id/line_two"
-                        android:layout_width="50dp"
+                        android:layout_width="40dp"
                         android:layout_height="23dp"
                         android:layout_marginStart="3dp"
                         android:layout_marginEnd="3dp"
@@ -601,7 +602,7 @@
 
                     <View
                         android:id="@+id/line_three"
-                        android:layout_width="50dp"
+                        android:layout_width="40dp"
                         android:layout_height="23dp"
                         android:layout_marginStart="3dp"
                         android:layout_marginEnd="3dp"
@@ -652,33 +653,4 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
         </LinearLayout>
     </ScrollView>
-
-    <com.melikash98.morphnavbar.MorphNavBar
-        android:id="@+id/hireMeNav"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:lbv_activeIconColor="@color/bg_color"
-        app:lbv_animationDuration="1400"
-        app:lbv_badgeBackgroundColor="@color/red_medium"
-        app:lbv_badgeTextColor="@color/white"
-        app:lbv_badgeTextSize="11sp"
-        app:lbv_barBottomMargin="0dp"
-        app:lbv_barColor="@android:color/transparent"
-        app:lbv_barHeight="100dp"
-        app:lbv_barRadius="26dp"
-        app:lbv_barSideMargin="0dp"
-        app:lbv_inactiveIconColor="@color/gray"
-        app:lbv_itemIconSize="24dp"
-        app:lbv_labelFontFamily="sans-serif"
-        app:lbv_labelTextSize="14sp"
-        app:lbv_selectedColor="@color/gold"
-        app:lbv_shadowBlur="12dp"
-        app:lbv_shadowColor="#66000000"
-        app:lbv_shadowDy="4dp"
-        app:lbv_showLabelOnlyOnSelected="false"
-        app:lbv_showLabels="true"
-        app:lbv_unselectedColor="@color/gray" />
 </androidx.constraintlayout.widget.ConstraintLayout>
