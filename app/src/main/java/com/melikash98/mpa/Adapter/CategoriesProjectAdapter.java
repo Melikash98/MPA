@@ -11,7 +11,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.melikash98.mpa.Models.CategoriesModel;
-import com.melikash98.mpa.Models.NavigationCardModel;
 import com.melikash98.mpa.R;
 
 import java.util.List;
@@ -21,7 +20,7 @@ public class CategoriesProjectAdapter extends RecyclerView.Adapter<CategoriesPro
     private List<CategoriesModel> model;
     private int selectedPosition = 0;
 
-    public CategoriesProjectAdapter(Context context, List<CategoriesModel> model) {
+    public CategoriesProjectAdapter(List<CategoriesModel> model) {
         this.context = context;
         this.model = model;
     }
