@@ -38,19 +38,14 @@ public class ProjectsLibActivity extends AppCompatActivity {
         List<CategoriesModel> statusCategories = Arrays.asList(
                 new CategoriesModel("showcase", "Showcase"),
                 new CategoriesModel("for_sale", "For sale"),
-                new CategoriesModel("open_source", "Open source"),
-                new CategoriesModel("personal", "Personal"),
-                new CategoriesModel("client_work", "Client Work")
+                new CategoriesModel("open_source", "Open source")
         );
 
         List<CategoriesModel> typeCategories = Arrays.asList(
                 new CategoriesModel("all", "All"),
                 new CategoriesModel("mobile", "Mobile"),
                 new CategoriesModel("web", "Web"),
-                new CategoriesModel("backend", "Backend"),
-                new CategoriesModel("library", "Library"),
-                new CategoriesModel("desktop", "Desktop"),
-                new CategoriesModel("api", "API")
+                new CategoriesModel("library", "Library")
         );
 
         type.setLayoutManager(

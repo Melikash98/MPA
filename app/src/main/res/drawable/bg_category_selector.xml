@@ -1,24 +1,12 @@
-
+<?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <item android:state_selected="true">
-        <shape android:shape="rectangle">
-            <solid android:color="#D9BA76"/>
-            <stroke
-                android:width="1dp"
-                android:color="#E8CC91"/>
-            <corners android:radius="30dp"/>
-        </shape>
-    </item>
 
-    <item>
-        <shape android:shape="rectangle">
-            <solid android:color="#14272B"/>
-            <stroke
-                android:width="1dp"
-                android:color="#347E79"/>
-            <corners android:radius="30dp"/>
-        </shape>
-    </item>
+    <item
+        android:state_selected="true"
+        android:drawable="@drawable/bg_gold_btn" />
+
+    <item
+        android:drawable="@drawable/bg_status" />
 
 </selector>
