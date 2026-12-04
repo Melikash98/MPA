@@ -14,6 +14,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import com.facebook.shimmer.ShimmerFrameLayout;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -32,6 +33,7 @@ public class ServicesFragment extends Fragment {
     private DatabaseReference ref;
     private ValueEventListener listener;
     private ConstraintLayout back;
+    private ShimmerFrameLayout shimmer;
 
     private List<ServicesModel> list = new ArrayList<>();
 
@@ -54,6 +56,8 @@ public class ServicesFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        shimmer = view.findViewById(R.id.shimmer_services);
+        shimmer.startShimmer();
         back=view.findViewById(R.id.back_service_activity);
         rec = view.findViewById(R.id.listCardRec);
         rec.setLayoutManager(new LinearLayoutManager(requireContext()));
@@ -83,11 +87,19 @@ public class ServicesFragment extends Fragment {
                         list.add(model);
                     }
                 }
+                shimmer.stopShimmer();
+                shimmer.setVisibility(View.GONE);
+
+                rec.setVisibility(View.VISIBLE);
+                rec.setAlpha(0f);
+                rec.animate().alpha(1f).setDuration(300).start();
                 adapter.notifyDataSetChanged();
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
+                shimmer.stopShimmer();
+                shimmer.setVisibility(View.GONE);
                 Log.e("ServicesFragment", "Error: " + error.getMessage());
             }
         };
