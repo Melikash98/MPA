@@ -43,4 +43,10 @@
     <string name="t_two">Proposal</string>
     <string name="t_three">Sign</string>
     <string name="t_foure">Delivery</string>
+    <string name="list_text_one">Mobile app development</string>
+    <string name="list_text_two">Native Android apps, from idea to Play Store.</string>
+    <string name="list_text_three">From $1,200</string>
+    <string name="services_title_page">Services</string>
+    <string name="text_service_page_one">How I can help</string>
+    <string name="text_service_page_two">Fixed-price packages or a fully custom build.</string>
 </resources>

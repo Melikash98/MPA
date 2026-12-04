@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="350dp"
+    android:id="@+id/list_service_card"
+    android:layout_height="wrap_content"
+    android:layout_margin="20dp"
+    android:background="@drawable/bg_status"
+    android:padding="10dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/bg_img_back"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:background="@drawable/bg_service_icon"
+        android:padding="1dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/img_service_list_card"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:src="@drawable/work"
+            android:tint="@color/gold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="UseAppTint" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/details_list_service_card"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        app:layout_constraintStart_toEndOf="@id/bg_img_back"
+        app:layout_constraintTop_toTopOf="@id/bg_img_back">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/title_services_list_card"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tittle_font"
+                android:text="@string/list_text_one"
+                android:textAlignment="textStart"
+                android:textColor="@color/white"
+                android:textDirection="ltr"
+                android:textFontWeight="800"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/description_services_list_card"
+                android:layout_width="200dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:alpha="0.4"
+                android:fontFamily="@font/body_entry_font"
+                android:text="@string/list_text_two"
+                android:textAlignment="textStart"
+                android:textColor="@color/gray"
+                android:textDirection="ltr"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/end_services_list_card"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:fontFamily="@font/subtittle_entry_font"
+                android:text="@string/list_text_three"
+                android:textAlignment="textStart"
+                android:textColor="@color/gold"
+                android:textDirection="ltr"
+                android:textSize="16sp" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <ImageView
+        android:id="@+id/show_list_details_services_card"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginBottom="10dp"
+        android:src="@drawable/arrow_right"
+        android:tint="@color/white"
+        app:layout_constraintBottom_toBottomOf="@id/details_list_service_card"
+        app:layout_constraintStart_toEndOf="@id/details_list_service_card"
+        tools:ignore="UseAppTint"
+        android:alpha="0.4"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
