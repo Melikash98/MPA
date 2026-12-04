@@ -54,4 +54,15 @@
     <string name="end_d_text">Starting at</string>
     <string name="r_d_s">Request this</string>
     <string name="as_ques">Ask a question first</string>
+    <string name="ask_message">Melika Al</string>
+    <string name="qustion_txt_one">Ask me anything</string>
+    <string name="qustion_txt_two">Estimate a project, pick the right package or get help with Java and Spring Boot.</string>
+    <string name="text_question_default_one">Estimate my project</string>
+    <string name="text_question_default_des_one">Get a rough price and timeline</string>
+    <string name="text_question_default_two">Which package fits me?</string>
+    <string name="text_question_default_des_two">Compare services in seconds</string>
+    <string name="text_question_default_three">Explain JWT authentication</string>
+    <string name="text_question_default_des_three">Quick developer answer</string>
+    <string name="text_question_default_foure">Show similar projects</string>
+    <string name="text_question_default_des_foure">From my portfolio</string>
 </resources>

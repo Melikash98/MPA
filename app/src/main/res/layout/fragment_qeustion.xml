@@ -7,6 +7,13 @@
     android:id="@+id/fragment_qeustion"
     tools:context=".QeustionFragment"
     android:background="@color/bg_color">
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="500dp"
+        android:background="@drawable/bg_splash_circle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/back_qeustion_activity"
         android:layout_width="34dp"
@@ -25,5 +32,89 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <TextView
+        android:id="@+id/name_question_page"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/tittle_font"
+        android:text="@string/as_ques"
+        android:textColor="@color/white"
+        android:textFontWeight="800"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toBottomOf="@id/back_qeustion_activity"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/back_qeustion_activity" />
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/circle_star"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:layout_marginTop="90dp"
+        android:background="@drawable/bg_message_circle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/name_question_page">
+        <ImageView
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:src="@drawable/ic_sparkles"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:tint="@color/gold"
+            tools:ignore="UseAppTint" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <TextView
+        android:id="@+id/txt_one_question"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/qustion_txt_one"
+        app:layout_constraintStart_toStartOf="@id/circle_star"
+        app:layout_constraintEnd_toEndOf="@id/circle_star"
+        app:layout_constraintTop_toBottomOf="@id/circle_star"
+        android:layout_marginTop="20dp"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textFontWeight="800"
+        android:textSize="20sp"
+        android:fontFamily="@font/tittle_font"/>
+    <TextView
+        android:id="@+id/txt_two_question"
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:text="@string/qustion_txt_two"
+        app:layout_constraintStart_toStartOf="@id/circle_star"
+        app:layout_constraintEnd_toEndOf="@id/circle_star"
+        app:layout_constraintTop_toBottomOf="@id/txt_one_question"
+        android:layout_marginTop="5dp"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textFontWeight="600"
+        android:textSize="16sp"
+        android:alpha="0.4"
+        android:textDirection="ltr"
+        android:textAlignment="center"
+        android:justificationMode="inter_word"
+        android:fontFamily="@font/body_entry_font"/>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txt_two_question"
+        android:layout_marginTop="50dp"
+        android:layout_marginStart="30dp"
+        android:layout_marginEnd="30dp">
+        <LinearLayout
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+        </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
