@@ -21,14 +21,20 @@ import com.melikash98.mpa.R;
 import java.util.List;
 
 public class ServicesAdapter extends RecyclerView.Adapter<ServicesAdapter.ViewHolder> {
+    public interface OnServiceClickListener {
+        void onServiceClick(ServicesModel service);
+    }
 
     private List<ServicesModel> servicesModels;
     private Context context;
     private List<ServicesOptionModel> servicesOptionModels;
 
-    public ServicesAdapter(Context context, List<ServicesModel> servicesModels) {
+    private OnServiceClickListener listener;
+
+    public ServicesAdapter(Context context, List<ServicesModel> servicesModels, OnServiceClickListener listener) {
         this.context = context;
         this.servicesModels = servicesModels;
+        this.listener = listener;
     }
 
     @NonNull
@@ -40,7 +46,7 @@ public class ServicesAdapter extends RecyclerView.Adapter<ServicesAdapter.ViewHo
 
     @Override
     public void onBindViewHolder(@NonNull ServicesAdapter.ViewHolder holder, int position) {
-        ServicesModel model= servicesModels.get(position);
+        ServicesModel model = servicesModels.get(position);
         holder.title.setText(model.getTittle());
         holder.description.setText(model.getDescription());
         holder.endTxt.setText(model.getPrice());
@@ -74,6 +80,12 @@ public class ServicesAdapter extends RecyclerView.Adapter<ServicesAdapter.ViewHo
 
         int boxColor = ColorUtils.setAlphaComponent(color, 50);
         holder.bg.setBackgroundTintList(ColorStateList.valueOf(boxColor));
+        holder.card.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                listener.onServiceClick(model);
+            }
+        });
 
     }
 
@@ -83,19 +95,19 @@ public class ServicesAdapter extends RecyclerView.Adapter<ServicesAdapter.ViewHo
     }
 
     public class ViewHolder extends RecyclerView.ViewHolder {
-        private TextView title,description,endTxt;
+        private TextView title, description, endTxt;
         private ConstraintLayout bg, card;
-        private ImageView img,showBtn;
+        private ImageView img, showBtn;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
-            title=itemView.findViewById(R.id.title_services_list_card);
-            description=itemView.findViewById(R.id.description_services_list_card);
-            endTxt=itemView.findViewById(R.id.end_services_list_card);
-            img=itemView.findViewById(R.id.img_service_list_card);
-            bg=itemView.findViewById(R.id.bg_img_back);
-            card=itemView.findViewById(R.id.list_service_card);
-            showBtn=itemView.findViewById(R.id.show_list_details_services_card);
+            title = itemView.findViewById(R.id.title_services_list_card);
+            description = itemView.findViewById(R.id.description_services_list_card);
+            endTxt = itemView.findViewById(R.id.end_services_list_card);
+            img = itemView.findViewById(R.id.img_service_list_card);
+            bg = itemView.findViewById(R.id.bg_img_back);
+            card = itemView.findViewById(R.id.list_service_card);
+            showBtn = itemView.findViewById(R.id.show_list_details_services_card);
 
         }
     }

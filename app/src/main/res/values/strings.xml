@@ -49,4 +49,6 @@
     <string name="services_title_page">Services</string>
     <string name="text_service_page_one">How I can help</string>
     <string name="text_service_page_two">Fixed-price packages or a fully custom build.</string>
+    <string name="owerview_services_text">A complete native Android app, designed and built end-to-end: Ul, backend integration, testing and Play Store release.</string>
+    <string name="tittle_options">What is included</string>
 </resources>

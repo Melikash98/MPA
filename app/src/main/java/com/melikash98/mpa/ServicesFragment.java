@@ -21,6 +21,7 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 import com.melikash98.mpa.Adapter.ServicesAdapter;
+import com.melikash98.mpa.Class.ServiceDetailsBottomSheet;
 import com.melikash98.mpa.Models.ServicesModel;
 
 import java.util.ArrayList;
@@ -61,7 +62,13 @@ public class ServicesFragment extends Fragment {
         back=view.findViewById(R.id.back_service_activity);
         rec = view.findViewById(R.id.listCardRec);
         rec.setLayoutManager(new LinearLayoutManager(requireContext()));
-        adapter = new ServicesAdapter(requireContext(), list);
+        adapter = new ServicesAdapter(requireContext(), list, new ServicesAdapter.OnServiceClickListener() {
+            @Override
+            public void onServiceClick(ServicesModel service) {
+                ServiceDetailsBottomSheet.newInstance(service)
+                        .show(getParentFragmentManager(), "service_details");
+            }
+        });
         rec.setAdapter(adapter);
         loadServices();
         back.setOnClickListener(new View.OnClickListener() {
