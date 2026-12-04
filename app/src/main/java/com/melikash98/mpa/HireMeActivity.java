@@ -11,7 +11,6 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.fragment.app.Fragment;
 
 import com.melikash98.morphnavbar.MorphNavBar;
 import com.melikash98.morphnavbar.MorphNavTabItem;
@@ -19,8 +18,6 @@ import com.melikash98.morphnavbar.MorphNavTabItem;
 public class HireMeActivity extends AppCompatActivity {
     private ConstraintLayout bacBtn;
     private RelativeLayout customBtn,servicesBtn,meetBtn;
-    private static final String TAG_SERVICES = "SERVICES_FRAGMENT";
-    private static final String TAG_MEET_BOOK = "SET_MEET_BOOK_FRAGMENT";
 
 
     @Override
@@ -43,20 +40,43 @@ public class HireMeActivity extends AppCompatActivity {
                 finish();
             }
         });
-        servicesBtn.setOnClickListener(v ->
-                openFragment(new ServicesFragment(), TAG_SERVICES));
+        servicesBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openServiceFragment();
+            }
+        });
+        meetBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openMeetBook();
+            }
+        });
 
-        meetBtn.setOnClickListener(v ->
-                openFragment(new SetMeetBookFragment(), TAG_MEET_BOOK));
     }
-    private void openFragment(Fragment fragment, String tag) {
-        if (getSupportFragmentManager().findFragmentByTag(tag) != null) return;
-
+    private void openServiceFragment() {
         getSupportFragmentManager()
                 .beginTransaction()
                 .setReorderingAllowed(true)
-                .replace(R.id.fragment_container, fragment, tag)
-                .addToBackStack(tag)
+                .replace(
+                        android.R.id.content,
+                        new ServicesFragment(),
+                        "SERVICE_FRAGMENT"
+                )
+                .addToBackStack("service")
+                .commit();
+    }
+
+    private void openMeetBook() {
+        getSupportFragmentManager()
+                .beginTransaction()
+                .setReorderingAllowed(true)
+                .replace(
+                        android.R.id.content,
+                        new SetMeetBookFragment(),
+                        "SET_MEET_BOOK_FRAGMENT"
+                )
+                .addToBackStack("meet_book")
                 .commit();
     }
     private void findID(){
