@@ -90,9 +90,11 @@ public class ServicesFragment extends Fragment {
                 shimmer.stopShimmer();
                 shimmer.setVisibility(View.GONE);
 
-                rec.setVisibility(View.VISIBLE);
-                rec.setAlpha(0f);
-                rec.animate().alpha(1f).setDuration(300).start();
+                if (rec.getVisibility() != View.VISIBLE) {
+                    rec.setVisibility(View.VISIBLE);
+                    rec.setAlpha(0f);
+                    rec.animate().alpha(1f).setDuration(300).start();
+                }
                 adapter.notifyDataSetChanged();
             }
 
