@@ -95,23 +95,18 @@ public class ServiceDetailsBottomSheet extends BottomSheetDialogFragment {
 
             }
         });
-        question.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                QeustionFragment fragment = QeustionFragment.newInstance(
-                        serviceId,
-                        serviceName
-                );
+        question.setOnClickListener(v -> {
 
-                dismiss();
+            Bundle result = new Bundle();
+            result.putString("serviceId", serviceId);
+            result.putString("serviceName", serviceName);
 
-                requireActivity().getSupportFragmentManager()
-                        .beginTransaction()
-                        .setReorderingAllowed(true)
-                        .replace(R.id.fragment_container, fragment)
-                        .addToBackStack("question")
-                        .commit();
-            }
+            getParentFragmentManager().setFragmentResult(
+                    "open_question_request",
+                    result
+            );
+
+            dismiss();
         });
     }
 

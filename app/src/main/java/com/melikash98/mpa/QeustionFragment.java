@@ -7,12 +7,14 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
 
 public class QeustionFragment extends Fragment {
 
     private String serviceId;
     private String serviceName;
+    private ConstraintLayout backBtn;
 
     public QeustionFragment() {
         // Required empty public constructor
@@ -42,10 +44,16 @@ public class QeustionFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
+        backBtn=view.findViewById(R.id.back_qeustion_activity);
         if (getArguments() != null) {
             serviceId = getArguments().getString("serviceId");
             serviceName = getArguments().getString("serviceName");
         }
+        backBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                getParentFragmentManager().popBackStack();
+            }
+        });
     }
 }

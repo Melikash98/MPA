@@ -71,6 +71,27 @@ public class ServicesFragment extends Fragment {
                 requireActivity().getOnBackPressedDispatcher().onBackPressed();
             }
         });
+        getParentFragmentManager().setFragmentResultListener(
+                "open_question_request",
+                getViewLifecycleOwner(),
+                (requestKey, result) -> {
+
+                    String serviceId = result.getString("serviceId");
+                    String serviceName = result.getString("serviceName");
+
+                    QeustionFragment fragment = QeustionFragment.newInstance(
+                            serviceId,
+                            serviceName
+                    );
+
+                    getParentFragmentManager()
+                            .beginTransaction()
+                            .setReorderingAllowed(true)
+                            .replace(getId(), fragment)
+                            .addToBackStack("question")
+                            .commit();
+                }
+        );
     }
 
     private void loadServices() {
