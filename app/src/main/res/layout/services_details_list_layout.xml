@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@drawable/bg_status">
+    android:background="@drawable/bg_bottom">
     <ImageView
         android:id="@+id/line_service_details"
         android:layout_width="64dp"
@@ -48,8 +48,8 @@
 
         <ImageView
             android:id="@+id/img_details_service_list_card"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
             android:src="@drawable/work"
             android:tint="@color/gold"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -113,6 +113,7 @@
         android:textColor="@color/gold"
         android:alpha="0.9"
         android:textDirection="ltr"
+        android:justificationMode="inter_character"
         android:textAllCaps="false"
         app:layout_constraintStart_toStartOf="@id/bg_details_img_back"
         app:layout_constraintTop_toBottomOf="@id/bg_details_img_back"
@@ -124,7 +125,7 @@
         android:text="@string/tittle_options"
         android:fontFamily="@font/tittle_font"
         android:textFontWeight="600"
-        android:textSize="14sp"
+        android:textSize="18sp"
         android:textColor="@color/white"
         android:textDirection="ltr"
         android:textAllCaps="false"
@@ -132,12 +133,119 @@
         app:layout_constraintTop_toBottomOf="@id/owerView_services_details_card"
         android:layout_marginTop="10dp"/>
     <androidx.recyclerview.widget.RecyclerView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/title_options_services_details_card"
-        app:layout_constraintStart_toStartOf="@id/bg_details_img_back"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:id="@+id/options_serviceRec"
+        android:layout_width="0dp"
+        android:layout_height="190dp"
+        android:nestedScrollingEnabled="true"
         android:layout_marginStart="20dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="70dp"
+        android:layout_marginBottom="24dp"
+        android:overScrollMode="never"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title_options_services_details_card" />
+    <View
+        android:id="@+id/line_b"
+        android:layout_width="200dp"
+        android:layout_height="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/options_serviceRec"
+        android:layout_marginTop="5dp"
+        android:background="@drawable/bg_line"
+        android:alpha="0.4"/>
+    <TextView
+        android:id="@+id/d"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/end_d_text"
+        app:layout_constraintTop_toBottomOf="@id/line_b"
+        app:layout_constraintStart_toStartOf="@id/bg_details_img_back"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/body_entry_font"
+        android:textFontWeight="800"
+        android:layout_marginStart="20dp"
+        android:textColor="@color/white"
+        android:alpha="0.4"/>
+   <androidx.constraintlayout.widget.ConstraintLayout
+       android:id="@+id/p"
+       android:layout_width="wrap_content"
+       android:layout_height="wrap_content"
+       app:layout_constraintStart_toStartOf="@id/bg_details_img_back"
+       app:layout_constraintTop_toBottomOf="@id/d"
+       android:layout_marginTop="5dp"
+       android:layout_marginStart="20dp">
+       <ImageView
+           android:id="@+id/icon_mony_s_d"
+           android:layout_width="18dp"
+           android:layout_height="18dp"
+           android:src="@drawable/dollar"
+           android:tint="@color/gold"
+           android:scaleType="fitCenter"
+           android:layout_marginBottom="4dp"
+           tools:ignore="UseAppTint"
+           app:layout_constraintStart_toStartOf="parent"
+           app:layout_constraintTop_toTopOf="@id/price_service_details"
+           app:layout_constraintBottom_toBottomOf="@id/price_service_details"/>
+       <TextView
+           android:id="@+id/price_service_details"
+           android:layout_width="wrap_content"
+           android:layout_height="wrap_content"
+           android:text="900"
+           android:textColor="@color/gold"
+           android:textFontWeight="900"
+           android:textSize="20sp"
+           android:fontFamily="@font/subtittle_entry_font"
+           app:layout_constraintStart_toEndOf="@id/icon_mony_s_d"
+           app:layout_constraintTop_toTopOf="parent"
+           app:layout_constraintBottom_toBottomOf="parent"
+           app:layout_constraintEnd_toEndOf="parent"
+           android:layout_marginStart="5dp"/>
+   </androidx.constraintlayout.widget.ConstraintLayout>
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/requestBtn"
+        android:layout_width="150dp"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_button_entry"
+        android:textSize="18sp"
+        android:textFontWeight="800"
+        android:textColor="@color/bg_color"
+        android:textAllCaps="false"
+        android:text="@string/r_d_s"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/p"
+        app:layout_constraintBottom_toBottomOf="@id/p"
+        android:layout_marginEnd="40dp" />
+
+    <ImageView
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:src="@drawable/arrow_right"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="no"
+        android:layout_marginEnd="10dp"
+        app:layout_constraintEnd_toEndOf="@id/requestBtn"
+        app:layout_constraintTop_toTopOf="@id/requestBtn"
+        app:layout_constraintBottom_toBottomOf="@id/requestBtn" />
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/questiontBtn"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_gold_border_btn"
+        android:textSize="18sp"
+        android:textFontWeight="800"
+        android:textColor="@color/white"
+        android:layout_marginBottom="5dp"
+        android:textAllCaps="false"
+        android:layout_marginStart="30dp"
         android:layout_marginEnd="30dp"
-        android:id="@+id/options_serviceRec"/>
+        android:text="@string/as_ques"
+        android:layout_marginTop="30dp"
+        app:layout_constraintTop_toBottomOf="@id/requestBtn"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="@id/p"
+        app:layout_constraintEnd_toEndOf="parent" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

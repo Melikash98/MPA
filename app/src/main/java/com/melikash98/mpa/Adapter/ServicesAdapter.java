@@ -1,6 +1,7 @@
 package com.melikash98.mpa.Adapter;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.view.LayoutInflater;
@@ -12,11 +13,14 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.graphics.ColorUtils;
+import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.melikash98.mpa.Class.ServiceDetailsBottomSheet;
 import com.melikash98.mpa.Models.ServicesModel;
 import com.melikash98.mpa.Models.ServicesOptionModel;
 import com.melikash98.mpa.R;
+import com.melikash98.mpa.ServicesFragment;
 
 import java.util.List;
 
@@ -29,12 +33,10 @@ public class ServicesAdapter extends RecyclerView.Adapter<ServicesAdapter.ViewHo
     private Context context;
     private List<ServicesOptionModel> servicesOptionModels;
 
-    private OnServiceClickListener listener;
-
-    public ServicesAdapter(Context context, List<ServicesModel> servicesModels, OnServiceClickListener listener) {
-        this.context = context;
+    public ServicesAdapter(List<ServicesModel> servicesModels, Context context, List<ServicesOptionModel> servicesOptionModels) {
         this.servicesModels = servicesModels;
-        this.listener = listener;
+        this.context = context;
+        this.servicesOptionModels = servicesOptionModels;
     }
 
     @NonNull
@@ -47,6 +49,8 @@ public class ServicesAdapter extends RecyclerView.Adapter<ServicesAdapter.ViewHo
     @Override
     public void onBindViewHolder(@NonNull ServicesAdapter.ViewHolder holder, int position) {
         ServicesModel model = servicesModels.get(position);
+        String id = model.getId();
+        String name = model.getTittle();
         holder.title.setText(model.getTittle());
         holder.description.setText(model.getDescription());
         holder.endTxt.setText(model.getPrice());
@@ -83,7 +87,8 @@ public class ServicesAdapter extends RecyclerView.Adapter<ServicesAdapter.ViewHo
         holder.card.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                listener.onServiceClick(model);
+                ServiceDetailsBottomSheet sheet = ServiceDetailsBottomSheet.newInstance(id, name);
+                sheet.show(((FragmentActivity) context).getSupportFragmentManager(), "service_details");
             }
         });
 

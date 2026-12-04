@@ -51,4 +51,7 @@
     <string name="text_service_page_two">Fixed-price packages or a fully custom build.</string>
     <string name="owerview_services_text">A complete native Android app, designed and built end-to-end: Ul, backend integration, testing and Play Store release.</string>
     <string name="tittle_options">What is included</string>
+    <string name="end_d_text">Starting at</string>
+    <string name="r_d_s">Request this</string>
+    <string name="as_ques">Ask a question first</string>
 </resources>

@@ -62,13 +62,7 @@ public class ServicesFragment extends Fragment {
         back=view.findViewById(R.id.back_service_activity);
         rec = view.findViewById(R.id.listCardRec);
         rec.setLayoutManager(new LinearLayoutManager(requireContext()));
-        adapter = new ServicesAdapter(requireContext(), list, new ServicesAdapter.OnServiceClickListener() {
-            @Override
-            public void onServiceClick(ServicesModel service) {
-                ServiceDetailsBottomSheet.newInstance(service)
-                        .show(getParentFragmentManager(), "service_details");
-            }
-        });
+        adapter = new ServicesAdapter(list, requireContext(), new ArrayList<>());
         rec.setAdapter(adapter);
         loadServices();
         back.setOnClickListener(new View.OnClickListener() {
