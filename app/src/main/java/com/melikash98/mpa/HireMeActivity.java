@@ -19,6 +19,8 @@ import com.melikash98.morphnavbar.MorphNavTabItem;
 public class HireMeActivity extends AppCompatActivity {
     private ConstraintLayout bacBtn;
     private RelativeLayout customBtn,servicesBtn,meetBtn;
+    private static final String TAG_SERVICES = "SERVICES_FRAGMENT";
+    private static final String TAG_MEET_BOOK = "SET_MEET_BOOK_FRAGMENT";
 
 
     @Override
@@ -41,19 +43,11 @@ public class HireMeActivity extends AppCompatActivity {
                 finish();
             }
         });
-        servicesBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                openFragment(new ServicesFragment(), "SERVICE_FRAGMENT"));
-            }
-        });
-        meetBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                openFragment(new SetMeetBookFragment(), "MEET_BOOK_FRAGMENT"));
-            }
-        });
+        servicesBtn.setOnClickListener(v ->
+                openFragment(new ServicesFragment(), TAG_SERVICES));
 
+        meetBtn.setOnClickListener(v ->
+                openFragment(new SetMeetBookFragment(), TAG_MEET_BOOK));
     }
     private void openFragment(Fragment fragment, String tag) {
         if (getSupportFragmentManager().findFragmentByTag(tag) != null) return;
@@ -61,7 +55,7 @@ public class HireMeActivity extends AppCompatActivity {
         getSupportFragmentManager()
                 .beginTransaction()
                 .setReorderingAllowed(true)
-                .replace(android.R.id.content, fragment, tag)
+                .replace(R.id.fragment_container, fragment, tag)
                 .addToBackStack(tag)
                 .commit();
     }
