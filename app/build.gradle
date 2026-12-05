@@ -65,4 +65,6 @@ dependencies {
 
     implementation 'com.facebook.shimmer:shimmer:0.5.0'
 
+    implementation 'com.github.Melikash98:Editify:v1.7.0'
+
 }

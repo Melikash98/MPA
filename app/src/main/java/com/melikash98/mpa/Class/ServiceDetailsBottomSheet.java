@@ -1,5 +1,6 @@
 package com.melikash98.mpa.Class;
 
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.util.Log;
@@ -25,9 +26,9 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.Query;
 import com.google.firebase.database.ValueEventListener;
 import com.melikash98.mpa.Adapter.OptionsServicesAdapter;
+import com.melikash98.mpa.GPTActivity;
 import com.melikash98.mpa.Models.ServicesModel;
 import com.melikash98.mpa.Models.ServicesOptionModel;
-import com.melikash98.mpa.QeustionFragment;
 import com.melikash98.mpa.R;
 
 import java.util.ArrayList;
@@ -96,17 +97,10 @@ public class ServiceDetailsBottomSheet extends BottomSheetDialogFragment {
             }
         });
         question.setOnClickListener(v -> {
-
-            Bundle result = new Bundle();
-            result.putString("serviceId", serviceId);
-            result.putString("serviceName", serviceName);
-
-            getParentFragmentManager().setFragmentResult(
-                    "open_question_request",
-                    result
-            );
-
-            dismiss();
+            Intent intent = new Intent(requireContext(), GPTActivity.class);
+            intent.putExtra("serviceId",serviceId);
+            intent.putExtra("serviceName",serviceName);
+            startActivity(intent);
         });
     }
 
