@@ -38,6 +38,7 @@ public class GPTActivity extends AppCompatActivity {
         setContentView(R.layout.activity_gptactivity);
         findID();
         setUpNavigationBottom();
+        setupBoxes();
         backBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -67,6 +68,30 @@ public class GPTActivity extends AppCompatActivity {
         };
 
         message.setText(titles[0].getText());
+    }
+    private void setupBoxes() {
+
+        for (int i = 0; i < box.length; i++) {
+
+            final int position = i;
+
+            box[i].setOnClickListener(v -> {
+
+                message.setText(titles[position].getText());
+
+                message.setSelection(message.length());
+
+                message.requestFocus();
+
+                InputMethodManager imm =
+                        (InputMethodManager) getSystemService(
+                                Context.INPUT_METHOD_SERVICE
+                        );
+
+                imm.showSoftInput(message,
+                        InputMethodManager.SHOW_IMPLICIT);
+            });
+        }
     }
 
     private void setUpNavigationBottom() {
