@@ -5,15 +5,20 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/bg_color"
     tools:context=".GPTActivity"
-    android:background="@color/bg_color">
+    android:focusable="true"
+    android:focusableInTouchMode="true">
+
     <ImageView
+        android:id="@+id/topBackground"
         android:layout_width="match_parent"
         android:layout_height="500dp"
         android:background="@drawable/bg_splash_circle"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/back_qeustion_activity"
         android:layout_width="34dp"
@@ -31,8 +36,9 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
+            app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
+
     <TextView
         android:id="@+id/name_question_page"
         android:layout_width="wrap_content"
@@ -46,92 +52,100 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@id/back_qeustion_activity" />
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/circle_star"
         android:layout_width="120dp"
         android:layout_height="120dp"
         android:layout_marginTop="40dp"
         android:background="@drawable/bg_message_circle"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/name_question_page">
+
         <ImageView
             android:layout_width="42dp"
             android:layout_height="42dp"
             android:src="@drawable/ic_sparkles"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
             android:tint="@color/gold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
             tools:ignore="UseAppTint" />
     </androidx.constraintlayout.widget.ConstraintLayout>
+
     <TextView
         android:id="@+id/txt_one_question"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/qustion_txt_one"
-        app:layout_constraintStart_toStartOf="@id/circle_star"
-        app:layout_constraintEnd_toEndOf="@id/circle_star"
-        app:layout_constraintTop_toBottomOf="@id/circle_star"
         android:layout_marginTop="20dp"
+        android:fontFamily="@font/tittle_font"
+        android:text="@string/qustion_txt_one"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textFontWeight="800"
         android:textSize="20sp"
-        android:fontFamily="@font/tittle_font"/>
+        app:layout_constraintEnd_toEndOf="@id/circle_star"
+        app:layout_constraintStart_toStartOf="@id/circle_star"
+        app:layout_constraintTop_toBottomOf="@id/circle_star" />
+
     <TextView
         android:id="@+id/txt_two_question"
         android:layout_width="300dp"
         android:layout_height="wrap_content"
-        android:text="@string/qustion_txt_two"
-        app:layout_constraintStart_toStartOf="@id/circle_star"
-        app:layout_constraintEnd_toEndOf="@id/circle_star"
-        app:layout_constraintTop_toBottomOf="@id/txt_one_question"
         android:layout_marginTop="5dp"
+        android:alpha="0.4"
+        android:fontFamily="@font/body_entry_font"
+        android:justificationMode="inter_word"
+        android:text="@string/qustion_txt_two"
+        android:textAlignment="center"
         android:textAllCaps="false"
         android:textColor="@color/white"
+        android:textDirection="ltr"
         android:textFontWeight="600"
         android:textSize="16sp"
-        android:alpha="0.4"
-        android:textDirection="ltr"
-        android:textAlignment="center"
-        android:justificationMode="inter_word"
-        android:fontFamily="@font/body_entry_font"/>
+        app:layout_constraintEnd_toEndOf="@id/circle_star"
+        app:layout_constraintStart_toStartOf="@id/circle_star"
+        app:layout_constraintTop_toBottomOf="@id/txt_one_question" />
+
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/questionOptions"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/txt_two_question"
-        android:layout_marginTop="30dp"
         android:layout_marginStart="30dp"
-        android:layout_marginEnd="30dp">
+        android:layout_marginTop="30dp"
+        android:layout_marginEnd="30dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txt_two_question">
+
         <LinearLayout
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/box_one"
                 android:layout_width="350dp"
                 android:layout_height="80dp"
                 android:layout_gravity="center"
-                android:foregroundGravity="center"
-                android:background="@drawable/bg_status">
+                android:background="@drawable/bg_status"
+                android:foregroundGravity="center">
+
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/bg_img_back"
                     android:layout_width="50dp"
                     android:layout_height="50dp"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="15dp"
                     android:background="@drawable/bg_status_gold"
                     android:padding="1dp"
-                    android:layout_marginTop="15dp"
-                    android:layout_marginStart="15dp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 
@@ -148,6 +162,7 @@
                         tools:ignore="UseAppTint" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/details_list_service_card"
                     android:layout_width="wrap_content"
@@ -190,34 +205,37 @@
 
                     </LinearLayout>
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:src="@drawable/arrow_right"
-                    android:rotation="-45"
-                    android:tint="@color/gray"
+                    android:layout_margin="20dp"
                     android:alpha="0.4"
+                    android:rotation="-45"
+                    android:src="@drawable/arrow_right"
+                    android:tint="@color/gray"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    android:layout_margin="20dp"
                     tools:ignore="UseAppTint" />
             </androidx.constraintlayout.widget.ConstraintLayout>
+
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/box_two"
-                android:layout_marginTop="10dp"
                 android:layout_width="350dp"
                 android:layout_height="80dp"
                 android:layout_gravity="center"
-                android:foregroundGravity="center"
-                android:background="@drawable/bg_status">
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_status"
+                android:foregroundGravity="center">
+
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/bg_img_back_two"
                     android:layout_width="50dp"
                     android:layout_height="50dp"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="15dp"
                     android:background="@drawable/bg_status_gold"
                     android:padding="1dp"
-                    android:layout_marginTop="15dp"
-                    android:layout_marginStart="15dp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 
@@ -234,6 +252,7 @@
                         tools:ignore="UseAppTint" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/details_list_service_card_two"
                     android:layout_width="wrap_content"
@@ -276,34 +295,37 @@
 
                     </LinearLayout>
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:src="@drawable/arrow_right"
-                    android:rotation="-45"
-                    android:tint="@color/gray"
+                    android:layout_margin="20dp"
                     android:alpha="0.4"
+                    android:rotation="-45"
+                    android:src="@drawable/arrow_right"
+                    android:tint="@color/gray"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    android:layout_margin="20dp"
                     tools:ignore="UseAppTint" />
             </androidx.constraintlayout.widget.ConstraintLayout>
+
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/box_three"
-                android:layout_marginTop="10dp"
                 android:layout_width="350dp"
                 android:layout_height="80dp"
                 android:layout_gravity="center"
-                android:foregroundGravity="center"
-                android:background="@drawable/bg_status">
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_status"
+                android:foregroundGravity="center">
+
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/bg_img_back_three"
                     android:layout_width="50dp"
                     android:layout_height="50dp"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="15dp"
                     android:background="@drawable/bg_status_gold"
                     android:padding="1dp"
-                    android:layout_marginTop="15dp"
-                    android:layout_marginStart="15dp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 
@@ -320,6 +342,7 @@
                         tools:ignore="UseAppTint" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/details_list_service_card_three"
                     android:layout_width="wrap_content"
@@ -362,34 +385,37 @@
 
                     </LinearLayout>
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:src="@drawable/arrow_right"
-                    android:rotation="-45"
-                    android:tint="@color/gray"
+                    android:layout_margin="20dp"
                     android:alpha="0.4"
+                    android:rotation="-45"
+                    android:src="@drawable/arrow_right"
+                    android:tint="@color/gray"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    android:layout_margin="20dp"
                     tools:ignore="UseAppTint" />
             </androidx.constraintlayout.widget.ConstraintLayout>
+
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/box_f"
-                android:layout_marginTop="10dp"
                 android:layout_width="350dp"
                 android:layout_height="80dp"
                 android:layout_gravity="center"
-                android:foregroundGravity="center"
-                android:background="@drawable/bg_status">
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_status"
+                android:foregroundGravity="center">
+
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/bg_img_back_f"
                     android:layout_width="50dp"
                     android:layout_height="50dp"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="15dp"
                     android:background="@drawable/bg_status_gold"
                     android:padding="1dp"
-                    android:layout_marginTop="15dp"
-                    android:layout_marginStart="15dp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 
@@ -406,6 +432,7 @@
                         tools:ignore="UseAppTint" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/details_list_service_card_f"
                     android:layout_width="wrap_content"
@@ -448,20 +475,92 @@
 
                     </LinearLayout>
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:src="@drawable/arrow_right"
-                    android:rotation="-45"
-                    android:tint="@color/gray"
+                    android:layout_margin="20dp"
                     android:alpha="0.4"
+                    android:rotation="-45"
+                    android:src="@drawable/arrow_right"
+                    android:tint="@color/gray"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    android:layout_margin="20dp"
                     tools:ignore="UseAppTint" />
             </androidx.constraintlayout.widget.ConstraintLayout>
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toTopOf="@id/gptNav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
 
+      <androidx.appcompat.widget.AppCompatEditText
+          android:id="@+id/textMessage"
+          android:layout_width="300dp"
+          android:layout_height="60dp"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toTopOf="parent"
+          app:layout_constraintBottom_toBottomOf="parent"
+          android:layout_marginStart="12dp"
+          android:background="@drawable/bg_edittext"
+          android:focusable="true"
+          android:focusableInTouchMode="true"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/sendMessageBtn"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:maxLines="5"
+            android:minLines="1"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/bg_gold_btn"
+            app:layout_constraintTop_toTopOf="@id/textMessage"
+            app:layout_constraintBottom_toBottomOf="@id/textMessage"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:elevation="10dp"
+            android:rotation="-45"
+            android:src="@drawable/send"
+            android:tint="@color/bg_color"
+            app:layout_constraintBottom_toBottomOf="@id/sendMessageBtn"
+            app:layout_constraintEnd_toEndOf="@id/sendMessageBtn"
+            app:layout_constraintStart_toStartOf="@id/sendMessageBtn"
+            app:layout_constraintTop_toTopOf="@id/sendMessageBtn"
+            tools:ignore="UseAppTint" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <com.melikash98.morphnavbar.MorphNavBar
+        android:id="@+id/gptNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:lbv_activeIconColor="@color/bg_color"
+        app:lbv_animationDuration="1400"
+        app:lbv_badgeBackgroundColor="@color/red_medium"
+        app:lbv_badgeTextColor="@color/white"
+        app:lbv_barBottomMargin="0dp"
+        app:lbv_barColor="@android:color/transparent"
+        app:lbv_barHeight="100dp"
+        app:lbv_barRadius="26dp"
+        app:lbv_barSideMargin="0dp"
+        app:lbv_inactiveIconColor="@color/gray"
+        app:lbv_itemIconSize="24dp"
+        app:lbv_labelFontFamily="sans-serif"
+        app:lbv_labelTextSize="14sp"
+        app:lbv_selectedColor="@color/gold"
+        app:lbv_shadowBlur="12dp"
+        app:lbv_shadowColor="#66000000"
+        app:lbv_shadowDy="4dp"
+        app:lbv_showLabelOnlyOnSelected="false"
+        app:lbv_showLabels="true"
+        app:lbv_unselectedColor="@color/gray" />
 </androidx.constraintlayout.widget.ConstraintLayout>

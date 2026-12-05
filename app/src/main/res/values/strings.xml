@@ -65,4 +65,5 @@
     <string name="text_question_default_des_three">Quick developer answer</string>
     <string name="text_question_default_foure">Show similar projects</string>
     <string name="text_question_default_des_foure">From my portfolio</string>
+    <string name="as">Ask Something</string>
 </resources>
