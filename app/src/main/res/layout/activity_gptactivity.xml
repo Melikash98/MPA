@@ -50,7 +50,7 @@
         android:id="@+id/circle_star"
         android:layout_width="120dp"
         android:layout_height="120dp"
-        android:layout_marginTop="90dp"
+        android:layout_marginTop="40dp"
         android:background="@drawable/bg_message_circle"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -104,7 +104,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/txt_two_question"
-        android:layout_marginTop="50dp"
+        android:layout_marginTop="30dp"
         android:layout_marginStart="30dp"
         android:layout_marginEnd="30dp">
         <LinearLayout
@@ -113,8 +113,353 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical">
 
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/box_one"
+                android:layout_width="350dp"
+                android:layout_height="80dp"
+                android:layout_gravity="center"
+                android:foregroundGravity="center"
+                android:background="@drawable/bg_status">
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/bg_img_back"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/bg_status_gold"
+                    android:padding="1dp"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginStart="15dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        android:id="@+id/img_service_list_card"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/service_icon"
+                        android:tint="@color/gold_light"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="UseAppTint" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/details_list_service_card"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    app:layout_constraintStart_toEndOf="@id/bg_img_back"
+                    app:layout_constraintTop_toTopOf="@id/bg_img_back">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <TextView
+                            android:id="@+id/title_services_list_card"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/tittle_font"
+                            android:text="@string/text_question_default_two"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/white"
+                            android:textDirection="ltr"
+                            android:textFontWeight="800"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/description_services_list_card"
+                            android:layout_width="200dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="1dp"
+                            android:alpha="0.4"
+                            android:fontFamily="@font/body_entry_font"
+                            android:text="@string/text_question_default_des_two"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textDirection="ltr"
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/arrow_right"
+                    android:rotation="-45"
+                    android:tint="@color/gray"
+                    android:alpha="0.4"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    android:layout_margin="20dp"
+                    tools:ignore="UseAppTint" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/box_two"
+                android:layout_marginTop="10dp"
+                android:layout_width="350dp"
+                android:layout_height="80dp"
+                android:layout_gravity="center"
+                android:foregroundGravity="center"
+                android:background="@drawable/bg_status">
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/bg_img_back_two"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/bg_status_gold"
+                    android:padding="1dp"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginStart="15dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        android:id="@+id/img_service_list_card_two"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/projects"
+                        android:tint="@color/gold_light"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="UseAppTint" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/details_list_service_card_two"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    app:layout_constraintStart_toEndOf="@id/bg_img_back_two"
+                    app:layout_constraintTop_toTopOf="@id/bg_img_back_two">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <TextView
+                            android:id="@+id/title_services_list_card_two"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/tittle_font"
+                            android:text="@string/text_question_default_three"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/white"
+                            android:textDirection="ltr"
+                            android:textFontWeight="800"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/description_services_list_card_two"
+                            android:layout_width="200dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="1dp"
+                            android:alpha="0.4"
+                            android:fontFamily="@font/body_entry_font"
+                            android:text="@string/text_question_default_des_three"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textDirection="ltr"
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/arrow_right"
+                    android:rotation="-45"
+                    android:tint="@color/gray"
+                    android:alpha="0.4"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    android:layout_margin="20dp"
+                    tools:ignore="UseAppTint" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/box_three"
+                android:layout_marginTop="10dp"
+                android:layout_width="350dp"
+                android:layout_height="80dp"
+                android:layout_gravity="center"
+                android:foregroundGravity="center"
+                android:background="@drawable/bg_status">
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/bg_img_back_three"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/bg_status_gold"
+                    android:padding="1dp"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginStart="15dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        android:id="@+id/img_service_list_card_three"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/project_icon"
+                        android:tint="@color/gold_light"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="UseAppTint" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/details_list_service_card_three"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    app:layout_constraintStart_toEndOf="@id/bg_img_back_three"
+                    app:layout_constraintTop_toTopOf="@id/bg_img_back_three">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <TextView
+                            android:id="@+id/title_services_list_card_three"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/tittle_font"
+                            android:text="@string/text_question_default_foure"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/white"
+                            android:textDirection="ltr"
+                            android:textFontWeight="800"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/description_services_list_card_three"
+                            android:layout_width="200dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="1dp"
+                            android:alpha="0.4"
+                            android:fontFamily="@font/body_entry_font"
+                            android:text="@string/text_question_default_des_foure"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textDirection="ltr"
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/arrow_right"
+                    android:rotation="-45"
+                    android:tint="@color/gray"
+                    android:alpha="0.4"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    android:layout_margin="20dp"
+                    tools:ignore="UseAppTint" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/box_f"
+                android:layout_marginTop="10dp"
+                android:layout_width="350dp"
+                android:layout_height="80dp"
+                android:layout_gravity="center"
+                android:foregroundGravity="center"
+                android:background="@drawable/bg_status">
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/bg_img_back_f"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/bg_status_gold"
+                    android:padding="1dp"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginStart="15dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        android:id="@+id/img_service_list_card_f"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/sign"
+                        android:tint="@color/gold_light"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="UseAppTint" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/details_list_service_card_f"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    app:layout_constraintStart_toEndOf="@id/bg_img_back_f"
+                    app:layout_constraintTop_toTopOf="@id/bg_img_back_f">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <TextView
+                            android:id="@+id/title_services_list_card_f"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/tittle_font"
+                            android:text="@string/text_question_default_one"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/white"
+                            android:textDirection="ltr"
+                            android:textFontWeight="800"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/description_services_list_card_f"
+                            android:layout_width="200dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="1dp"
+                            android:alpha="0.4"
+                            android:fontFamily="@font/body_entry_font"
+                            android:text="@string/text_question_default_des_one"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textDirection="ltr"
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/arrow_right"
+                    android:rotation="-45"
+                    android:tint="@color/gray"
+                    android:alpha="0.4"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    android:layout_margin="20dp"
+                    tools:ignore="UseAppTint" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
