@@ -51,23 +51,7 @@ public class GPTActivity extends AppCompatActivity {
         navBar = findViewById(R.id.gptNav);
         message = findViewById(R.id.textMessage);
         sendBtn = findViewById(R.id.sendMessageBtn);
-        main = findViewById(R.id.main);
-        backBtn = findViewById(R.id.back_qeustion_activity);
-        box = new ConstraintLayout[]{
-                findViewById(R.id.box_one),
-                findViewById(R.id.box_two),
-                findViewById(R.id.box_three),
-                findViewById(R.id.box_f)
-        };
 
-        titles = new TextView[]{
-                findViewById(R.id.title_services_list_card),
-                findViewById(R.id.title_services_list_card_two),
-                findViewById(R.id.title_services_list_card_three),
-                findViewById(R.id.title_services_list_card_f)
-        };
-
-        message.setText(titles[0].getText());
     }
     private void setupBoxes() {
 
@@ -136,39 +120,5 @@ public class GPTActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
-    }
-    @Override
-    public boolean dispatchTouchEvent(MotionEvent event) {
-
-        if (event.getAction() == MotionEvent.ACTION_DOWN
-                && keyboardVisible
-                && message != null) {
-
-            Rect rect = new Rect();
-
-            message.getGlobalVisibleRect(rect);
-
-            if (!rect.contains(
-                    (int) event.getRawX(),
-                    (int) event.getRawY()
-            )) {
-
-                InputMethodManager imm =
-                        (InputMethodManager) getSystemService(
-                                Context.INPUT_METHOD_SERVICE
-                        );
-
-                if (imm != null) {
-                    imm.hideSoftInputFromWindow(
-                            message.getWindowToken(), 0
-                    );
-                }
-
-                message.clearFocus();
-                main.requestFocus();
-            }
-        }
-
-        return super.dispatchTouchEvent(event);
     }
 }
