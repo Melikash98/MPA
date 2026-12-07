@@ -2,6 +2,7 @@ package com.melikash98.mpa;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.AppCompatButton;
@@ -15,6 +16,7 @@ public class RequestProjectActivity extends AppCompatActivity {
     private ConstraintLayout backBtn;
     private AppCompatButton nextBtn;
     private ConstraintLayout typeLayout;
+    private ImageView back,icon;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -22,6 +24,7 @@ public class RequestProjectActivity extends AppCompatActivity {
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_request_project);
         findID();
+        typeLayout.setVisibility(View.VISIBLE);
         backBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -31,15 +34,21 @@ public class RequestProjectActivity extends AppCompatActivity {
         nextBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
+                setUpDetailsLayout();
             }
         });
 
     }
+    private void setUpDetailsLayout(){
+        typeLayout.setVisibility(View.GONE);
 
+    }
     private void findID() {
         backBtn = findViewById(R.id.back_reuest_project_activity);
         nextBtn=findViewById(R.id.next_btn_request);
         typeLayout=findViewById(R.id.typeLayout);
+        back = findViewById(R.id.o);
+        icon = findViewById(R.id.icon);
+
     }
 }
