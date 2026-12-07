@@ -17,6 +17,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.melikash98.editify.CustomInputEdit;
 import com.melikash98.morphnavbar.MorphNavBar;
@@ -28,7 +29,8 @@ public class GPTActivity extends AppCompatActivity {
     private AppCompatButton sendBtn;
     private ConstraintLayout[] box;
     private TextView[] titles;
-    private ConstraintLayout main,backBtn;
+    private ConstraintLayout main, backBtn, defaultBody, messageBody;
+    private RecyclerView messagesRec;
     private boolean keyboardVisible = false;
 
     @Override
@@ -42,7 +44,15 @@ public class GPTActivity extends AppCompatActivity {
         backBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-               finish();
+                finish();
+            }
+        });
+        defaultBody.setVisibility(View.VISIBLE);
+        sendBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                defaultBody.setVisibility(View.GONE);
+                messageBody.setVisibility(View.VISIBLE);
             }
         });
     }
@@ -51,8 +61,19 @@ public class GPTActivity extends AppCompatActivity {
         navBar = findViewById(R.id.gptNav);
         message = findViewById(R.id.textMessage);
         sendBtn = findViewById(R.id.sendMessageBtn);
-
+        main = findViewById(R.id.main);
+        backBtn = findViewById(R.id.back_qeustion_activity);
+        box = new ConstraintLayout[]{
+                findViewById(R.id.box_one),
+                findViewById(R.id.box_two),
+                findViewById(R.id.box_three),
+                findViewById(R.id.box_f)
+        };
+        defaultBody = findViewById(R.id.default_main);
+        messageBody = findViewById(R.id.message_main);
+        messagesRec = findViewById(R.id.message_rec);
     }
+
     private void setupBoxes() {
 
         for (int i = 0; i < box.length; i++) {
