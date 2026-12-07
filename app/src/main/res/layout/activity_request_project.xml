@@ -68,37 +68,94 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
-                <ImageView
-                    android:id="@+id/o"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_gravity="start"
-                    android:background="@drawable/bg_gold_border_btn"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <ImageView
-                    android:id="@+id/icon"
-                    android:layout_width="15dp"
-                    android:layout_height="15dp"
-                    android:background="@drawable/dot"
-                    android:backgroundTint="@color/gold"
-                    app:layout_constraintBottom_toBottomOf="@id/o"
-                    app:layout_constraintEnd_toEndOf="@id/o"
-                    app:layout_constraintStart_toStartOf="@id/o"
-                    app:layout_constraintTop_toTopOf="@id/o" />
-                <TextView
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/selected_rings1"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:fontFamily="@font/body_entry_font"
-                    android:fontFeatureSettings="700"
-                    android:text="@string/type_request"
-                    android:textColor="@color/white"
-                    app:layout_constraintEnd_toEndOf="@id/o"
-                    app:layout_constraintStart_toStartOf="@id/o"
-                    app:layout_constraintTop_toBottomOf="@id/o" />
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        android:id="@+id/ring1"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_gravity="start"
+                        android:background="@drawable/bg_gold_border_btn"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        android:id="@+id/dot1"
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:background="@drawable/dot"
+                        android:backgroundTint="@color/gold"
+                        app:layout_constraintBottom_toBottomOf="@id/ring1"
+                        app:layout_constraintEnd_toEndOf="@id/ring1"
+                        app:layout_constraintStart_toStartOf="@id/ring1"
+                        app:layout_constraintTop_toTopOf="@id/ring1" />
+
+                    <TextView
+                        android:id="@+id/label1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:fontFamily="@font/body_entry_font"
+                        android:fontFeatureSettings="700"
+                        android:text="@string/type_request"
+                        android:textColor="@color/white"
+                        app:layout_constraintEnd_toEndOf="@id/ring1"
+                        app:layout_constraintStart_toStartOf="@id/ring1"
+                        app:layout_constraintTop_toBottomOf="@id/ring1" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/Selected_rings1_finish"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        android:id="@+id/ring1_finish"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_gravity="start"
+                        android:background="@drawable/bg_gold_btn"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        android:id="@+id/check1_finish"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:background="@drawable/check"
+                        android:backgroundTint="@color/bg_color"
+                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="@id/ring1_finish"
+                        app:layout_constraintEnd_toEndOf="@id/ring1_finish"
+                        app:layout_constraintStart_toStartOf="@id/ring1_finish"
+                        app:layout_constraintTop_toTopOf="@id/ring1_finish" />
+
+                    <TextView
+                        android:id="@+id/label1_finish"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:alpha="0.3"
+                        android:fontFamily="@font/body_entry_font"
+                        android:fontFeatureSettings="700"
+                        android:text="@string/type_request"
+                        android:textColor="@color/gray"
+                        app:layout_constraintEnd_toEndOf="@id/ring1_finish"
+                        app:layout_constraintStart_toStartOf="@id/ring1_finish"
+                        app:layout_constraintTop_toBottomOf="@id/ring1_finish" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <View
@@ -110,7 +167,15 @@
                 app:layout_constraintBottom_toBottomOf="@id/circle_selected"
                 app:layout_constraintStart_toEndOf="@id/circle_selected"
                 app:layout_constraintTop_toTopOf="@id/circle_selected" />
-
+            <View
+                android:visibility="gone"
+                android:id="@+id/vo_fill"
+                android:layout_width="55dp"
+                android:layout_height="2dp"
+                android:background="@color/gold"
+                app:layout_constraintBottom_toBottomOf="@id/vo"
+                app:layout_constraintStart_toStartOf="@id/vo"
+                app:layout_constraintTop_toTopOf="@id/vo" />
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/circle_inSelectsd_one"
                 android:layout_width="wrap_content"
@@ -119,43 +184,139 @@
                 app:layout_constraintStart_toEndOf="@id/vo"
                 app:layout_constraintTop_toTopOf="parent">
 
-                <ImageView
-                    android:id="@+id/t"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_gravity="start"
-                    android:background="@drawable/bg_status"
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/unSelected_rings2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
+                    app:layout_constraintTop_toTopOf="parent">
+                    <ImageView
+                        android:id="@+id/ring2_un"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_gravity="start"
+                        android:background="@drawable/bg_status"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:alpha="0.4"
+                        android:fontFamily="@font/subtittle_entry_font"
+                        android:text="2"
+                        android:textColor="@color/gray"
+                        android:textFontWeight="800"
+                        android:textSize="18sp"
+                        app:layout_constraintBottom_toBottomOf="@id/ring2_un"
+                        app:layout_constraintEnd_toEndOf="@id/ring2_un"
+                        app:layout_constraintStart_toStartOf="@id/ring2_un"
+                        app:layout_constraintTop_toTopOf="@id/ring2_un" />
+                    <TextView
+                        android:id="@+id/label2_un"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:alpha="0.5"
+                        android:fontFamily="@font/body_entry_font"
+                        android:fontFeatureSettings="700"
+                        android:text="@string/details_request"
+                        android:textColor="@color/gray"
+                        app:layout_constraintEnd_toEndOf="@id/ring2_un"
+                        app:layout_constraintStart_toStartOf="@id/ring2_un"
+                        app:layout_constraintTop_toBottomOf="@id/ring2_un" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:visibility="gone"
+                    android:id="@+id/selected_rings2"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:alpha="0.4"
-                    android:fontFamily="@font/subtittle_entry_font"
-                    android:text="2"
-                    android:textColor="@color/gray"
-                    android:textFontWeight="800"
-                    android:textSize="18sp"
-                    app:layout_constraintBottom_toBottomOf="@id/t"
-                    app:layout_constraintEnd_toEndOf="@id/t"
-                    app:layout_constraintStart_toStartOf="@id/t"
-                    app:layout_constraintTop_toTopOf="@id/t" />
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
 
-                <TextView
+                    <ImageView
+                        android:id="@+id/ring2"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_gravity="start"
+                        android:background="@drawable/bg_gold_border_btn"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        android:id="@+id/dot2"
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:background="@drawable/dot"
+                        android:backgroundTint="@color/gold"
+                        app:layout_constraintBottom_toBottomOf="@id/ring2"
+                        app:layout_constraintEnd_toEndOf="@id/ring2"
+                        app:layout_constraintStart_toStartOf="@id/ring2"
+                        app:layout_constraintTop_toTopOf="@id/ring2" />
+
+                    <TextView
+                        android:id="@+id/label2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:fontFamily="@font/body_entry_font"
+                        android:fontFeatureSettings="700"
+                        android:text="@string/details_request"
+                        android:textColor="@color/white"
+                        app:layout_constraintEnd_toEndOf="@id/ring2"
+                        app:layout_constraintStart_toStartOf="@id/ring2"
+                        app:layout_constraintTop_toBottomOf="@id/ring2" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/Selected_rings2_finish"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:alpha="0.5"
-                    android:fontFamily="@font/body_entry_font"
-                    android:fontFeatureSettings="700"
-                    android:text="@string/details_request"
-                    android:textColor="@color/gray"
-                    app:layout_constraintEnd_toEndOf="@id/t"
-                    app:layout_constraintStart_toStartOf="@id/t"
-                    app:layout_constraintTop_toBottomOf="@id/t" />
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        android:id="@+id/ring2_finish"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_gravity="start"
+                        android:background="@drawable/bg_gold_btn"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        android:id="@+id/check2_finish"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:background="@drawable/check"
+                        android:backgroundTint="@color/bg_color"
+                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="@id/ring2_finish"
+                        app:layout_constraintEnd_toEndOf="@id/ring2_finish"
+                        app:layout_constraintStart_toStartOf="@id/ring2_finish"
+                        app:layout_constraintTop_toTopOf="@id/ring2_finish" />
+
+                    <TextView
+                        android:id="@+id/label2_finish"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:alpha="0.3"
+                        android:fontFamily="@font/body_entry_font"
+                        android:fontFeatureSettings="700"
+                        android:text="@string/details_request"
+                        android:textColor="@color/gray"
+                        app:layout_constraintEnd_toEndOf="@id/ring2_finish"
+                        app:layout_constraintStart_toStartOf="@id/ring2_finish"
+                        app:layout_constraintTop_toBottomOf="@id/ring2_finish" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <View
@@ -167,7 +328,15 @@
                 app:layout_constraintBottom_toBottomOf="@id/circle_inSelectsd_one"
                 app:layout_constraintStart_toEndOf="@id/circle_inSelectsd_one"
                 app:layout_constraintTop_toTopOf="@id/circle_inSelectsd_one" />
-
+            <View
+                android:visibility="gone"
+                android:id="@+id/vt_fill"
+                android:layout_width="55dp"
+                android:layout_height="2dp"
+                android:background="@color/gold"
+                app:layout_constraintBottom_toBottomOf="@id/vt"
+                app:layout_constraintStart_toStartOf="@id/vt"
+                app:layout_constraintTop_toTopOf="@id/vt" />
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/circle_inSelectsd_two"
                 android:layout_width="wrap_content"
@@ -176,43 +345,139 @@
                 app:layout_constraintStart_toEndOf="@id/vt"
                 app:layout_constraintTop_toTopOf="parent">
 
-                <ImageView
-                    android:id="@+id/th"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_gravity="start"
-                    android:background="@drawable/bg_status"
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/unSelected_rings3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
+                    app:layout_constraintTop_toTopOf="parent">
+                    <ImageView
+                        android:id="@+id/ring3_un"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_gravity="start"
+                        android:background="@drawable/bg_status"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:alpha="0.4"
+                        android:fontFamily="@font/subtittle_entry_font"
+                        android:text="3"
+                        android:textColor="@color/gray"
+                        android:textFontWeight="800"
+                        android:textSize="18sp"
+                        app:layout_constraintBottom_toBottomOf="@id/ring3_un"
+                        app:layout_constraintEnd_toEndOf="@id/ring3_un"
+                        app:layout_constraintStart_toStartOf="@id/ring3_un"
+                        app:layout_constraintTop_toTopOf="@id/ring3_un" />
+                    <TextView
+                        android:id="@+id/label3_un"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:alpha="0.5"
+                        android:fontFamily="@font/body_entry_font"
+                        android:fontFeatureSettings="700"
+                        android:text="@string/budget_request"
+                        android:textColor="@color/gray"
+                        app:layout_constraintEnd_toEndOf="@id/ring3_un"
+                        app:layout_constraintStart_toStartOf="@id/ring3_un"
+                        app:layout_constraintTop_toBottomOf="@id/ring3_un" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:visibility="gone"
+                    android:id="@+id/selected_rings3"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:alpha="0.4"
-                    android:fontFamily="@font/subtittle_entry_font"
-                    android:text="3"
-                    android:textColor="@color/gray"
-                    android:textFontWeight="800"
-                    android:textSize="18sp"
-                    app:layout_constraintBottom_toBottomOf="@id/th"
-                    app:layout_constraintEnd_toEndOf="@id/th"
-                    app:layout_constraintStart_toStartOf="@id/th"
-                    app:layout_constraintTop_toTopOf="@id/th" />
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
 
-                <TextView
+                    <ImageView
+                        android:id="@+id/ring3"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_gravity="start"
+                        android:background="@drawable/bg_gold_border_btn"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        android:id="@+id/dot3"
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:background="@drawable/dot"
+                        android:backgroundTint="@color/gold"
+                        app:layout_constraintBottom_toBottomOf="@id/ring3"
+                        app:layout_constraintEnd_toEndOf="@id/ring3"
+                        app:layout_constraintStart_toStartOf="@id/ring3"
+                        app:layout_constraintTop_toTopOf="@id/ring3" />
+
+                    <TextView
+                        android:id="@+id/label3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:fontFamily="@font/body_entry_font"
+                        android:fontFeatureSettings="700"
+                        android:text="@string/budget_request"
+                        android:textColor="@color/white"
+                        app:layout_constraintEnd_toEndOf="@id/ring3"
+                        app:layout_constraintStart_toStartOf="@id/ring3"
+                        app:layout_constraintTop_toBottomOf="@id/ring3" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/Selected_rings3_finish"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:alpha="0.5"
-                    android:fontFamily="@font/body_entry_font"
-                    android:fontFeatureSettings="700"
-                    android:text="@string/budget_request"
-                    android:textColor="@color/gray"
-                    app:layout_constraintEnd_toEndOf="@id/th"
-                    app:layout_constraintStart_toStartOf="@id/th"
-                    app:layout_constraintTop_toBottomOf="@id/th" />
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        android:id="@+id/ring3_finish"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_gravity="start"
+                        android:background="@drawable/bg_gold_btn"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        android:id="@+id/check3_finish"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:background="@drawable/check"
+                        android:backgroundTint="@color/bg_color"
+                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="@id/ring3_finish"
+                        app:layout_constraintEnd_toEndOf="@id/ring3_finish"
+                        app:layout_constraintStart_toStartOf="@id/ring3_finish"
+                        app:layout_constraintTop_toTopOf="@id/ring3_finish" />
+
+                    <TextView
+                        android:id="@+id/label3_finish"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:alpha="0.3"
+                        android:fontFamily="@font/body_entry_font"
+                        android:fontFeatureSettings="700"
+                        android:text="@string/budget_request"
+                        android:textColor="@color/gray"
+                        app:layout_constraintEnd_toEndOf="@id/ring3_finish"
+                        app:layout_constraintStart_toStartOf="@id/ring3_finish"
+                        app:layout_constraintTop_toBottomOf="@id/ring3_finish" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <View
@@ -224,7 +489,15 @@
                 app:layout_constraintBottom_toBottomOf="@id/circle_inSelectsd_two"
                 app:layout_constraintStart_toEndOf="@id/circle_inSelectsd_two"
                 app:layout_constraintTop_toTopOf="@id/circle_inSelectsd_two" />
-
+            <View
+                android:visibility="gone"
+                android:id="@+id/vth_fill"
+                android:layout_width="55dp"
+                android:layout_height="2dp"
+                android:background="@color/gold"
+                app:layout_constraintBottom_toBottomOf="@id/vth"
+                app:layout_constraintStart_toStartOf="@id/vth"
+                app:layout_constraintTop_toTopOf="@id/vth" />
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/circle_inSelectsd_three"
                 android:layout_width="wrap_content"
@@ -233,43 +506,140 @@
                 app:layout_constraintStart_toEndOf="@id/vth"
                 app:layout_constraintTop_toTopOf="parent">
 
-                <ImageView
-                    android:id="@+id/f"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_gravity="start"
-                    android:background="@drawable/bg_status"
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/unSelected_rings4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
+                    app:layout_constraintTop_toTopOf="parent">
+                    <ImageView
+                        android:id="@+id/ring4_un"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_gravity="start"
+                        android:background="@drawable/bg_status"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:alpha="0.4"
+                        android:fontFamily="@font/subtittle_entry_font"
+                        android:text="4"
+                        android:textColor="@color/gray"
+                        android:textFontWeight="800"
+                        android:textSize="18sp"
+                        app:layout_constraintBottom_toBottomOf="@id/ring4_un"
+                        app:layout_constraintEnd_toEndOf="@id/ring4_un"
+                        app:layout_constraintStart_toStartOf="@id/ring4_un"
+                        app:layout_constraintTop_toTopOf="@id/ring4_un" />
+                    <TextView
+                        android:id="@+id/label4_un"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:alpha="0.5"
+                        android:fontFamily="@font/body_entry_font"
+                        android:fontFeatureSettings="700"
+                        android:text="@string/review_request"
+                        android:textColor="@color/gray"
+                        app:layout_constraintEnd_toEndOf="@id/ring4_un"
+                        app:layout_constraintStart_toStartOf="@id/ring4_un"
+                        app:layout_constraintTop_toBottomOf="@id/ring4_un" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:visibility="gone"
+                    android:id="@+id/selected_rings4"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:alpha="0.4"
-                    android:fontFamily="@font/subtittle_entry_font"
-                    android:text="4"
-                    android:textColor="@color/gray"
-                    android:textFontWeight="800"
-                    android:textSize="18sp"
-                    app:layout_constraintBottom_toBottomOf="@id/f"
-                    app:layout_constraintEnd_toEndOf="@id/f"
-                    app:layout_constraintStart_toStartOf="@id/f"
-                    app:layout_constraintTop_toTopOf="@id/f" />
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
 
-                <TextView
+                    <ImageView
+                        android:id="@+id/ring4"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_gravity="start"
+                        android:background="@drawable/bg_gold_border_btn"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        android:id="@+id/dot4"
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:background="@drawable/dot"
+                        android:backgroundTint="@color/gold"
+                        app:layout_constraintBottom_toBottomOf="@id/ring4"
+                        app:layout_constraintEnd_toEndOf="@id/ring4"
+                        app:layout_constraintStart_toStartOf="@id/ring4"
+                        app:layout_constraintTop_toTopOf="@id/ring4" />
+
+                    <TextView
+                        android:id="@+id/label4"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:fontFamily="@font/body_entry_font"
+                        android:fontFeatureSettings="700"
+                        android:text="@string/review_request"
+                        android:textColor="@color/white"
+                        app:layout_constraintEnd_toEndOf="@id/ring4"
+                        app:layout_constraintStart_toStartOf="@id/ring4"
+                        app:layout_constraintTop_toBottomOf="@id/ring4" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/Selected_rings4_finish"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:alpha="0.5"
-                    android:fontFamily="@font/body_entry_font"
-                    android:fontFeatureSettings="700"
-                    android:text="@string/review_request"
-                    android:textColor="@color/gray"
-                    app:layout_constraintEnd_toEndOf="@id/f"
-                    app:layout_constraintStart_toStartOf="@id/f"
-                    app:layout_constraintTop_toBottomOf="@id/f" />
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        android:id="@+id/ring4_finish"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_gravity="start"
+                        android:background="@drawable/bg_gold_btn"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        android:id="@+id/check4_finish"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:background="@drawable/check"
+                        android:backgroundTint="@color/bg_color"
+                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="@id/ring4_finish"
+                        app:layout_constraintEnd_toEndOf="@id/ring4_finish"
+                        app:layout_constraintStart_toStartOf="@id/ring4_finish"
+                        app:layout_constraintTop_toTopOf="@id/ring4_finish" />
+
+                    <TextView
+                        android:id="@+id/label4_finish"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:alpha="0.3"
+                        android:fontFamily="@font/body_entry_font"
+                        android:fontFeatureSettings="700"
+                        android:text="@string/review_request"
+                        android:textColor="@color/gray"
+                        app:layout_constraintEnd_toEndOf="@id/ring4_finish"
+                        app:layout_constraintStart_toStartOf="@id/ring4_finish"
+                        app:layout_constraintTop_toBottomOf="@id/ring4_finish" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
@@ -278,9 +648,9 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/typeLayout"
-        android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/location_request">
@@ -296,39 +666,43 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/detailsLayout"
-        android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/location_request">
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/budgetLayout"
-        android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/location_request">
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/reviewLayout"
-        android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/location_request">
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/next_btn_request"
         android:layout_width="match_parent"
@@ -336,7 +710,7 @@
         android:layout_marginStart="40dp"
         android:layout_marginEnd="40dp"
         android:layout_marginBottom="30dp"
-        android:background="@drawable/bg_bottom"
+        android:background="@drawable/bg_gold_btn"
         android:text="@string/Continue"
         android:textAllCaps="false"
         android:textColor="@color/bg_color"
