@@ -37,7 +37,6 @@ public class HireMeActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 startActivity(new Intent(HireMeActivity.this,RequestProjectActivity.class));
-                finish();
             }
         });
         servicesBtn.setOnClickListener(new View.OnClickListener() {

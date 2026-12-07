@@ -66,4 +66,18 @@
     <string name="text_question_default_foure">Show similar projects</string>
     <string name="text_question_default_des_foure">From my portfolio</string>
     <string name="as">Ask Something</string>
+    <string name="new_request">New project request</string>
+    <string name="type_request">Type</string>
+    <string name="details_request">Details</string>
+    <string name="budget_request">Budget</string>
+    <string name="review_request">Review</string>
+    <string name="text_one_request">What are you building?</string>
+    <string name="text_two_request">Pick the closest match, you can add details next.</string>
+    <string name="box_one_request">Android app</string>
+    <string name="box_two_request">Web application</string>
+    <string name="box_three_request">Backend / API</string>
+    <string name="box_four_request">UI / UX design</string>
+    <string name="box_five_request">Library / SDK</string>
+    <string name="box_sex_request">Something else</string>
+    <string name="Continue">Continue</string>
 </resources>

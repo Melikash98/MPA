@@ -1,11 +1,315 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/bg_color"
     tools:context=".RequestProjectActivity">
 
-  </androidx.constraintlayout.widget.ConstraintLayout>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/back_reuest_project_activity"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:layout_margin="40dp"
+        android:background="@drawable/bg_status"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:background="@drawable/back_icon"
+            android:backgroundTint="@color/white"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        android:id="@+id/name_page"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/tittle_font"
+        android:text="@string/new_request"
+        android:textColor="@color/white"
+        android:textFontWeight="800"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toBottomOf="@id/back_reuest_project_activity"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/back_reuest_project_activity" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/location_request"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="35dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/back_reuest_project_activity">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/circle_selected"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:id="@+id/o"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="start"
+                    android:background="@drawable/bg_gold_border_btn"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ImageView
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:background="@drawable/dot"
+                    android:backgroundTint="@color/gold"
+                    app:layout_constraintBottom_toBottomOf="@id/o"
+                    app:layout_constraintEnd_toEndOf="@id/o"
+                    app:layout_constraintStart_toStartOf="@id/o"
+                    app:layout_constraintTop_toTopOf="@id/o" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:fontFamily="@font/body_entry_font"
+                    android:fontFeatureSettings="700"
+                    android:text="@string/type_request"
+                    android:textColor="@color/white"
+                    app:layout_constraintEnd_toEndOf="@id/o"
+                    app:layout_constraintStart_toStartOf="@id/o"
+                    app:layout_constraintTop_toBottomOf="@id/o" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <View
+                android:id="@+id/vo"
+                android:layout_width="55dp"
+                android:layout_height="2dp"
+                android:alpha="0.2"
+                android:background="@drawable/bg_line"
+                app:layout_constraintBottom_toBottomOf="@id/circle_selected"
+                app:layout_constraintStart_toEndOf="@id/circle_selected"
+                app:layout_constraintTop_toTopOf="@id/circle_selected" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/circle_inSelectsd_one"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toEndOf="@id/vo"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:id="@+id/t"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="start"
+                    android:background="@drawable/bg_status"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.4"
+                    android:fontFamily="@font/subtittle_entry_font"
+                    android:text="2"
+                    android:textColor="@color/gray"
+                    android:textFontWeight="800"
+                    android:textSize="18sp"
+                    app:layout_constraintBottom_toBottomOf="@id/t"
+                    app:layout_constraintEnd_toEndOf="@id/t"
+                    app:layout_constraintStart_toStartOf="@id/t"
+                    app:layout_constraintTop_toTopOf="@id/t" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:alpha="0.5"
+                    android:fontFamily="@font/body_entry_font"
+                    android:fontFeatureSettings="700"
+                    android:text="@string/details_request"
+                    android:textColor="@color/gray"
+                    app:layout_constraintEnd_toEndOf="@id/t"
+                    app:layout_constraintStart_toStartOf="@id/t"
+                    app:layout_constraintTop_toBottomOf="@id/t" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <View
+                android:id="@+id/vt"
+                android:layout_width="55dp"
+                android:layout_height="2dp"
+                android:alpha="0.2"
+                android:background="@drawable/bg_line"
+                app:layout_constraintBottom_toBottomOf="@id/circle_inSelectsd_one"
+                app:layout_constraintStart_toEndOf="@id/circle_inSelectsd_one"
+                app:layout_constraintTop_toTopOf="@id/circle_inSelectsd_one" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/circle_inSelectsd_two"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toEndOf="@id/vt"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:id="@+id/th"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="start"
+                    android:background="@drawable/bg_status"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.4"
+                    android:fontFamily="@font/subtittle_entry_font"
+                    android:text="3"
+                    android:textColor="@color/gray"
+                    android:textFontWeight="800"
+                    android:textSize="18sp"
+                    app:layout_constraintBottom_toBottomOf="@id/th"
+                    app:layout_constraintEnd_toEndOf="@id/th"
+                    app:layout_constraintStart_toStartOf="@id/th"
+                    app:layout_constraintTop_toTopOf="@id/th" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:alpha="0.5"
+                    android:fontFamily="@font/body_entry_font"
+                    android:fontFeatureSettings="700"
+                    android:text="@string/budget_request"
+                    android:textColor="@color/gray"
+                    app:layout_constraintEnd_toEndOf="@id/th"
+                    app:layout_constraintStart_toStartOf="@id/th"
+                    app:layout_constraintTop_toBottomOf="@id/th" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <View
+                android:id="@+id/vth"
+                android:layout_width="55dp"
+                android:layout_height="2dp"
+                android:alpha="0.2"
+                android:background="@drawable/bg_line"
+                app:layout_constraintBottom_toBottomOf="@id/circle_inSelectsd_two"
+                app:layout_constraintStart_toEndOf="@id/circle_inSelectsd_two"
+                app:layout_constraintTop_toTopOf="@id/circle_inSelectsd_two" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/circle_inSelectsd_three"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toEndOf="@id/vth"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:id="@+id/f"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="start"
+                    android:background="@drawable/bg_status"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.4"
+                    android:fontFamily="@font/subtittle_entry_font"
+                    android:text="4"
+                    android:textColor="@color/gray"
+                    android:textFontWeight="800"
+                    android:textSize="18sp"
+                    app:layout_constraintBottom_toBottomOf="@id/f"
+                    app:layout_constraintEnd_toEndOf="@id/f"
+                    app:layout_constraintStart_toStartOf="@id/f"
+                    app:layout_constraintTop_toTopOf="@id/f" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:alpha="0.5"
+                    android:fontFamily="@font/body_entry_font"
+                    android:fontFeatureSettings="700"
+                    android:text="@string/review_request"
+                    android:textColor="@color/gray"
+                    app:layout_constraintEnd_toEndOf="@id/f"
+                    app:layout_constraintStart_toStartOf="@id/f"
+                    app:layout_constraintTop_toBottomOf="@id/f" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/typeLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/location_request">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/card_type_request"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="30dp"
+            android:layout_marginEnd="30dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/next_btn_request"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="40dp"
+        android:layout_marginEnd="40dp"
+        android:layout_marginBottom="30dp"
+        android:background="@drawable/bg_bottom"
+        android:text="@string/Continue"
+        android:textAllCaps="false"
+        android:textColor="@color/bg_color"
+        android:textFontWeight="800"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>
