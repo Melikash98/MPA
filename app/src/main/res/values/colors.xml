@@ -25,6 +25,7 @@
     <color name="ic_launcher_background">#080B14</color>
     <color name="white">#e0f0fe</color>
     <color name="black">#000000</color>
+    <color name="shutter_color">#123B46</color>
     <color name="red_medium">#871515</color>
 
     // banner Back Color

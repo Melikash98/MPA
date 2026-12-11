@@ -83,4 +83,11 @@
     <string name="box_five_request">Library / SDK</string>
     <string name="box_sex_request">Something else</string>
     <string name="Continue">Continue</string>
+    <string name="title_con">Spring Boot Basic ...</string>
+    <string name="lesson">Lesson</string>
+    <string name="of">of</string>
+    <string name="l_num1">7</string>
+    <string name="l_num2">10</string>
+    <string name="persent_lesson">45%</string>
+    <string name="progress_label"></string>
 </resources>

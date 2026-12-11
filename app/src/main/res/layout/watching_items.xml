@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="380dp"
+    android:layout_height="wrap_content"
+    android:layout_margin="10dp"
+    android:background="@drawable/bg_status"
+    android:padding="10dp"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent">
+
+    <FrameLayout
+        android:id="@+id/videosBg"
+        android:layout_width="150dp"
+        android:layout_height="100dp"
+        android:background="@drawable/bg_video_preview"
+        android:clipToOutline="true"
+        tools:ignore="MissingConstraints">
+
+        <androidx.media3.ui.PlayerView
+            android:id="@+id/watchImg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            app:resize_mode="zoom"
+            app:show_buffering="never"
+            app:shutter_background_color="@color/shutter_color"
+            app:surface_type="texture_view"
+            app:use_controller="false" />
+
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/watching_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="5dp"
+        android:fontFamily="@font/tittle_font"
+        android:text="@string/title_con"
+        android:textColor="@color/white"
+        android:textFontWeight="800"
+        android:textSize="18sp"
+        app:layout_constraintStart_toEndOf="@id/videosBg"
+        app:layout_constraintTop_toTopOf="@id/videosBg" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/status_lesson"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        app:layout_constraintStart_toStartOf="@id/watching_title"
+        app:layout_constraintTop_toBottomOf="@id/watching_title"
+        tools:ignore="MissingConstraints">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:paddingStart="5dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.4"
+                android:fontFamily="@font/body_entry_font"
+                android:text="@string/lesson"
+                android:textAllCaps="false"
+                android:textColor="@color/gray"
+                android:textFontWeight="600"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/num1_lesson"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:alpha="0.4"
+                android:fontFamily="@font/body_entry_font"
+                android:text="@string/l_num1"
+                android:textAllCaps="false"
+                android:textColor="@color/gray"
+                android:textFontWeight="600"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="3dp"
+                android:alpha="0.4"
+                android:fontFamily="@font/body_entry_font"
+                android:text="@string/of"
+                android:textAllCaps="false"
+                android:textColor="@color/gray"
+                android:textFontWeight="600"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/num2_lesson"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:alpha="0.4"
+                android:fontFamily="@font/body_entry_font"
+                android:text="@string/l_num2"
+                android:textAllCaps="false"
+                android:textColor="@color/gray"
+                android:textFontWeight="600"
+                android:textSize="16sp" />
+
+            <View
+                android:layout_width="4dp"
+                android:layout_height="4dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="15dp"
+                android:alpha="0.4"
+                android:background="@drawable/dot"
+                android:backgroundTint="@color/gray" />
+            <TextView
+                android:id="@+id/lesson_persent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:alpha="0.4"
+                android:fontFamily="@font/body_entry_font"
+                android:text="@string/persent_lesson"
+                android:textAllCaps="false"
+                android:textColor="@color/gray"
+                android:textFontWeight="600"
+                android:textSize="16sp" />
+
+
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/status_lesson_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/status_lesson"
+        app:layout_constraintStart_toStartOf="@id/watching_title"
+        android:layout_marginTop="10dp">
+        <View
+            android:id="@+id/bg_bar"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_width="150dp"
+            android:layout_height="5dp"
+            android:background="@drawable/bg_line"
+            android:backgroundTint="@color/gray"
+            android:alpha="0.4"/>
+        <View
+            android:id="@+id/main_bar"
+            app:layout_constraintStart_toStartOf="@id/bg_bar"
+            app:layout_constraintTop_toTopOf="@id/bg_bar"
+            app:layout_constraintBottom_toBottomOf="@id/bg_bar"
+            android:layout_width="80dp"
+            android:layout_height="5dp"
+            android:background="@drawable/bg_button_entry"
+            android:backgroundTint="@color/gold"
+            android:elevation="100dp"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/open_videos_courses"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@id/status_lesson_bar"
+        android:background="@drawable/bg_button_entry"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp">
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:src="@drawable/play"
+            android:tint="@color/bg_color"
+            tools:ignore="UseAppTint" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
