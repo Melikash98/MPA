@@ -30,6 +30,7 @@ import com.melikash98.mpa.GPTActivity;
 import com.melikash98.mpa.Models.ServicesModel;
 import com.melikash98.mpa.Models.ServicesOptionModel;
 import com.melikash98.mpa.R;
+import com.melikash98.mpa.RequestProjectActivity;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -98,8 +99,14 @@ public class ServiceDetailsBottomSheet extends BottomSheetDialogFragment {
         });
         question.setOnClickListener(v -> {
             Intent intent = new Intent(requireContext(), GPTActivity.class);
-            intent.putExtra("serviceId",serviceId);
-            intent.putExtra("serviceName",serviceName);
+            intent.putExtra("serviceId", serviceId);
+            intent.putExtra("serviceName", serviceName);
+            startActivity(intent);
+        });
+        request.setOnClickListener(v -> {
+            Intent intent = new Intent(requireContext(), RequestProjectActivity.class);
+            intent.putExtra("serviceId", serviceId);
+            intent.putExtra("serviceName", serviceName);
             startActivity(intent);
         });
     }

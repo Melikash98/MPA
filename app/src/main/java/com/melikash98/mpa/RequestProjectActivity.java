@@ -95,6 +95,22 @@ public class RequestProjectActivity extends AppCompatActivity {
                 return false;
         }
     }
+
+    private boolean validateTypeLayout() {
+        return true;
+    }
+
+    private boolean validateDetailsLayout() {
+        return true;
+    }
+
+    private boolean validateBudgetLayout() {
+        return true;
+    }
+
+    private boolean validateReviewLayout() {
+        return true;
+    }
     private void findID() {
 
         backBtn = findViewById(R.id.back_reuest_project_activity);
