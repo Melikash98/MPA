@@ -70,6 +70,9 @@
     <string name="type_request">Type</string>
     <string name="details_request">Details</string>
     <string name="budget_request">Budget</string>
+    <string name="study">Videos</string>
+    <string name="see_old">Learning History</string>
+    <string name="continue_watching">Continue watching</string>
     <string name="review_request">Review</string>
     <string name="text_one_request">What are you building?</string>
     <string name="text_two_request">Pick the closest match, you can add details next.</string>
