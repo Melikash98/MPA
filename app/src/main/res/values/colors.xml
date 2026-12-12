@@ -27,6 +27,7 @@
     <color name="black">#000000</color>
     <color name="shutter_color">#123B46</color>
     <color name="red_medium">#871515</color>
+    <color name="green_light">#00FFD1</color>
 
     // banner Back Color
     <color name="bg_dark">#0B1020</color>
