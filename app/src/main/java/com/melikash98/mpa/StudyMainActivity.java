@@ -32,28 +32,26 @@ public class StudyMainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 startActivity(new Intent(StudyMainActivity.this,MLVActivity.class));
-                finish();
+
             }
         });
         free.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 startActivity(new Intent(StudyMainActivity.this,MLVActivity.class));
-                finish();
             }
         });
         premium.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 startActivity(new Intent(StudyMainActivity.this,MLVActivity.class));
-                finish();
             }
         });
         history.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 startActivity(new Intent(StudyMainActivity.this,MLVActivity.class));
-                finish();
+
             }
         });
     }
@@ -80,7 +78,7 @@ public class StudyMainActivity extends AppCompatActivity {
                     break;
 
                 case 1:
-                    // Already on Projects page
+                    intent = new Intent(StudyMainActivity.this, ProjectsLibActivity.class);
                     return;
 
                 case 2:

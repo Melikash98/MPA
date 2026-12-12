@@ -25,7 +25,7 @@ public class MLVActivity extends AppCompatActivity {
         bacBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                finish();
+                getOnBackPressedDispatcher().onBackPressed();
             }
         });
     }

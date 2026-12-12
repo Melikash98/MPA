@@ -37,7 +37,7 @@ public class MeActivity extends AppCompatActivity {
                 new MorphNavTabItem.Model("About", R.drawable.me)
         );
 
-        navBar.setSelectedIndex(0, false);
+        navBar.setSelectedIndex(4, false);
 
         navBar.setOnTabSelectedListener((index, item) -> {
 

@@ -96,7 +96,7 @@ public class ProjectsLibActivity extends AppCompatActivity {
                     break;
 
                 case 1:
-                    // Already on Projects page
+                    intent = new Intent(ProjectsLibActivity.this, ProjectsLibActivity.class);
                     return;
 
                 case 2:
