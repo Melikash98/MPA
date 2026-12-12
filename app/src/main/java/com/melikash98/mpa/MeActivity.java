@@ -23,6 +23,7 @@ import com.melikash98.morphnavbar.MorphNavBar;
 import com.melikash98.morphnavbar.MorphNavTabItem;
 import com.melikash98.mpa.Adapter.NavigationCardAdapter;
 import com.melikash98.mpa.Adapter.ProfileCardAdapter;
+import com.melikash98.mpa.Class.CircleLoadingView;
 import com.melikash98.mpa.Models.NavigationCardModel;
 
 import java.util.ArrayList;
@@ -42,7 +43,7 @@ public class MeActivity extends AppCompatActivity {
 
     private static final String TELEGRAM_URL =
             "https://t.me/melika_sh_de";
-
+    private CircleLoadingView telRing,linkRing,gitRing;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -61,16 +62,26 @@ public class MeActivity extends AppCompatActivity {
 
     private void setUpLinkeGroup() {
         email.setOnClickListener(v -> {
+
             startActivity(new Intent(MeActivity.this, EmailActivity.class));
         });
         linkedin.setOnClickListener(v -> {
-            openExternalProfile(LINKEDIN_URL, "com.linkedin.android");
+            linkRing.reset();
+            linkRing.setOnCompleteListener(() ->
+                    openExternalProfile(TELEGRAM_URL, "com.linkedin.android"));
+            linkRing.start();
         });
         github.setOnClickListener(v -> {
-            openExternalProfile(GITHUB_URL, "com.github.android");
+            gitRing.reset();
+            gitRing.setOnCompleteListener(() ->
+                    openExternalProfile(TELEGRAM_URL, "com.github.android"));
+            gitRing.start();
         });
         telegram.setOnClickListener(v -> {
-            openExternalProfile(TELEGRAM_URL, "org.telegram.messenger");
+            telRing.reset();
+            telRing.setOnCompleteListener(() ->
+                    openExternalProfile(TELEGRAM_URL, "org.telegram.messenger"));
+            telRing.start();
         });
     }
 
@@ -271,5 +282,8 @@ public class MeActivity extends AppCompatActivity {
         github = findViewById(R.id.githubBtn);
         telegram = findViewById(R.id.telegramBtn);
         email = findViewById(R.id.emailBtn);
+        telRing = findViewById(R.id.telegramRing);
+        gitRing = findViewById(R.id.githubRing);
+        linkRing = findViewById(R.id.linkedinRing);
     }
 }

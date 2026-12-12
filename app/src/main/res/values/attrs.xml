@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="CircleLoadingView">
+        <attr name="clv_color" format="color" />
+        <attr name="clv_trackColor" format="color" />
+        <attr name="clv_strokeWidth" format="dimension" />
+        <attr name="clv_duration" format="integer" />
+        <attr name="clv_autoStart" format="boolean" />
+    </declare-styleable>
+</resources>

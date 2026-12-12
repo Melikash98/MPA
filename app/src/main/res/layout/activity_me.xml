@@ -137,6 +137,18 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     tools:ignore="UseAppTint" />
+                <com.melikash98.mpa.Class.CircleLoadingView
+                    android:id="@+id/linkedinRing"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    app:clv_color="@color/gold"
+                    app:clv_trackColor="@android:color/transparent"
+                    app:clv_strokeWidth="2dp"
+                    app:clv_duration="2000"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -160,6 +172,18 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     tools:ignore="UseAppTint" />
+                <com.melikash98.mpa.Class.CircleLoadingView
+                    android:id="@+id/githubRing"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    app:clv_color="@color/gold"
+                    app:clv_trackColor="@android:color/transparent"
+                    app:clv_strokeWidth="2dp"
+                    app:clv_duration="2000"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -183,6 +207,18 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     tools:ignore="UseAppTint" />
+                <com.melikash98.mpa.Class.CircleLoadingView
+                    android:id="@+id/telegramRing"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    app:clv_color="@color/gold"
+                    app:clv_trackColor="@android:color/transparent"
+                    app:clv_strokeWidth="2dp"
+                    app:clv_duration="2000"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
