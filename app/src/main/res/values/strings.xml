@@ -90,5 +90,7 @@
     <string name="l_num2">10</string>
     <string name="persent_lesson">45%</string>
     <string name="beginner">Beginner</string>
+    <string name="cat_price">Free</string>
+    <string name="cat_premium">Premium</string>
     <string name="text_note_price">or included in Premium</string>
 </resources>
