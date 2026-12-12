@@ -12,6 +12,7 @@
     <string name="hire_me">Hire me</string>
     <string name="hire_meli">Hire Melika</string>
     <string name="project">Project</string>
+    <string name="profile">Profile</string>
     <string name="service">Services</string>
     <string name="skill">Skills</string>
     <string name="courses">Courses</string>
@@ -95,4 +96,6 @@
     <string name="cat_price">Free</string>
     <string name="cat_premium">Premium</string>
     <string name="text_note_price">or included in Premium</string>
+    <string name="name_me">Melika Shooryabi</string>
+    <string name="work_me">Software Engineer And Backend Developer</string>
 </resources>

@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -18,6 +19,7 @@ import com.melikash98.mpa.Models.NavigationCardModel;
 import java.util.ArrayList;
 
 public class MeActivity extends AppCompatActivity {
+    private ConstraintLayout settingBtn;
     private MorphNavBar navBar;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,7 +28,13 @@ public class MeActivity extends AppCompatActivity {
         setContentView(R.layout.activity_me);
         findID();
         setUpNavigationBottom();
+        settingBtn.setOnClickListener(v->{
+            openSettingMenu();
+        });
+
     }
+    //Drawable Menu
+    private void openSettingMenu(){}
     private void setUpNavigationBottom() {
 
         navBar.setTabs(
@@ -73,5 +81,6 @@ public class MeActivity extends AppCompatActivity {
     }
     private void findID() {
         navBar= findViewById(R.id.meNav);
+        settingBtn=findViewById(R.id.settingBtn);
     }
 }
