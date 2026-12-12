@@ -2,6 +2,8 @@ package com.melikash98.mpa;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -14,6 +16,7 @@ import com.melikash98.morphnavbar.MorphNavTabItem;
 
 public class StudyMainActivity extends AppCompatActivity {
     private MorphNavBar navBar;
+    private TextView free,premium,news,history;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,9 +24,39 @@ public class StudyMainActivity extends AppCompatActivity {
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_study_main);
         findID();
+        clickBtns();
         setUpNavigationBottom();
     }
-
+    private void clickBtns() {
+        news.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(StudyMainActivity.this,MLVActivity.class));
+                finish();
+            }
+        });
+        free.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(StudyMainActivity.this,MLVActivity.class));
+                finish();
+            }
+        });
+        premium.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(StudyMainActivity.this,MLVActivity.class));
+                finish();
+            }
+        });
+        history.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(StudyMainActivity.this,MLVActivity.class));
+                finish();
+            }
+        });
+    }
     private void setUpNavigationBottom() {
 
         navBar.setTabs(
@@ -71,5 +104,9 @@ public class StudyMainActivity extends AppCompatActivity {
 
     private void findID() {
         navBar = findViewById(R.id.videosNav);
+        news = findViewById(R.id.newVideosBtn);
+        free = findViewById(R.id.freeBtn);
+        history = findViewById(R.id.historyBtn);
+        premium = findViewById(R.id.premiumBtn);
     }
 }
