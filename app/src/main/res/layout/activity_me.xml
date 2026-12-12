@@ -5,6 +5,39 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MeActivity">
+    tools:context=".MeActivity"
+    android:background="@color/bg_color">
 
+
+
+
+
+    <com.melikash98.morphnavbar.MorphNavBar
+        android:id="@+id/meNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:lbv_activeIconColor="@color/bg_color"
+        app:lbv_animationDuration="1400"
+        app:lbv_badgeBackgroundColor="@color/red_medium"
+        app:lbv_badgeTextColor="@color/white"
+        app:lbv_badgeTextSize="11sp"
+        app:lbv_barBottomMargin="0dp"
+        app:lbv_barColor="@android:color/transparent"
+        app:lbv_barHeight="100dp"
+        app:lbv_barRadius="26dp"
+        app:lbv_barSideMargin="0dp"
+        app:lbv_inactiveIconColor="@color/gray"
+        app:lbv_itemIconSize="24dp"
+        app:lbv_labelFontFamily="sans-serif"
+        app:lbv_labelTextSize="14sp"
+        app:lbv_selectedColor="@color/gold"
+        app:lbv_shadowBlur="12dp"
+        app:lbv_shadowColor="#66000000"
+        app:lbv_shadowDy="4dp"
+        app:lbv_showLabelOnlyOnSelected="false"
+        app:lbv_showLabels="false"
+        app:lbv_unselectedColor="@color/gray" />
 </androidx.constraintlayout.widget.ConstraintLayout>

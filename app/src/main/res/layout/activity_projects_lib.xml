@@ -126,6 +126,6 @@
         app:lbv_shadowColor="#66000000"
         app:lbv_shadowDy="4dp"
         app:lbv_showLabelOnlyOnSelected="false"
-        app:lbv_showLabels="true"
+        app:lbv_showLabels="false"
         app:lbv_unselectedColor="@color/gray" />
 </androidx.constraintlayout.widget.ConstraintLayout>
