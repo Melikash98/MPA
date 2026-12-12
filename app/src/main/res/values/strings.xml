@@ -72,6 +72,8 @@
     <string name="budget_request">Budget</string>
     <string name="study">Videos</string>
     <string name="see_old">Learning History</string>
+    <string name="premium_courses">Premium Courses</string>
+    <string name="free_courses">Free Courses</string>
     <string name="continue_watching">Continue watching</string>
     <string name="review_request">Review</string>
     <string name="text_one_request">What are you building?</string>
