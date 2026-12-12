@@ -37,11 +37,12 @@
     <color name="green_dot">#2ED8A3</color>
     <color name="badge_bg">#12342F</color>
     <color name="outline_blue">#3B82F6</color>
-
+    <color name="reds">#871515</color>
 
     <!-- Icon Circle Background Colors -->
     <color name="gold_circle">#49391F</color>
     <color name="teal_circle">#123F3C</color>
     <color name="purple_circle">#342746</color>
     <color name="blue_circle">#183552</color>
+    <color name="reds_circle">#80871515</color>
 </resources>

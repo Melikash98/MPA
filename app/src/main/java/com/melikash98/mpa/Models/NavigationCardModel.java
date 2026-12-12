@@ -6,6 +6,16 @@ public class NavigationCardModel {
     private int img;
     private int imgColor;
     private int imgBgColor;
+    private int exText;
+
+    public NavigationCardModel(String id, int name, int img, int imgColor, int imgBgColor, int exText) {
+        this.id = id;
+        this.name = name;
+        this.img = img;
+        this.imgColor = imgColor;
+        this.imgBgColor = imgBgColor;
+        this.exText = exText;
+    }
 
     public NavigationCardModel(String id, int name, int img, int imgColor, int imgBgColor) {
         this.id = id;
@@ -53,5 +63,13 @@ public class NavigationCardModel {
 
     public void setImgBgColor(int imgBgColor) {
         this.imgBgColor = imgBgColor;
+    }
+
+    public int getExText() {
+        return exText;
+    }
+
+    public void setExText(int exText) {
+        this.exText = exText;
     }
 }

@@ -98,4 +98,13 @@
     <string name="text_note_price">or included in Premium</string>
     <string name="name_me">Melika Shooryabi</string>
     <string name="work_me">Software Engineer And Backend Developer</string>
+    <string name="about_text">About And experience</string>
+    <string name="about">About And experience</string>
+    <string name="ss">Skills And services</string>
+    <string name="orderT">Orders And downloads</string>
+    <string name="exText1">On this device</string>
+    <string name="reviews">Reviews</string>
+    <string name="exText2">5</string>
+    <string name="support">Support my work</string>
+    <string name="setting">Settings</string>
 </resources>

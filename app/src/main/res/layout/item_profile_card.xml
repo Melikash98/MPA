@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="360dp"
+    android:layout_height="90dp"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@drawable/bg_status"
+    android:layout_margin="5dp"
+    android:padding="5dp"
+    android:id="@+id/cadr_profile_list"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent">
+
+    <ImageView
+        android:id="@+id/bg_icon_profile_card"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_margin="5dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:background="@drawable/bg_profile_card_list"/>
+
+    <ImageView
+        android:id="@+id/icon_profile_card"
+        tools:ignore="UseAppTint"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:src="@drawable/work"
+        android:tint="@color/gold_deep"
+        app:layout_constraintBottom_toBottomOf="@id/bg_icon_profile_card"
+        app:layout_constraintEnd_toEndOf="@id/bg_icon_profile_card"
+        app:layout_constraintStart_toStartOf="@id/bg_icon_profile_card"
+        app:layout_constraintTop_toTopOf="@id/bg_icon_profile_card" />
+    <TextView
+        android:id="@+id/name_profile_list_card"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/about_text"
+        app:layout_constraintStart_toEndOf="@id/bg_icon_profile_card"
+        app:layout_constraintTop_toTopOf="@id/bg_icon_profile_card"
+        app:layout_constraintBottom_toBottomOf="@id/bg_icon_profile_card"
+        android:layout_marginStart="10dp"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        android:fontFamily="@font/body_entry_font"
+        android:textFontWeight="600" />
+    <ImageView
+        android:id="@+id/icon_profile_go"
+        tools:ignore="UseAppTint"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:src="@drawable/arrow_right"
+        android:tint="@color/gray"
+        android:alpha="0.4"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+    <TextView
+        android:id="@+id/name_profile_extra_list_card"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="4.6"
+       app:layout_constraintEnd_toStartOf="@id/icon_profile_go"
+        app:layout_constraintTop_toTopOf="@id/icon_profile_go"
+        app:layout_constraintBottom_toBottomOf="@id/icon_profile_go"
+        android:layout_marginEnd="5dp"
+        android:layout_marginStart="10dp"
+        android:textColor="@color/gold_light"
+        android:textSize="12sp"
+        android:alpha="0.6"
+        android:fontFamily="@font/body_entry_font"
+        android:textFontWeight="600" />
+</androidx.constraintlayout.widget.ConstraintLayout>
