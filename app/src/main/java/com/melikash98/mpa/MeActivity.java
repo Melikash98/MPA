@@ -1,10 +1,13 @@
 package com.melikash98.mpa;
 
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
@@ -26,11 +29,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MeActivity extends AppCompatActivity {
-    private ConstraintLayout settingBtn;
+    private ConstraintLayout settingBtn, linkedin, github, telegram, email;
     private MorphNavBar navBar;
     private RecyclerView rec;
     private List<NavigationCardModel> models;
     private ShimmerFrameLayout shimmer;
+    private static final String LINKEDIN_URL =
+            "https://www.linkedin.com/in/melika-shooryabi";
+
+    private static final String GITHUB_URL =
+            "https://github.com/Melikash98";
+
+    private static final String TELEGRAM_URL =
+            "https://t.me/melika_sh_de";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,10 +52,59 @@ public class MeActivity extends AppCompatActivity {
         showProfileShimmer();
         setupCardsRecycler();
         setUpNavigationBottom();
+        setUpLinkeGroup();
         settingBtn.setOnClickListener(v -> {
             startActivity(new Intent(MeActivity.this, SettingsActivity.class));
         });
 
+    }
+
+    private void setUpLinkeGroup() {
+        email.setOnClickListener(v -> {
+            startActivity(new Intent(MeActivity.this, EmailActivity.class));
+        });
+        linkedin.setOnClickListener(v -> {
+            openExternalProfile(LINKEDIN_URL, "com.linkedin.android");
+        });
+        github.setOnClickListener(v -> {
+            openExternalProfile(GITHUB_URL, "com.github.android");
+        });
+        telegram.setOnClickListener(v -> {
+            openExternalProfile(TELEGRAM_URL, "org.telegram.messenger");
+        });
+    }
+
+    private void openExternalProfile(String url, String packageName) {
+
+        Uri uri = Uri.parse(url);
+
+        Intent appIntent = new Intent(Intent.ACTION_VIEW, uri);
+        appIntent.setPackage(packageName);
+
+        try {
+
+            startActivity(appIntent);
+
+        } catch (ActivityNotFoundException e) {
+
+            try {
+
+                Intent browserIntent = new Intent(
+                        Intent.ACTION_VIEW,
+                        uri
+                );
+
+                startActivity(browserIntent);
+
+            } catch (ActivityNotFoundException ex) {
+
+                Toast.makeText(
+                        this,
+                        "Unable to open this link",
+                        Toast.LENGTH_SHORT
+                ).show();
+            }
+        }
     }
 
     private void showProfileShimmer() {
@@ -86,6 +146,7 @@ public class MeActivity extends AppCompatActivity {
 
         }, 2500);
     }
+
     private void setupCardsRecycler() {
 
         rec.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false));
@@ -206,5 +267,9 @@ public class MeActivity extends AppCompatActivity {
         settingBtn = findViewById(R.id.settingBtn);
         rec = findViewById(R.id.cardOptionRec);
         shimmer = findViewById(R.id.shimmer_profile);
+        linkedin = findViewById(R.id.linkedinBtn);
+        github = findViewById(R.id.githubBtn);
+        telegram = findViewById(R.id.telegramBtn);
+        email = findViewById(R.id.emailBtn);
     }
 }
