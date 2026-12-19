@@ -8,6 +8,7 @@ import android.view.animation.DecelerateInterpolator;
 import android.view.animation.OvershootInterpolator;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.AppCompatButton;
@@ -16,12 +17,21 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.melikash98.mpa.Adapter.TypeProjectAdapter;
+import com.melikash98.mpa.Models.TypeProjectModel;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class RequestProjectActivity extends AppCompatActivity {
     private ConstraintLayout backBtn;
     private AppCompatButton nextBtn;
     private ConstraintLayout[] pages;
-
+    private RecyclerView typeRec;
+    private TypeProjectModel selectedType;
     private View[] activeSteps;
     private View[] futureSteps;
     private View[] completedSteps;
@@ -47,6 +57,7 @@ public class RequestProjectActivity extends AppCompatActivity {
         setContentView(R.layout.activity_request_project);
         findID();
         initializePages();
+        setUpTypeCardNav();
 
         backBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -75,6 +86,23 @@ public class RequestProjectActivity extends AppCompatActivity {
         });
 
     }
+    private void setUpTypeCardNav(){
+        List<TypeProjectModel> types = new ArrayList<>();
+        types.add(new TypeProjectModel("android", "Android app", R.drawable.ic_mobile));
+        types.add(new TypeProjectModel("web", "Web application", R.drawable.ic_mobile));
+        types.add(new TypeProjectModel("backend", "Backend / API", R.drawable.ic_mobile));
+        types.add(new TypeProjectModel("ui_ux", "UI / UX design", R.drawable.ic_mobile));
+        types.add(new TypeProjectModel("library", "Library / SDK", R.drawable.ic_mobile));
+        types.add(new TypeProjectModel("other", "Something else", R.drawable.ic_mobile));
+
+        typeRec.setLayoutManager(new GridLayoutManager(this, 2));
+        typeRec.setAdapter(new TypeProjectAdapter(types, (model, position) -> {
+            selectedType = model;
+            Toast.makeText(this,
+                    "id: " + model.getId() + "\ntype: " + model.getType(),
+                    Toast.LENGTH_SHORT).show();
+        }));
+    }
     private boolean validateCurrentStep() {
 
         switch (currentStep) {
@@ -97,6 +125,10 @@ public class RequestProjectActivity extends AppCompatActivity {
     }
 
     private boolean validateTypeLayout() {
+        if (selectedType == null) {
+            Toast.makeText(this, "Please select a type", Toast.LENGTH_SHORT).show();
+            return false;
+        }
         return true;
     }
 
@@ -173,6 +205,7 @@ public class RequestProjectActivity extends AppCompatActivity {
                 findViewById(R.id.vt_fill),
                 findViewById(R.id.vth_fill)
         };
+        typeRec=findViewById(R.id.card_type_request);
     }
 
     private void initializePages() {

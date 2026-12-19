@@ -108,4 +108,12 @@
     <string name="support">Support my work</string>
     <string name="setting">Settings</string>
     <string name="github">Github</string>
+    <string name="t_p_l_one">What are you building?</string>
+    <string name="t_p_l_two">Pick the closest match, you can add details next.</string>
+    <string name="ap">Android app</string>
+    <string name="wa">Web application</string>
+    <string name="ba">Backend / API</string>
+    <string name="ud">UI / UX design</string>
+    <string name="ls">Library / SDK</string>
+    <string name="sa">Something else</string>
 </resources>
