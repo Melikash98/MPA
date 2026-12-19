@@ -249,7 +249,7 @@ public class MeActivity extends AppCompatActivity {
 
                 case 0:
                     intent = new Intent(MeActivity.this, HomeActivity.class);
-                    return;
+                    break;
 
                 case 1:
                     intent = new Intent(MeActivity.this, ProjectsLibActivity.class);
