@@ -15,6 +15,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -159,8 +160,8 @@ public class MeActivity extends AppCompatActivity {
     }
 
     private void setupCardsRecycler() {
-
-        rec.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false));
+        rec.setLayoutManager(new GridLayoutManager(this, 3));
+        rec.setNestedScrollingEnabled(false);
         models = new ArrayList<>();
         models.add(new NavigationCardModel(
                 "about",
@@ -247,7 +248,7 @@ public class MeActivity extends AppCompatActivity {
             switch (index) {
 
                 case 0:
-                    // Already on Home page
+                    intent = new Intent(MeActivity.this, HomeActivity.class);
                     return;
 
                 case 1:

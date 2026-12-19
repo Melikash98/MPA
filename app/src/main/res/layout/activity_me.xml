@@ -137,14 +137,15 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     tools:ignore="UseAppTint" />
+
                 <com.melikash98.mpa.Class.CircleLoadingView
                     android:id="@+id/linkedinRing"
                     android:layout_width="0dp"
                     android:layout_height="0dp"
                     app:clv_color="@color/gold"
-                    app:clv_trackColor="@android:color/transparent"
-                    app:clv_strokeWidth="2dp"
                     app:clv_duration="2000"
+                    app:clv_strokeWidth="2dp"
+                    app:clv_trackColor="@android:color/transparent"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -172,14 +173,15 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     tools:ignore="UseAppTint" />
+
                 <com.melikash98.mpa.Class.CircleLoadingView
                     android:id="@+id/githubRing"
                     android:layout_width="0dp"
                     android:layout_height="0dp"
                     app:clv_color="@color/gold"
-                    app:clv_trackColor="@android:color/transparent"
-                    app:clv_strokeWidth="2dp"
                     app:clv_duration="2000"
+                    app:clv_strokeWidth="2dp"
+                    app:clv_trackColor="@android:color/transparent"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -207,14 +209,15 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     tools:ignore="UseAppTint" />
+
                 <com.melikash98.mpa.Class.CircleLoadingView
                     android:id="@+id/telegramRing"
                     android:layout_width="0dp"
                     android:layout_height="0dp"
                     app:clv_color="@color/gold"
-                    app:clv_trackColor="@android:color/transparent"
-                    app:clv_strokeWidth="2dp"
                     app:clv_duration="2000"
+                    app:clv_strokeWidth="2dp"
+                    app:clv_trackColor="@android:color/transparent"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -245,44 +248,103 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
+
     <com.facebook.shimmer.ShimmerFrameLayout
         android:id="@+id/shimmer_profile"
         android:layout_width="match_parent"
         android:layout_height="400dp"
         android:layout_marginStart="20dp"
-        android:layout_marginEnd="20dp"
         android:layout_marginTop="30dp"
-        app:shimmer_duration="1200"
-        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginEnd="20dp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/section_two">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/section_two"
+        app:shimmer_duration="1200">
 
-        <LinearLayout
+        <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingHorizontal="6dp">
 
-            <include layout="@layout/item_profile_shimmer"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
 
-            <include layout="@layout/item_profile_shimmer"/>
+                <include
+                    layout="@layout/item_profile_shimmer"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_weight="1" />
 
-            <include layout="@layout/item_profile_shimmer"/>
+                <include
+                    layout="@layout/item_profile_shimmer"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_weight="1" />
 
-            <include layout="@layout/item_profile_shimmer"/>
+                <include
+                    layout="@layout/item_profile_shimmer"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
 
-            <include layout="@layout/item_profile_shimmer"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
 
+                <include
+                    layout="@layout/item_profile_shimmer"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1" />
+
+                <include
+                    layout="@layout/item_profile_shimmer"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1" />
+
+                <include
+                    layout="@layout/item_profile_shimmer"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
         </LinearLayout>
 
     </com.facebook.shimmer.ShimmerFrameLayout>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/cardOptionRec"
         android:layout_width="match_parent"
-        android:visibility="gone"
         android:layout_height="400dp"
         android:layout_marginStart="20dp"
-        android:layout_marginEnd="20dp"
         android:layout_marginTop="30dp"
+        android:layout_marginEnd="20dp"
+        android:clipToPadding="false"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/section_two" />
