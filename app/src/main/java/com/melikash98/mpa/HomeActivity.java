@@ -114,6 +114,7 @@ public class HomeActivity extends AppCompatActivity {
         models.add(new NavigationCardModel("project", R.string.project, R.drawable.project_icon, R.color.green_dot, R.color.teal_circle));
         models.add(new NavigationCardModel("service", R.string.service, R.drawable.service_icon, R.color.purple_200, R.color.purple_circle));
         models.add(new NavigationCardModel("courses", R.string.courses, R.drawable.courses_icon, R.color.outline_blue, R.color.blue_circle));
+        models.add(new NavigationCardModel("github",R.string.github,R.drawable.github,R.color.red_medium,R.color.reds_circle));
         navCard.setAdapter(new NavigationCardAdapter(this::openNavigationPage, models, this));
     }
     private void openNavigationPage(String id) {
@@ -137,13 +138,19 @@ public class HomeActivity extends AppCompatActivity {
             case "courses":
                 intent = new Intent(this, CourseslIBActivity.class);
                 break;
-
+            case "github":
+                OpenPopupSheet();
+                return;
             default:
                 return;
         }
 
         startActivity(intent);
     }
+
+    private void OpenPopupSheet() {
+    }
+
     private void openServiceFragment() {
         getSupportFragmentManager()
                 .beginTransaction()
