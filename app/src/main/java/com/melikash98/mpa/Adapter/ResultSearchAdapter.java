@@ -23,7 +23,12 @@ public class ResultSearchAdapter extends RecyclerView.Adapter<ResultSearchAdapte
     @Override
     public void onBindViewHolder(@NonNull ResultSearchAdapter.ViewHolder holder, int position) {
         setUpLanguege();
+        holder.card.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
 
+            }
+        });
     }
 
     private void setUpLanguege() {
