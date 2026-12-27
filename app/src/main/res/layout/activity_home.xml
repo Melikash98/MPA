@@ -9,520 +9,696 @@
     tools:context=".HomeActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/section_one"
+        android:id="@+id/main_search"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="30dp"
-        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="wrap_content"
+            android:id="@+id/section_one_search_main"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="10dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <ImageView
-                android:id="@+id/search_icon"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_marginEnd="20dp"
-                android:background="@drawable/search"
-                android:backgroundTint="@color/gray"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/notif_bell"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <ImageView
-                android:id="@+id/notif_bell"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:background="@drawable/bell"
-                android:backgroundTint="@color/gray"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/section_two"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="30dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/section_one">
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/banner_layout"
-            android:layout_width="350dp"
-            android:layout_height="200dp"
-            android:layout_marginEnd="10dp"
+            android:layout_margin="30dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                app:cardCornerRadius="10dp">
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/back_search_activity_btn"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="@drawable/bg_status"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
 
                 <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@drawable/banner_home" />
-            </androidx.cardview.widget.CardView>
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:background="@drawable/back_icon"
+                    android:backgroundTint="@color/white"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/hire_btn"
-                android:layout_width="100dp"
-                android:layout_height="32dp"
-                android:layout_marginStart="40dp"
-                android:layout_marginBottom="10dp"
-                android:background="@null"
-                android:fontFamily="@font/body_entry_font"
-                android:text="@string/hire_me"
-                android:textAllCaps="false"
-                android:textColor="@color/white"
-                android:textFontWeight="600"
-                android:textSize="12sp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent" />
-
-            <ImageView
-                android:layout_width="14dp"
-                android:layout_height="14dp"
-                android:layout_marginStart="10dp"
-                android:elevation="10dp"
-                android:src="@drawable/work"
-                android:tint="@color/white"
-                app:layout_constraintBottom_toBottomOf="@id/hire_btn"
-                app:layout_constraintStart_toStartOf="@id/hire_btn"
-                app:layout_constraintTop_toTopOf="@id/hire_btn"
-                tools:ignore="UseAppTint" />
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/work_btn"
-                android:layout_width="90dp"
-                android:layout_height="32dp"
-                android:layout_marginEnd="110dp"
-                android:background="@null"
-                android:fontFamily="@font/body_entry_font"
-                android:text="@string/go_work"
-                android:textAllCaps="false"
-                android:textColor="@color/white"
-                android:textFontWeight="600"
-                android:textSize="12sp"
-                app:layout_constraintBottom_toBottomOf="@id/hire_btn"
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/textMessage"
+                android:layout_width="300dp"
+                android:layout_height="50dp"
+                android:layout_marginStart="25dp"
+                android:background="@drawable/bg_edittext"
+                android:drawableStart="@drawable/search"
+                android:drawablePadding="10dp"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:hint="@string/se_som"
+                android:maxLines="5"
+                android:minLines="1"
+                android:paddingStart="10dp"
+                android:textColor="@color/bg_color"
+                android:textColorHighlight="@color/bg_color"
+                android:textColorHint="@color/gray"
+                android:textColorLink="@color/bg_color"
+                android:textSize="18sp"
+                app:layout_constraintBottom_toBottomOf="@id/back_search_activity_btn"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@id/hire_btn" />
+                app:layout_constraintStart_toEndOf="@id/back_search_activity_btn"
+                app:layout_constraintTop_toTopOf="@id/back_search_activity_btn" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="30dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/banner_layout">
+            app:layout_constraintTop_toBottomOf="@id/section_one_search_main">
 
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <TextView
+                android:id="@+id/recent_tittle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_status"
+                android:layout_marginStart="40dp"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/tittle_font"
+                android:text="@string/recent"
+                android:textAlignment="center"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textFontWeight="800"
+                android:textSize="18sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/clear_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="40dp"
+                android:fontFamily="@font/tittle_font"
+                android:text="@string/clear"
+                android:textAlignment="center"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textFontWeight="800"
+                android:textSize="18sp"
+                app:layout_constraintBottom_toBottomOf="@id/recent_tittle"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/recent_tittle" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recent_recycler"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/recent_tittle"
+                android:layout_marginEnd="40dp"
+                android:layout_marginStart="40dp"
+                android:layout_marginTop="20dp"/>
+
+            <LinearLayout
+                android:id="@+id/result_layout_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="@id/recent_tittle"
+                app:layout_constraintTop_toBottomOf="@id/recent_recycler"
+                android:layout_marginTop="30dp"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/result_tittle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/tittle_font"
+                    android:text="@string/result"
+                    android:textAlignment="center"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textFontWeight="800"
+                    android:textSize="18sp"/>
+                <TextView
+                    android:layout_marginStart="5dp"
+                    android:id="@+id/result_search"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/tittle_font"
+                    android:text="@string/result_text"
+                    android:textAlignment="center"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textFontWeight="800"
+                    android:textSize="18sp"/>
+            </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/result_recycler"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/result_layout_title"
+                android:layout_marginEnd="40dp"
+                android:layout_marginStart="40dp"
+                android:layout_marginTop="20dp"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main_layout_home"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        tools:ignore="MissingConstraints">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/section_one"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="30dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <de.hdodenhof.circleimageview.CircleImageView xmlns:app="http://schemas.android.com/apk/res-auto"
+                android:id="@+id/profile_image"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:src="@drawable/profile_main"
+                app:layout_constraintBottom_toBottomOf="@id/con_lay"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/con_lay"
+                tools:ignore="MissingConstraints" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/con_lay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
                 app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:id="@+id/search_icon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/search"
+                    android:backgroundTint="@color/gray"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/notif_bell"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ImageView
+                    android:id="@+id/notif_bell"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:background="@drawable/bell"
+                    android:backgroundTint="@color/gray"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/section_two"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/section_one">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/banner_layout"
+                android:layout_width="350dp"
+                android:layout_height="200dp"
+                android:layout_marginEnd="10dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
-                <LinearLayout
-                    android:id="@+id/year_layout"
-                    android:layout_width="wrap_content"
-                    android:layout_height="70dp"
-                    android:layout_marginStart="20dp"
-                    android:gravity="center"
-                    android:orientation="vertical"
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:cardCornerRadius="10dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/banner_home" />
+                </androidx.cardview.widget.CardView>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/hire_btn"
+                    android:layout_width="100dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="40dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@null"
+                    android:fontFamily="@font/body_entry_font"
+                    android:text="@string/hire_me"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textFontWeight="600"
+                    android:textSize="12sp"
                     app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="10dp"
+                    android:elevation="10dp"
+                    android:src="@drawable/work"
+                    android:tint="@color/white"
+                    app:layout_constraintBottom_toBottomOf="@id/hire_btn"
+                    app:layout_constraintStart_toStartOf="@id/hire_btn"
+                    app:layout_constraintTop_toTopOf="@id/hire_btn"
+                    tools:ignore="UseAppTint" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/work_btn"
+                    android:layout_width="90dp"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="110dp"
+                    android:background="@null"
+                    android:fontFamily="@font/body_entry_font"
+                    android:text="@string/go_work"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textFontWeight="600"
+                    android:textSize="12sp"
+                    app:layout_constraintBottom_toBottomOf="@id/hire_btn"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/hire_btn" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/banner_layout">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_status"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 
-                    <TextView
-                        android:id="@+id/ex_years_nm"
+                    <LinearLayout
+                        android:id="@+id/year_layout"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:drawableStart="@drawable/plus"
-                        android:drawableTint="@color/white"
-                        android:fontFamily="@font/number_font"
+                        android:layout_height="70dp"
+                        android:layout_marginStart="20dp"
                         android:gravity="center"
-                        android:text="4"
-                        android:textColor="@color/white"
-                        android:textFontWeight="900"
-                        android:textSize="18sp" />
+                        android:orientation="vertical"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
 
-                    <TextView
+                        <TextView
+                            android:id="@+id/ex_years_nm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:drawableStart="@drawable/plus"
+                            android:drawableTint="@color/white"
+                            android:fontFamily="@font/number_font"
+                            android:gravity="center"
+                            android:text="4"
+                            android:textColor="@color/white"
+                            android:textFontWeight="900"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:alpha="0.6"
+                            android:fontFamily="@font/body_entry_font"
+                            android:gravity="center"
+                            android:text="@string/years"
+                            android:textAllCaps="false"
+                            android:textColor="@color/gray"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <View
+                        android:id="@+id/view_one"
+                        android:layout_width="2dp"
+                        android:layout_height="50dp"
+                        android:layout_marginStart="20dp"
+                        android:alpha="0.3"
+                        android:background="@drawable/bg_line"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/year_layout"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <LinearLayout
+                        android:id="@+id/projects_layout"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:alpha="0.6"
-                        android:fontFamily="@font/body_entry_font"
+                        android:layout_height="70dp"
+                        android:layout_marginStart="20dp"
                         android:gravity="center"
-                        android:text="@string/years"
-                        android:textAllCaps="false"
-                        android:textColor="@color/gray"
-                        android:textSize="14sp" />
-                </LinearLayout>
+                        android:orientation="vertical"
+                        app:layout_constraintBottom_toBottomOf="@id/year_layout"
+                        app:layout_constraintStart_toEndOf="@id/view_one"
+                        app:layout_constraintTop_toTopOf="@id/year_layout">
 
-                <View
-                    android:id="@+id/view_one"
-                    android:layout_width="2dp"
-                    android:layout_height="50dp"
-                    android:layout_marginStart="20dp"
-                    android:alpha="0.3"
-                    android:background="@drawable/bg_line"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/year_layout"
-                    app:layout_constraintTop_toTopOf="parent" />
+                        <TextView
+                            android:id="@+id/pr_com_nm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:drawableStart="@drawable/plus"
+                            android:drawableTint="@color/white"
+                            android:fontFamily="@font/number_font"
+                            android:gravity="center"
+                            android:text="18"
+                            android:textColor="@color/white"
+                            android:textFontWeight="900"
+                            android:textSize="16sp" />
 
-                <LinearLayout
-                    android:id="@+id/projects_layout"
-                    android:layout_width="wrap_content"
-                    android:layout_height="70dp"
-                    android:layout_marginStart="20dp"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    app:layout_constraintBottom_toBottomOf="@id/year_layout"
-                    app:layout_constraintStart_toEndOf="@id/view_one"
-                    app:layout_constraintTop_toTopOf="@id/year_layout">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:alpha="0.6"
+                            android:fontFamily="@font/body_entry_font"
+                            android:gravity="center"
+                            android:text="@string/projects_status"
+                            android:textAllCaps="false"
+                            android:textColor="@color/gray"
+                            android:textSize="14sp" />
+                    </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/pr_com_nm"
+                    <View
+                        android:id="@+id/view_two"
+                        android:layout_width="2dp"
+                        android:layout_height="50dp"
+                        android:layout_marginStart="20dp"
+                        android:alpha="0.3"
+                        android:background="@drawable/bg_line"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/projects_layout"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <LinearLayout
+                        android:id="@+id/co_layout"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:drawableStart="@drawable/plus"
-                        android:drawableTint="@color/white"
-                        android:fontFamily="@font/number_font"
+                        android:layout_height="70dp"
+                        android:layout_marginStart="20dp"
                         android:gravity="center"
-                        android:text="18"
-                        android:textColor="@color/white"
-                        android:textFontWeight="900"
-                        android:textSize="16sp" />
+                        android:orientation="vertical"
+                        app:layout_constraintBottom_toBottomOf="@id/year_layout"
+                        app:layout_constraintStart_toEndOf="@id/view_two"
+                        app:layout_constraintTop_toTopOf="@id/year_layout">
 
-                    <TextView
+                        <TextView
+                            android:id="@+id/co_vedio_nm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:drawableStart="@drawable/plus"
+                            android:drawableTint="@color/white"
+                            android:fontFamily="@font/number_font"
+                            android:gravity="center"
+                            android:text="6"
+                            android:textColor="@color/white"
+                            android:textFontWeight="900"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:alpha="0.6"
+                            android:fontFamily="@font/body_entry_font"
+                            android:gravity="center"
+                            android:text="@string/move_status"
+                            android:textAllCaps="false"
+                            android:textColor="@color/gray"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <View
+                        android:id="@+id/view_three"
+                        android:layout_width="2dp"
+                        android:layout_height="50dp"
+                        android:layout_marginStart="20dp"
+                        android:alpha="0.3"
+                        android:background="@drawable/bg_line"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/co_layout"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <LinearLayout
+                        android:id="@+id/com_layout"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:alpha="0.6"
-                        android:fontFamily="@font/body_entry_font"
+                        android:layout_height="70dp"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginEnd="20dp"
                         android:gravity="center"
-                        android:text="@string/projects_status"
-                        android:textAllCaps="false"
-                        android:textColor="@color/gray"
-                        android:textSize="14sp" />
-                </LinearLayout>
+                        android:orientation="vertical"
+                        app:layout_constraintBottom_toBottomOf="@id/year_layout"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/view_three"
+                        app:layout_constraintTop_toTopOf="@id/year_layout">
 
-                <View
-                    android:id="@+id/view_two"
-                    android:layout_width="2dp"
-                    android:layout_height="50dp"
-                    android:layout_marginStart="20dp"
-                    android:alpha="0.3"
-                    android:background="@drawable/bg_line"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/projects_layout"
-                    app:layout_constraintTop_toTopOf="parent" />
+                        <TextView
+                            android:id="@+id/com_nm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:drawableStart="@drawable/plus"
+                            android:drawableTint="@color/white"
+                            android:fontFamily="@font/number_font"
+                            android:gravity="center"
+                            android:text="100"
+                            android:textColor="@color/white"
+                            android:textFontWeight="900"
+                            android:textSize="16sp" />
 
-                <LinearLayout
-                    android:id="@+id/co_layout"
-                    android:layout_width="wrap_content"
-                    android:layout_height="70dp"
-                    android:layout_marginStart="20dp"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    app:layout_constraintBottom_toBottomOf="@id/year_layout"
-                    app:layout_constraintStart_toEndOf="@id/view_two"
-                    app:layout_constraintTop_toTopOf="@id/year_layout">
-
-                    <TextView
-                        android:id="@+id/co_vedio_nm"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:drawableStart="@drawable/plus"
-                        android:drawableTint="@color/white"
-                        android:fontFamily="@font/number_font"
-                        android:gravity="center"
-                        android:text="6"
-                        android:textColor="@color/white"
-                        android:textFontWeight="900"
-                        android:textSize="16sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:alpha="0.6"
-                        android:fontFamily="@font/body_entry_font"
-                        android:gravity="center"
-                        android:text="@string/move_status"
-                        android:textAllCaps="false"
-                        android:textColor="@color/gray"
-                        android:textSize="14sp" />
-                </LinearLayout>
-
-                <View
-                    android:id="@+id/view_three"
-                    android:layout_width="2dp"
-                    android:layout_height="50dp"
-                    android:layout_marginStart="20dp"
-                    android:alpha="0.3"
-                    android:background="@drawable/bg_line"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/co_layout"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <LinearLayout
-                    android:id="@+id/com_layout"
-                    android:layout_width="wrap_content"
-                    android:layout_height="70dp"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    app:layout_constraintBottom_toBottomOf="@id/year_layout"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/view_three"
-                    app:layout_constraintTop_toTopOf="@id/year_layout">
-
-                    <TextView
-                        android:id="@+id/com_nm"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:drawableStart="@drawable/plus"
-                        android:drawableTint="@color/white"
-                        android:fontFamily="@font/number_font"
-                        android:gravity="center"
-                        android:text="100"
-                        android:textColor="@color/white"
-                        android:textFontWeight="900"
-                        android:textSize="16sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:alpha="0.6"
-                        android:fontFamily="@font/body_entry_font"
-                        android:gravity="center"
-                        android:text="@string/comments"
-                        android:textAllCaps="false"
-                        android:textColor="@color/gray"
-                        android:textSize="14sp" />
-                </LinearLayout>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:alpha="0.6"
+                            android:fontFamily="@font/body_entry_font"
+                            android:gravity="center"
+                            android:text="@string/comments"
+                            android:textAllCaps="false"
+                            android:textColor="@color/gray"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
-    </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/section_three"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:padding="10dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/section_two">
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/navigation_card_rec"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/section_three"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:padding="10dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
+            app:layout_constraintTop_toBottomOf="@id/section_two">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/section_four"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="30dp"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/section_three">
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/navigation_card_rec"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <TextView
-            android:id="@+id/project_tittle_home"
-            android:layout_width="wrap_content"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/section_four"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/tittle_font"
-            android:text="@string/new_project"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textFontWeight="700"
-            android:textSize="20sp"
+            android:layout_marginTop="30dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/section_three">
+
+            <TextView
+                android:id="@+id/project_tittle_home"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tittle_font"
+                android:text="@string/new_project"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textFontWeight="700"
+                android:textSize="20sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/go_to_project_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/nav_font"
+                android:text="@string/see"
+                android:textAllCaps="false"
+                android:textColor="@color/red_medium"
+                android:textFontWeight="700"
+                android:textSize="16sp"
+                app:layout_constraintBottom_toBottomOf="@id/project_tittle_home"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/project_tittle_home" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/new_project_rec"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/section_four" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/section_five"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/new_project_rec">
+
+            <TextView
+                android:id="@+id/course_tittle_home"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tittle_font"
+                android:text="@string/new_courses"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textFontWeight="700"
+                android:textSize="20sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/go_to_course_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/nav_font"
+                android:text="@string/see"
+                android:textAllCaps="false"
+                android:textColor="@color/red_medium"
+                android:textFontWeight="700"
+                android:textSize="16sp"
+                app:layout_constraintBottom_toBottomOf="@id/course_tittle_home"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/course_tittle_home" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/new_course_rec"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/section_five" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/section_sex"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/new_project_rec">
+
+            <TextView
+                android:id="@+id/last_move_tittle_home"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tittle_font"
+                android:text="@string/continue_watching_move"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textFontWeight="700"
+                android:textSize="20sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/go_to_last_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/nav_font"
+                android:text="@string/see"
+                android:textAllCaps="false"
+                android:textColor="@color/red_medium"
+                android:textFontWeight="700"
+                android:textSize="16sp"
+                app:layout_constraintBottom_toBottomOf="@id/last_move_tittle_home"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/last_move_tittle_home" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/new_last_course_rec"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/section_five" />
+
+
+        <com.melikash98.morphnavbar.MorphNavBar
+            android:id="@+id/homeNav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
-            android:id="@+id/go_to_project_btn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/nav_font"
-            android:text="@string/see"
-            android:textAllCaps="false"
-            android:textColor="@color/red_medium"
-            android:textFontWeight="700"
-            android:textSize="16sp"
-            app:layout_constraintBottom_toBottomOf="@id/project_tittle_home"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/project_tittle_home" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/new_project_rec"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="10dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/section_four" />
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/section_five"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/new_project_rec">
-
-        <TextView
-            android:id="@+id/course_tittle_home"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/tittle_font"
-            android:text="@string/new_courses"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textFontWeight="700"
-            android:textSize="20sp"
-            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
-            android:id="@+id/go_to_course_btn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/nav_font"
-            android:text="@string/see"
-            android:textAllCaps="false"
-            android:textColor="@color/red_medium"
-            android:textFontWeight="700"
-            android:textSize="16sp"
-            app:layout_constraintBottom_toBottomOf="@id/course_tittle_home"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/course_tittle_home" />
+            app:lbv_activeIconColor="@color/bg_color"
+            app:lbv_animationDuration="1400"
+            app:lbv_badgeBackgroundColor="@color/red_medium"
+            app:lbv_badgeTextColor="@color/white"
+            app:lbv_badgeTextSize="11sp"
+            app:lbv_barBottomMargin="0dp"
+            app:lbv_barColor="@android:color/transparent"
+            app:lbv_barHeight="100dp"
+            app:lbv_barRadius="26dp"
+            app:lbv_barSideMargin="0dp"
+            app:lbv_inactiveIconColor="@color/gray"
+            app:lbv_itemIconSize="24dp"
+            app:lbv_labelFontFamily="sans-serif"
+            app:lbv_labelTextSize="14sp"
+            app:lbv_selectedColor="@color/gold"
+            app:lbv_shadowBlur="12dp"
+            app:lbv_shadowColor="#66000000"
+            app:lbv_shadowDy="4dp"
+            app:lbv_showLabelOnlyOnSelected="false"
+            app:lbv_showLabels="false"
+            app:lbv_unselectedColor="@color/gray" />
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/new_course_rec"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="10dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/section_five" />
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/section_sex"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/new_project_rec">
-
-        <TextView
-            android:id="@+id/last_move_tittle_home"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/tittle_font"
-            android:text="@string/continue_watching_move"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textFontWeight="700"
-            android:textSize="20sp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
-            android:id="@+id/go_to_last_btn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/nav_font"
-            android:text="@string/see"
-            android:textAllCaps="false"
-            android:textColor="@color/red_medium"
-            android:textFontWeight="700"
-            android:textSize="16sp"
-            app:layout_constraintBottom_toBottomOf="@id/last_move_tittle_home"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/last_move_tittle_home" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/new_last_course_rec"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="10dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/section_five" />
-
-
-    <com.melikash98.morphnavbar.MorphNavBar
-        android:id="@+id/homeNav"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:lbv_activeIconColor="@color/bg_color"
-        app:lbv_animationDuration="1400"
-        app:lbv_badgeBackgroundColor="@color/red_medium"
-        app:lbv_badgeTextColor="@color/white"
-        app:lbv_badgeTextSize="11sp"
-        app:lbv_barBottomMargin="0dp"
-        app:lbv_barColor="@android:color/transparent"
-        app:lbv_barHeight="100dp"
-        app:lbv_barRadius="26dp"
-        app:lbv_barSideMargin="0dp"
-        app:lbv_inactiveIconColor="@color/gray"
-        app:lbv_itemIconSize="24dp"
-        app:lbv_labelFontFamily="sans-serif"
-        app:lbv_labelTextSize="14sp"
-        app:lbv_selectedColor="@color/gold"
-        app:lbv_shadowBlur="12dp"
-        app:lbv_shadowColor="#66000000"
-        app:lbv_shadowDy="4dp"
-        app:lbv_showLabelOnlyOnSelected="false"
-        app:lbv_showLabels="false"
-        app:lbv_unselectedColor="@color/gray" />
 </androidx.constraintlayout.widget.ConstraintLayout>
