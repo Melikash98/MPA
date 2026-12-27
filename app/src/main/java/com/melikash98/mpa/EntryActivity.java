@@ -4,9 +4,12 @@ import android.animation.ArgbEvaluator;
 import android.content.Intent;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.AppCompatButton;
 import androidx.core.content.ContextCompat;
@@ -16,6 +19,10 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.viewpager2.widget.ViewPager2;
 
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.FirebaseDatabase;
 import com.melikash98.mpa.Adapter.OnboardingPageAdapter;
 import com.melikash98.mpa.Models.OnboardingPage;
 
@@ -27,7 +34,9 @@ public class EntryActivity extends AppCompatActivity {
     private List<OnboardingPage> onboardingPageList;
     private ViewPager2 view;
     private LinearLayout dots;
-    private AppCompatButton btn,skip;
+    private AppCompatButton btn, skip;
+    private static final String TAG = "EntryActivity";
+    private ProgressBar loading;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,9 +52,40 @@ public class EntryActivity extends AppCompatActivity {
             }
         });
     }
+
     private void skipPage() {
-        startActivity(new Intent(EntryActivity.this, HomeActivity.class));
-        finish();
+        registerUser();
+
+    }
+
+    private void registerUser() {
+        FirebaseAuth.getInstance().signInAnonymously()
+                .addOnSuccessListener(result -> {
+                    String id = result.getUser().getUid();
+
+                    FirebaseDatabase.getInstance().getReference("usersMAP")
+                            .child(id).child("id").setValue(id).addOnSuccessListener(new OnSuccessListener<Void>() {
+                                @Override
+                                public void onSuccess(Void unused) {
+                                    loading.setVisibility(View.GONE);
+                                    startActivity(new Intent(EntryActivity.this, HomeActivity.class));
+                                    finish();
+                                }
+                            }).addOnFailureListener(new OnFailureListener() {
+                                @Override
+                                public void onFailure(@NonNull Exception e) {
+                                    Log.e(TAG, "" + e);
+                                    loading.setVisibility(View.GONE);
+                                }
+                            });
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        Log.e(TAG, "" + e);
+                        loading.setVisibility(View.GONE);
+                    }
+                });
     }
 
     private void loadingPages() {
@@ -61,7 +101,7 @@ public class EntryActivity extends AppCompatActivity {
                 "Request a project, review the proposal, sign the contract and pay securely, all from your phone. No account needed."));
         view.setAdapter(new OnboardingPageAdapter(onboardingPageList));
         setupDots(onboardingPageList.size());
-        updateDots(0,0);
+        updateDots(0, 0);
 
         view.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
 
@@ -69,6 +109,7 @@ public class EntryActivity extends AppCompatActivity {
             public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
                 updateDots(position, positionOffset);
             }
+
             @Override
             public void onPageSelected(int position) {
                 if (position == onboardingPageList.size() - 1) {
@@ -84,11 +125,13 @@ public class EntryActivity extends AppCompatActivity {
             if (view.getCurrentItem() < onboardingPageList.size() - 1) {
                 view.setCurrentItem(view.getCurrentItem() + 1);
             } else {
-                startActivity(new Intent(EntryActivity.this, HomeActivity.class));
-                finish();
+               btn.setVisibility(View.GONE);
+               loading.setVisibility(View.VISIBLE);
+                registerUser();
             }
         });
     }
+
     private void setupDots(int count) {
         dots.removeAllViews();
         float density = getResources().getDisplayMetrics().density;
@@ -109,6 +152,7 @@ public class EntryActivity extends AppCompatActivity {
             dots.addView(dot);
         }
     }
+
     private void updateDots(int position, float offset) {
         float density = getResources().getDisplayMetrics().density;
         int smallWidth = (int) (8 * density);
@@ -140,8 +184,9 @@ public class EntryActivity extends AppCompatActivity {
 
     private void findId() {
         view = findViewById(R.id.entryPager);
-        dots=findViewById(R.id.dots);
-        btn=findViewById(R.id.continueButton);
-        skip=findViewById(R.id.skipButton);
+        dots = findViewById(R.id.dots);
+        btn = findViewById(R.id.continueButton);
+        skip = findViewById(R.id.skipButton);
+        loading =findViewById(R.id.loadingRegister);
     }
 }
