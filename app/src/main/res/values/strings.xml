@@ -125,4 +125,7 @@
     <string name="sa">Something else</string>
     <string name="booknet">BookNet</string>
     <string name="des_booknet">Hotel R... App</string>
+    <string name="updates">Updates</string>
+    <string name="today">Today</string>
+    <string name="also">Also emailed</string>
 </resources>

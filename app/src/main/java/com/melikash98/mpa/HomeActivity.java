@@ -2,7 +2,9 @@ package com.melikash98.mpa;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.ImageView;
@@ -21,6 +23,8 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.melikash98.morphnavbar.MorphNavBar;
 import com.melikash98.morphnavbar.MorphNavTabItem;
 import com.melikash98.mpa.Adapter.NavigationCardAdapter;
@@ -33,7 +37,7 @@ import java.util.List;
 public class HomeActivity extends AppCompatActivity {
     private TextView projectMBtn;
     private ConstraintLayout mainLayout, searchLayout, backMain;
-    private ImageView searchIcon;
+    private ImageView searchIcon,notifIcon;
     private AppCompatButton hireBtn, projectBtn;
     private RecyclerView navCard, projectRec;
     private List<NavigationCardModel> models;
@@ -51,9 +55,13 @@ public class HomeActivity extends AppCompatActivity {
         //loadGithubContributions();
         setupNavigationRecycler();
         setUpNavigationBottom();
+        setupNotifications();
         setUpDefultOptions();
         setUpClickBtn();
         setUpSearch();
+    }
+
+    private void setupNotifications() {
     }
 
     private void setUpSearch() {
@@ -131,6 +139,37 @@ public class HomeActivity extends AppCompatActivity {
                 startActivity(new Intent(HomeActivity.this, ProjectsLibActivity.class));
                 finish();
             }
+        });
+        notifIcon.setOnClickListener(v->{
+            showNotifications();
+        });
+    }
+
+    private void showNotifications() {
+        BottomSheetDialog dialog = new BottomSheetDialog(this);
+
+        View view = LayoutInflater.from(this)
+                .inflate(R.layout.botoomdialog, null, false);
+        RecyclerView recyclerView = view.findViewById(R.id.recNotifications);
+        View markAllButton = view.findViewById(R.id.readBtn);
+        dialog.setContentView(view);
+        dialog.setOnShowListener(d -> {
+            View sheet = dialog.findViewById(
+                    com.google.android.material.R.id.design_bottom_sheet
+            );
+
+            if (sheet != null) {
+                sheet.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+
+                BottomSheetBehavior<View> behavior =
+                        BottomSheetBehavior.from(sheet);
+                behavior.setFitToContents(true);
+                behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
+            }
+        });
+        dialog.show();
+        markAllButton.setOnClickListener(v->{
+            dialog.dismiss();
         });
     }
 
@@ -249,5 +288,6 @@ public class HomeActivity extends AppCompatActivity {
         mainLayout = findViewById(R.id.main_layout_home);
         searchLayout = findViewById(R.id.main_search);
         searchInput = findViewById(R.id.search_text_home);
+        notifIcon = findViewById(R.id.notif_bell);
     }
 }
