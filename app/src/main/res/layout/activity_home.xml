@@ -46,10 +46,10 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.appcompat.widget.AppCompatEditText
-                android:id="@+id/textMessage"
+                android:id="@+id/search_text_home"
                 android:layout_width="300dp"
                 android:layout_height="50dp"
-                android:layout_marginStart="25dp"
+                android:layout_marginStart="15dp"
                 android:background="@drawable/bg_edittext"
                 android:drawableStart="@drawable/search"
                 android:drawablePadding="10dp"

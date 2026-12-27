@@ -7,14 +7,17 @@ import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.telephony.TelephonyManager;
 import android.view.View;
 import android.view.ViewTreeObserver;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityOptionsCompat;
 import androidx.core.content.ContextCompat;
@@ -26,7 +29,17 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.Lifecycle;
 
 import com.google.android.gms.ads.MobileAds;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.MutableData;
+import com.google.firebase.database.Transaction;
 import com.melikash98.mpa.Class.SignatureImageView;
+
+import java.util.Locale;
+import java.util.Random;
 
 public class SplashActivity extends AppCompatActivity {
     private static final long LOADING_DURATION_MS = 9 * 1000L;
@@ -111,6 +124,7 @@ public class SplashActivity extends AppCompatActivity {
         });
         handler.postDelayed(finishLoadingRunnable, LOADING_DURATION_MS);
     }
+
     @Override
     protected void onResume() {
         super.onResume();
@@ -118,6 +132,7 @@ public class SplashActivity extends AppCompatActivity {
             goToIntro();
         }
     }
+
     private void startAllAnimations() {
         handler.postDelayed(dotsRunnable, DOT_STEP_MS);
         handler.postDelayed(finishLoadingRunnable, LOADING_DURATION_MS);
@@ -130,6 +145,7 @@ public class SplashActivity extends AppCompatActivity {
 
         new Thread(() -> MobileAds.initialize(getApplicationContext())).start();
     }
+
     private void goToIntro() {
         if (navigationStarted || isFinishing() || isDestroyed()) return;
         if (!getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED)) {
@@ -139,7 +155,16 @@ public class SplashActivity extends AppCompatActivity {
         navigationStarted = true;
         handler.removeCallbacksAndMessages(null);
 
-        Intent intent = new Intent(this, EntryActivity.class);
+        boolean isFirstTime = getSharedPreferences("app_prefs", MODE_PRIVATE)
+                .getBoolean("is_first_time", true);
+
+        Intent intent;
+        if (isFirstTime) {
+            registerUserAccount();
+            intent = new Intent(this, EntryActivity.class);
+        } else {
+            intent = new Intent(this, HomeActivity.class);
+        }
         ActivityOptionsCompat options = ActivityOptionsCompat.makeCustomAnimation(
                 this,
                 R.anim.activity_enter_from_bottom,
@@ -149,6 +174,67 @@ public class SplashActivity extends AppCompatActivity {
         finish();
     }
 
+    private void registerUserAccount() {
+        FirebaseAuth.getInstance().signInAnonymously()
+                .addOnSuccessListener(result -> {
+                    DatabaseReference user = FirebaseDatabase.getInstance()
+                            .getReference("users").child(result.getUser().getUid());
+
+                    user.child("userCode").get()
+                            .addOnSuccessListener(data -> {
+                                if (data.exists()) openHome(data.getValue(String.class));
+                                else createCode(user);
+                            })
+                            .addOnFailureListener(e -> showError());
+                })
+                .addOnFailureListener(e -> showError());
+    }
+    private void createCode(DatabaseReference user) {
+        FirebaseDatabase.getInstance().getReference("counter")
+                .runTransaction(new Transaction.Handler() {
+                    @NonNull
+                    @Override
+                    public Transaction.Result doTransaction(@NonNull MutableData data) {
+                        Long n = data.getValue(Long.class);
+                        data.setValue(n == null ? 1 : n + 1);
+                        return Transaction.success(data);
+                    }
+
+                    @Override
+                    public void onComplete(DatabaseError error, boolean done, DataSnapshot snap) {
+                        if (!done) {
+                            showError();
+                            return;
+                        }
+                        int random = 100 + new Random().nextInt(900);
+                        String code = snap.getValue(Long.class) + "-" + getCountry() + "-" + random;
+
+                        user.child("userCode").setValue(code)
+                                .addOnSuccessListener(v -> openHome(code))
+                                .addOnFailureListener(e -> showError());
+                    }
+                });
+    }
+    private String getCountry() {
+        TelephonyManager tm = (TelephonyManager) getSystemService(TELEPHONY_SERVICE);
+        String iso = tm.getNetworkCountryIso();
+        if (iso.isEmpty()) iso = Locale.getDefault().getCountry();
+        if (iso.isEmpty()) return "Unknown";
+        return new Locale("", iso).getDisplayCountry(Locale.ENGLISH);
+    }
+
+    private void openHome(String code) {
+        getSharedPreferences("app", MODE_PRIVATE).edit()
+                .putBoolean("first", false)
+                .putString("userCode", code)
+                .apply();
+        startActivity(new Intent(this, HomeActivity.class));
+        finish();
+    }
+
+    private void showError() {
+        Toast.makeText(this, "Try again", Toast.LENGTH_SHORT).show();
+    }
     private void selectDot(int index) {
         for (int i = 0; i < dots.length; i++) {
             animateDotColor(i, i == index ? activeColor : inactiveColor);
@@ -172,6 +258,7 @@ public class SplashActivity extends AppCompatActivity {
         dotAnimators[i] = animator;
         animator.start();
     }
+
     private void startTextAnimation() {
         animateText(0);
     }

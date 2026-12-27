@@ -3,12 +3,17 @@ package com.melikash98.mpa;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.animation.AccelerateInterpolator;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.AppCompatButton;
+import androidx.appcompat.widget.AppCompatEditText;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -33,6 +38,9 @@ public class HomeActivity extends AppCompatActivity {
     private RecyclerView navCard, projectRec;
     private List<NavigationCardModel> models;
     private MorphNavBar navBar;
+    private AppCompatEditText searchInput;
+    private OnBackPressedCallback searchBackCallback;
+    private static final long SEARCH_ANIM_DURATION = 350;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,9 +53,59 @@ public class HomeActivity extends AppCompatActivity {
         setUpNavigationBottom();
         setUpDefultOptions();
         setUpClickBtn();
-
+        setUpSearch();
     }
 
+    private void setUpSearch() {
+        searchLayout.setBackgroundColor(ContextCompat.getColor(this, R.color.bg_color));
+        searchLayout.setClickable(true);
+
+        searchBackCallback = new OnBackPressedCallback(false) {
+            @Override
+            public void handleOnBackPressed() {
+                closeSearch();
+            }
+        };
+        getOnBackPressedDispatcher().addCallback(this, searchBackCallback);
+
+        searchIcon.setOnClickListener(v -> openSearch());
+        backMain.setOnClickListener(v -> closeSearch());
+    }
+
+    private void openSearch(){
+        searchBackCallback.setEnabled(true);
+        int height = ((View) searchLayout.getParent()).getHeight();
+
+        searchLayout.animate().cancel();
+        searchLayout.setTranslationY(-height);
+        searchLayout.setVisibility(View.VISIBLE);
+        searchLayout.bringToFront();
+
+        searchLayout.animate()
+                .translationY(0)
+                .setDuration(SEARCH_ANIM_DURATION)
+                .setInterpolator(new DecelerateInterpolator())
+                .withEndAction(() -> mainLayout.setVisibility(View.GONE))
+                .start();
+    }
+    private void closeSearch() {
+        searchBackCallback.setEnabled(false);
+        hideKeyboard();
+        mainLayout.setVisibility(View.VISIBLE);
+        int height = ((View) searchLayout.getParent()).getHeight();
+        searchLayout.animate().cancel();
+        searchLayout.animate()
+                .translationY(-height)
+                .setDuration(SEARCH_ANIM_DURATION)
+                .setInterpolator(new AccelerateInterpolator())
+                .withEndAction(() -> searchLayout.setVisibility(View.GONE))
+                .start();
+    }
+    private void hideKeyboard() {
+        WindowCompat.getInsetsController(getWindow(), searchInput)
+                .hide(WindowInsetsCompat.Type.ime());
+        searchInput.clearFocus();
+    }
     private void setUpDefultOptions() {
         mainLayout.setVisibility(View.VISIBLE);
     }
@@ -73,14 +131,6 @@ public class HomeActivity extends AppCompatActivity {
                 startActivity(new Intent(HomeActivity.this, ProjectsLibActivity.class));
                 finish();
             }
-        });
-        searchIcon.setOnClickListener(v -> {
-            mainLayout.setVisibility(View.GONE);
-            searchLayout.setVisibility(View.VISIBLE);
-        });
-        backMain.setOnClickListener(v -> {
-            mainLayout.setVisibility(View.VISIBLE);
-            searchLayout.setVisibility(View.GONE);
         });
     }
 
@@ -198,5 +248,6 @@ public class HomeActivity extends AppCompatActivity {
         searchIcon = findViewById(R.id.search_icon);
         mainLayout = findViewById(R.id.main_layout_home);
         searchLayout = findViewById(R.id.main_search);
+        searchInput = findViewById(R.id.search_text_home);
     }
 }
