@@ -90,10 +90,10 @@ public class RequestProjectActivity extends AppCompatActivity {
         List<TypeProjectModel> types = new ArrayList<>();
         types.add(new TypeProjectModel("android", "Android app", R.drawable.ic_mobile));
         types.add(new TypeProjectModel("web", "Web application", R.drawable.ic_mobile));
-        types.add(new TypeProjectModel("backend", "Backend / API", R.drawable.ic_mobile));
-        types.add(new TypeProjectModel("ui_ux", "UI / UX design", R.drawable.ic_mobile));
+        types.add(new TypeProjectModel("backend", "Backend / API", R.drawable.ic_server));
+        types.add(new TypeProjectModel("ui_ux", "UI / UX design", R.drawable.ic_palette));
         types.add(new TypeProjectModel("library", "Library / SDK", R.drawable.ic_mobile));
-        types.add(new TypeProjectModel("other", "Something else", R.drawable.ic_mobile));
+        types.add(new TypeProjectModel("other", "Something else", R.drawable.ic_wand_sparkles));
 
         typeRec.setLayoutManager(new GridLayoutManager(this, 2));
         typeRec.setAdapter(new TypeProjectAdapter(types, (model, position) -> {
