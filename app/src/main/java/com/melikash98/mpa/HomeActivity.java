@@ -3,10 +3,12 @@ package com.melikash98.mpa;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.AppCompatButton;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -24,9 +26,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class HomeActivity extends AppCompatActivity {
-    private TextView  projectMBtn;
+    private TextView projectMBtn;
+    private ConstraintLayout mainLayout, searchLayout, backMain;
+    private ImageView searchIcon;
     private AppCompatButton hireBtn, projectBtn;
-    private RecyclerView navCard,projectRec;
+    private RecyclerView navCard, projectRec;
     private List<NavigationCardModel> models;
     private MorphNavBar navBar;
 
@@ -39,6 +43,16 @@ public class HomeActivity extends AppCompatActivity {
         //loadGithubContributions();
         setupNavigationRecycler();
         setUpNavigationBottom();
+        setUpDefultOptions();
+        setUpClickBtn();
+
+    }
+
+    private void setUpDefultOptions() {
+        mainLayout.setVisibility(View.VISIBLE);
+    }
+
+    private void setUpClickBtn() {
         hireBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -59,6 +73,14 @@ public class HomeActivity extends AppCompatActivity {
                 startActivity(new Intent(HomeActivity.this, ProjectsLibActivity.class));
                 finish();
             }
+        });
+        searchIcon.setOnClickListener(v -> {
+            mainLayout.setVisibility(View.GONE);
+            searchLayout.setVisibility(View.VISIBLE);
+        });
+        backMain.setOnClickListener(v -> {
+            mainLayout.setVisibility(View.VISIBLE);
+            searchLayout.setVisibility(View.GONE);
         });
     }
 
@@ -114,9 +136,10 @@ public class HomeActivity extends AppCompatActivity {
         models.add(new NavigationCardModel("project", R.string.project, R.drawable.project_icon, R.color.green_dot, R.color.teal_circle));
         models.add(new NavigationCardModel("service", R.string.service, R.drawable.service_icon, R.color.purple_200, R.color.purple_circle));
         models.add(new NavigationCardModel("courses", R.string.courses, R.drawable.courses_icon, R.color.outline_blue, R.color.blue_circle));
-        models.add(new NavigationCardModel("github",R.string.github,R.drawable.github,R.color.red_medium,R.color.reds_circle));
+        models.add(new NavigationCardModel("github", R.string.github, R.drawable.github, R.color.red_medium, R.color.reds_circle));
         navCard.setAdapter(new NavigationCardAdapter(this::openNavigationPage, models, this));
     }
+
     private void openNavigationPage(String id) {
 
         Intent intent;
@@ -168,8 +191,12 @@ public class HomeActivity extends AppCompatActivity {
         hireBtn = findViewById(R.id.hire_btn);
         projectBtn = findViewById(R.id.work_btn);
         navCard = findViewById(R.id.navigation_card_rec);
-        navBar= findViewById(R.id.homeNav);
+        navBar = findViewById(R.id.homeNav);
         projectMBtn = findViewById(R.id.go_to_project_btn);
         projectRec = findViewById(R.id.new_project_rec);
+        backMain = findViewById(R.id.back_search_activity_btn);
+        searchIcon = findViewById(R.id.search_icon);
+        mainLayout = findViewById(R.id.main_layout_home);
+        searchLayout = findViewById(R.id.main_search);
     }
 }
