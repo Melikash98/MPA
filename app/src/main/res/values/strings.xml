@@ -130,4 +130,5 @@
     <string name="also">Also emailed</string>
     <string name="notif_list_title">Proposal Ready</string>
     <string name="notif_list_des">Your Proposal For ... </string>
+    <string name="Copy_Code">Copy Code</string>
 </resources>
