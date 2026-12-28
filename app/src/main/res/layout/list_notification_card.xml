@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="350dp"
+    android:layout_height="wrap_content"
+    android:layout_margin="10dp"
+    android:background="@drawable/bg_status"
+    android:padding="10dp"
+    android:id="@+id/notif_list_card"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent">
+
+    <ImageView
+        android:id="@+id/bg_circle_icon_notif"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_margin="10dp"
+        android:background="@drawable/bg_nav_card_list"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/icon_list_notif"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:background="@drawable/study"
+        android:backgroundTint="@color/gold"
+        app:layout_constraintBottom_toBottomOf="@id/bg_circle_icon_notif"
+        app:layout_constraintEnd_toEndOf="@id/bg_circle_icon_notif"
+        app:layout_constraintStart_toStartOf="@id/bg_circle_icon_notif"
+        app:layout_constraintTop_toTopOf="@id/bg_circle_icon_notif" />
+
+    <TextView
+        android:id="@+id/name_list_notif"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="15dp"
+        android:fontFamily="@font/tittle_font"
+        android:text="@string/notif_list_title"
+        android:textAlignment="center"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textFontWeight="700"
+        android:textSize="18sp"
+        app:layout_constraintStart_toEndOf="@id/bg_circle_icon_notif"
+        app:layout_constraintTop_toTopOf="@id/bg_circle_icon_notif" />
+
+    <TextView
+        android:id="@+id/description_list_notif"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:maxWidth="250dp"
+        android:alpha="0.4"
+        android:fontFamily="@font/subtittle_entry_font"
+        android:text="@string/notif_list_des"
+        android:textAlignment="center"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textFontWeight="700"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="@id/name_list_notif"
+        app:layout_constraintTop_toBottomOf="@id/name_list_notif" />
+    <TextView
+        android:id="@+id/time_list_notif"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxWidth="250dp"
+        android:alpha="0.4"
+        android:fontFamily="@font/body_entry_font"
+        android:text="2h"
+        android:textAlignment="center"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textFontWeight="600"
+        android:layout_marginEnd="10dp"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/name_list_notif"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

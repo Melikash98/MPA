@@ -128,4 +128,6 @@
     <string name="updates">Updates</string>
     <string name="today">Today</string>
     <string name="also">Also emailed</string>
+    <string name="notif_list_title">Proposal Ready</string>
+    <string name="notif_list_des">Your Proposal For ... </string>
 </resources>
