@@ -1,6 +1,5 @@
 package com.melikash98.mpa.Adapter;
 
-import static androidx.core.content.ContextCompat.getSystemService;
 
 import android.app.Dialog;
 import android.content.ClipData;
@@ -26,20 +25,28 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ServerValue;
 import com.melikash98.mpa.Models.NotificationModel;
 import com.melikash98.mpa.R;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class NotificationListAdapter extends RecyclerView.Adapter<NotificationListAdapter.ViewHolder> {
-    private Context context;
+    private final Context context;
     private final OnNavigationClickListener listener;
-    private List<NotificationModel> modelList;
+    private final List<NotificationModel> modelList;
+    private final String uid;
+    private final DatabaseReference database = FirebaseDatabase.getInstance().getReference();
 
-    public NotificationListAdapter(OnNavigationClickListener listener, Context context, List<NotificationModel> modelList) {
-        this.listener = listener;
+    public NotificationListAdapter(Context context, OnNavigationClickListener listener, List<NotificationModel> modelList, String uid) {
         this.context = context;
+        this.listener = listener;
         this.modelList = modelList;
+        this.uid = uid;
     }
 
     public interface OnNavigationClickListener {
@@ -61,21 +68,67 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
         int color = ContextCompat.getColor(context, model.getBg());
         holder.bg.setBackgroundTintList(ColorStateList.valueOf(color));
         holder.icon.setImageResource(model.getImage());
-        boolean popup;
-        popup = model.isHavePopup();
+        boolean isRead;
+        isRead = model.isRead();
+        if (isRead == true) {
+            holder.red.setVisibility(View.GONE);
+        } else {
+            holder.red.setVisibility(View.VISIBLE);
+        }
         holder.card.setOnClickListener(v -> {
-            if (popup == true) {
-                String code;
-                code = model.getCode();
-                showCodeDialog(code);
-                holder.red.setVisibility(View.GONE);
-            }else {
+            if (!model.isRead()) {
+                setReadNotification(model);
+            }
 
+            if (model.isHavePopup()) {
+                showCodeDialog(model.getCode());
+            } else if (listener != null) {
+                listener.onNavigationClick(model.getId());
             }
         });
 
 
     }
+
+    private void setReadNotification(NotificationModel model) {
+        if (uid == null || model.getId() == null) return;
+
+        model.setRead(true);
+
+        int position = modelList.indexOf(model);
+        if (position != -1) {
+            notifyItemChanged(position);
+        }
+
+        Map<String, Object> values = new HashMap<>();
+        values.put("isRead", true);
+        values.put("readAt", ServerValue.TIMESTAMP);
+
+        database.child("users")
+                .child(uid)
+                .child("notificationReads")
+                .child(model.getId())
+                .updateChildren(values)
+                .addOnFailureListener(error -> {
+                    model.setRead(false);
+
+                    int currentPosition = modelList.indexOf(model);
+                    if (currentPosition != -1) {
+                        notifyItemChanged(currentPosition);
+                    }
+
+                    Toast.makeText(
+                            context,
+                            "Failed to save read status.",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                });
+    }
+
+    private void setReadNotification(boolean reading, boolean isRead) {
+
+    }
+
 
     private void showCodeDialog(String code) {
         Dialog dialog = new Dialog(context);
@@ -89,10 +142,9 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
         TextView codeText = dialog.findViewById(R.id.txt_code);
         Button copyButton = dialog.findViewById(R.id.btn_copy_code);
 
-        codeText.setText(code);
+        codeText.setText(code == null ? "" : code);
 
-        card.setOnClickListener(v -> {
-        });
+        card.setOnClickListener(v -> {});
 
         boolean[] isClosing = {false};
 
@@ -113,13 +165,21 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
 
         copyButton.setOnClickListener(v -> {
             ClipboardManager clipboard =
-                    (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                    (ClipboardManager) context.getSystemService(
+                            Context.CLIPBOARD_SERVICE
+                    );
 
-            clipboard.setPrimaryClip(
-                    ClipData.newPlainText("code", codeText.getText())
-            );
+            if (clipboard != null) {
+                clipboard.setPrimaryClip(
+                        ClipData.newPlainText("code", codeText.getText())
+                );
 
-            Toast.makeText(context, "The code has been copied.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(
+                        context,
+                        "Code copied.",
+                        Toast.LENGTH_SHORT
+                ).show();
+            }
         });
 
         dialog.setOnKeyListener((d, keyCode, event) -> {
@@ -128,6 +188,7 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
                 closeDialog.run();
                 return true;
             }
+
             return false;
         });
 
@@ -149,7 +210,10 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
 
         Window window = dialog.getWindow();
         if (window != null) {
-            window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            window.setBackgroundDrawable(
+                    new ColorDrawable(Color.TRANSPARENT)
+            );
+
             window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
             window.setLayout(
                     WindowManager.LayoutParams.MATCH_PARENT,
@@ -162,10 +226,6 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
         }
     }
 
-    private Object getSystemService(String clipboardService) {
-        return clipboardService;
-    }
-
     @Override
     public int getItemCount() {
         return modelList.size();
@@ -173,8 +233,8 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
 
     public class ViewHolder extends RecyclerView.ViewHolder {
         private ConstraintLayout card;
-        private ImageView bg, icon,red;
-        private TextView tittle, description;
+        private ImageView bg, icon, red;
+        private TextView tittle, description,time;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -183,7 +243,8 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
             icon = itemView.findViewById(R.id.icon_list_notif);
             tittle = itemView.findViewById(R.id.name_list_notif);
             description = itemView.findViewById(R.id.description_list_notif);
-            red=itemView.findViewById(R.id.dot_red);
+            red = itemView.findViewById(R.id.dot_red);
+            time = itemView.findViewById(R.id.time_list_notif);
         }
     }
 }
