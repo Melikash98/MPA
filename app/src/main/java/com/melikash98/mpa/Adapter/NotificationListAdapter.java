@@ -68,6 +68,8 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
                 String code;
                 code = model.getCode();
                 showCodeDialog(code);
+                holder.red.setVisibility(View.GONE);
+            }else {
 
             }
         });
@@ -171,7 +173,7 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
 
     public class ViewHolder extends RecyclerView.ViewHolder {
         private ConstraintLayout card;
-        private ImageView bg, icon;
+        private ImageView bg, icon,red;
         private TextView tittle, description;
 
         public ViewHolder(@NonNull View itemView) {
@@ -181,6 +183,7 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
             icon = itemView.findViewById(R.id.icon_list_notif);
             tittle = itemView.findViewById(R.id.name_list_notif);
             description = itemView.findViewById(R.id.description_list_notif);
+            red=itemView.findViewById(R.id.dot_red);
         }
     }
 }

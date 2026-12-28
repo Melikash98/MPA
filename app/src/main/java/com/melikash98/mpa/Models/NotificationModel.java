@@ -9,18 +9,31 @@ public class NotificationModel {
     private  int image;
     private String code;
     private boolean havePopup;
+    private boolean isRead;
 
     public NotificationModel() {
     }
 
-    public NotificationModel(String id, String name, String description, String timeWrite, int bg, int image, boolean havePopup) {
+    public NotificationModel(String id, String name, String description, String timeWrite, int bg, int image, String code, boolean havePopup, boolean isRead) {
         this.id = id;
         this.name = name;
         this.description = description;
         this.timeWrite = timeWrite;
         this.bg = bg;
         this.image = image;
+        this.code = code;
         this.havePopup = havePopup;
+        this.isRead = isRead;
+    }
+
+    public NotificationModel(String code, int image, int bg, String timeWrite, String description, String name, String id) {
+        this.code = code;
+        this.image = image;
+        this.bg = bg;
+        this.timeWrite = timeWrite;
+        this.description = description;
+        this.name = name;
+        this.id = id;
     }
 
     public NotificationModel(String id, String name, String description, String timeWrite, int bg, int image, String code, boolean havePopup) {
@@ -34,12 +47,15 @@ public class NotificationModel {
         this.havePopup = havePopup;
     }
 
-    public String getCode() {
-        return code;
-    }
-
-    public void setCode(String code) {
+    public NotificationModel(String id, boolean isRead, String code, int image, int bg, String timeWrite, String description, String name) {
+        this.id = id;
+        this.isRead = isRead;
         this.code = code;
+        this.image = image;
+        this.bg = bg;
+        this.timeWrite = timeWrite;
+        this.description = description;
+        this.name = name;
     }
 
     public String getId() {
@@ -90,11 +106,27 @@ public class NotificationModel {
         this.image = image;
     }
 
+    public String getCode() {
+        return code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
+
     public boolean isHavePopup() {
         return havePopup;
     }
 
     public void setHavePopup(boolean havePopup) {
         this.havePopup = havePopup;
+    }
+
+    public boolean isRead() {
+        return isRead;
+    }
+
+    public void setRead(boolean read) {
+        isRead = read;
     }
 }
