@@ -5,9 +5,10 @@ public class NotificationModel {
     private String name;
     private String description;
     private String timeWrite;
+    private String code;
+    private String linke;
     private  int bg;
     private  int image;
-    private String code;
     private boolean havePopup;
     private boolean isRead;
 
