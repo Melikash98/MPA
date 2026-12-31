@@ -117,23 +117,67 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/sectin_time">
+
             <com.applandeo.materialcalendarview.CalendarView
                 android:id="@+id/calendarBook"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                app:type="one_day_picker"
-                app:headerColor="@color/bg_color"
-                app:headerLabelColor="@color/white"
                 app:abbreviationsBarColor="@color/bg_color"
                 app:abbreviationsLabelsColor="@color/white"
-                app:pagesColor="@color/bg_color"
+                app:anotherMonthsDaysLabelsColor="#40FFFFFF"
                 app:daysLabelsColor="@color/white"
-                app:selectionColor="#FFC107"
-                app:selectionLabelColor="#000000"
-                app:layout_constraintStart_toStartOf="parent"
+                app:disabledDaysLabelsColor="@color/gray"
+                app:headerColor="@color/bg_color"
+                app:headerLabelColor="@color/white"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="parent" />
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:pagesColor="@color/bg_color"
+                app:selectionColor="@color/gold"
+                app:selectionLabelColor="@color/bg_color"
+                app:type="one_day_picker" />
+
+            <TextView
+                android:id="@+id/date_calender"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/body_entry_font"
+                android:text="Wednesday,Dec 9"
+                android:textAlignment="center"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textFontWeight="700"
+                android:textSize="16sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/calendarBook" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.4"
+                android:fontFamily="@font/subtittle_entry_font"
+                android:text="@string/time_zoon"
+                android:textAlignment="center"
+                android:textAllCaps="false"
+                android:textColor="@color/gray"
+                android:textFontWeight="700"
+                android:textSize="10sp"
+                app:layout_constraintBottom_toBottomOf="@id/date_calender"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/date_calender" />
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/section_clock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="40dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="50dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/section_calender"></androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </FrameLayout>

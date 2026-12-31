@@ -132,4 +132,5 @@
     <string name="notif_list_des">Your Proposal For ... </string>
     <string name="Copy_Code">Copy Code</string>
     <string name="bookTittle">Book a free call</string>
+    <string name="time_zoon">Deutschland Time (GMT +3)</string>
 </resources>

@@ -6,13 +6,16 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatButton;
 import androidx.constraintlayout.widget.ConstraintLayout;
+
 import com.applandeo.materialcalendarview.CalendarView;
+
 import androidx.fragment.app.Fragment;
 
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -26,6 +29,7 @@ public class SetMeetBookFragment extends Fragment {
     private String min, date, time;
     private static final String TAG = "SetMeetBook";
     private CalendarView calendar;
+    private TextView dateCalender;
 
     public SetMeetBookFragment() {
     }
@@ -63,11 +67,17 @@ public class SetMeetBookFragment extends Fragment {
         today.set(Calendar.MILLISECOND, 0);
         calendar.setMinimumDate(today);
 
+        SimpleDateFormat saveFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        SimpleDateFormat showFormat = new SimpleDateFormat("EEEE, MMM d", Locale.US);
+
+        date = saveFormat.format(today.getTime());
+        dateCalender.setText(showFormat.format(today.getTime()));
+
         calendar.setOnCalendarDayClickListener(calendarDay -> {
             if (calendarDay.getCalendar().before(today)) return;
 
-            date = new SimpleDateFormat("yyyy-MM-dd", Locale.US)
-                    .format(calendarDay.getCalendar().getTime());
+            date = saveFormat.format(calendarDay.getCalendar().getTime());
+            dateCalender.setText(showFormat.format(calendarDay.getCalendar().getTime()));
             Log.d(TAG, "Selected date: " + date);
         });
     }
@@ -91,6 +101,7 @@ public class SetMeetBookFragment extends Fragment {
                 view.findViewById(R.id.btn_time_three)
 
         };
-        calendar=view.findViewById(R.id.calendarBook);
+        calendar = view.findViewById(R.id.calendarBook);
+        dateCalender = view.findViewById(R.id.date_calender);
     }
 }
