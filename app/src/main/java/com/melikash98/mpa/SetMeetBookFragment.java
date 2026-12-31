@@ -7,6 +7,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatButton;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
+import com.applandeo.materialcalendarview.CalendarDay;
 import com.applandeo.materialcalendarview.CalendarView;
 
 import androidx.fragment.app.Fragment;
@@ -18,7 +19,9 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.List;
 import java.util.Locale;
 
 public class SetMeetBookFragment extends Fragment {
@@ -55,31 +58,16 @@ public class SetMeetBookFragment extends Fragment {
                 requireActivity().getOnBackPressedDispatcher().onBackPressed();
             }
         });
+        setupTimeButtons();
+        setupCalendar();
+    }
+
+    private void setupTimeButtons() {
         for (int i = 0; i < btn.length; i++) {
             final int index = i;
             btn[i].setOnClickListener(v -> selectTime(index));
         }
         selectTime(selectedIndex);
-        Calendar today = Calendar.getInstance();
-        today.set(Calendar.HOUR_OF_DAY, 0);
-        today.set(Calendar.MINUTE, 0);
-        today.set(Calendar.SECOND, 0);
-        today.set(Calendar.MILLISECOND, 0);
-        calendar.setMinimumDate(today);
-
-        SimpleDateFormat saveFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
-        SimpleDateFormat showFormat = new SimpleDateFormat("EEEE, MMM d", Locale.US);
-
-        date = saveFormat.format(today.getTime());
-        dateCalender.setText(showFormat.format(today.getTime()));
-
-        calendar.setOnCalendarDayClickListener(calendarDay -> {
-            if (calendarDay.getCalendar().before(today)) return;
-
-            date = saveFormat.format(calendarDay.getCalendar().getTime());
-            dateCalender.setText(showFormat.format(calendarDay.getCalendar().getTime()));
-            Log.d(TAG, "Selected date: " + date);
-        });
     }
 
     private void selectTime(int index) {
@@ -91,6 +79,45 @@ public class SetMeetBookFragment extends Fragment {
 
         min = btn[index].getText().toString();
         Log.d(TAG, "Selected time: " + min);
+    }
+
+    private void setupCalendar() {
+        Calendar today = Calendar.getInstance();
+        today.set(Calendar.HOUR_OF_DAY, 0);
+        today.set(Calendar.MINUTE, 0);
+        today.set(Calendar.SECOND, 0);
+        today.set(Calendar.MILLISECOND, 0);
+        calendar.setMinimumDate(today);
+        List<CalendarDay> availableDays = new ArrayList<>();
+        for (int i = 0; i < 365; i++) {
+            Calendar day = (Calendar) today.clone();
+            day.add(Calendar.DAY_OF_MONTH, i);
+
+            CalendarDay item = new CalendarDay(day);
+            item.setBackgroundResource(R.drawable.bg_status);
+            item.setSelectedBackgroundResource(R.drawable.bg_gold_btn);
+            item.setSelectedLabelColor(R.color.bg_color);
+            availableDays.add(item);
+        }
+        calendar.setCalendarDays(availableDays);
+
+        SimpleDateFormat saveFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        SimpleDateFormat showFormat = new SimpleDateFormat("EEEE, MMM d", Locale.US);
+
+        date = saveFormat.format(today.getTime());
+        dateCalender.setText(showFormat.format(today.getTime()));
+
+        calendar.setOnCalendarDayClickListener(calendarDay -> {
+            Calendar clicked = calendarDay.getCalendar();
+            if (clicked.before(today)) return;
+
+            int shownMonth = calendar.getCurrentPageDate().get(Calendar.MONTH);
+            if (clicked.get(Calendar.MONTH) != shownMonth) return;
+
+            date = saveFormat.format(clicked.getTime());
+            dateCalender.setText(showFormat.format(clicked.getTime()));
+            Log.d(TAG, "Selected date: " + date);
+        });
     }
 
     private void findID(View view) {
