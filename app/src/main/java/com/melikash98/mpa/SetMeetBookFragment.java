@@ -30,7 +30,7 @@ public class SetMeetBookFragment extends Fragment {
     private ConstraintLayout back;
     private AppCompatButton[] btn;
     private final int[] minutes = {15, 30, 60};
-    private int selectedIndex = -1;
+    private int selectedIndex = 0;
     private String min, date, time;
     private static final String TAG = "SetMeetBook";
     private CalendarView calendar;
