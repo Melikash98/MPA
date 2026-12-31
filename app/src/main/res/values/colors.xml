@@ -18,6 +18,7 @@
     <color name="outline_strong">#DACBAE</color>
     <color name="gold_light">#F7DDB0</color>
     <color name="gold">#E0AC68</color>
+    <color name="gray_main">#40FFFFFF</color>
     <color name="gold_dark">#B3742F</color>
     <color name="gold_deep">#7C4A17</color>
     <color name="teal_light">#5BE3C8</color>

@@ -9,7 +9,9 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.applandeo.materialcalendarview.CalendarDay;
 import com.applandeo.materialcalendarview.CalendarView;
+import com.melikash98.mpa.Class.TimeSlotsView;
 
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import android.util.Log;
@@ -33,7 +35,7 @@ public class SetMeetBookFragment extends Fragment {
     private static final String TAG = "SetMeetBook";
     private CalendarView calendar;
     private TextView dateCalender;
-
+    private TimeSlotsView timeSlots;
     public SetMeetBookFragment() {
     }
 
@@ -60,8 +62,33 @@ public class SetMeetBookFragment extends Fragment {
         });
         setupTimeButtons();
         setupCalendar();
+        timeSlots.setOnTimeSelectedListener(selected -> time = selected);
+        setupDurationButtons();
+    }
+    private void setupDurationButtons() {
+        for (int i = 0; i < btn.length; i++) {
+            final int index = i;
+            btn[i].setOnClickListener(v -> selectDuration(index));
+        }
+        selectDuration(selectedIndex);
     }
 
+    private void selectDuration(int index) {
+        selectedIndex = index;
+        for (int i = 0; i < btn.length; i++) {
+            boolean chosen = i == index;
+            btn[i].setSelected(chosen);
+            btn[i].setTextColor(ContextCompat.getColor(requireContext(),
+                    chosen ? R.color.bg_color : R.color.white));
+        }
+        min = btn[index].getText().toString();
+        Log.d(TAG, "Selected time: " + min);
+        showTimes();
+    }
+
+    private void showTimes() {
+        timeSlots.show(date, minutes[selectedIndex]);
+    }
     private void setupTimeButtons() {
         for (int i = 0; i < btn.length; i++) {
             final int index = i;
@@ -83,74 +110,41 @@ public class SetMeetBookFragment extends Fragment {
 
     private void setupCalendar() {
         Calendar today = Calendar.getInstance();
-
         today.set(Calendar.HOUR_OF_DAY, 0);
         today.set(Calendar.MINUTE, 0);
         today.set(Calendar.SECOND, 0);
         today.set(Calendar.MILLISECOND, 0);
 
-        // Set the minimum selectable date
-        calendar.setMinimumDate((Calendar) today.clone());
+        calendar.setMinimumDate(today);
 
-        // Create available calendar days
         List<CalendarDay> availableDays = new ArrayList<>();
-
-        Calendar currentDay = (Calendar) today.clone();
-
         for (int i = 0; i < 365; i++) {
+            Calendar day = (Calendar) today.clone();
+            day.add(Calendar.DAY_OF_MONTH, i);
 
-            CalendarDay item = new CalendarDay(
-                    (Calendar) currentDay.clone()
-            );
-
-            // Normal day background
-            item.setBackgroundResource(R.drawable.bg_status);
-
-            // Selected day background
+            CalendarDay item = new CalendarDay(day);
             item.setSelectedBackgroundResource(R.drawable.bg_gold_btn);
-
-            // Selected day text color
             item.setSelectedLabelColor(R.color.bg_color);
-
             availableDays.add(item);
-
-            currentDay.add(Calendar.DAY_OF_MONTH, 1);
         }
-
         calendar.setCalendarDays(availableDays);
 
         SimpleDateFormat saveFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
         SimpleDateFormat showFormat = new SimpleDateFormat("EEEE, MMM d", Locale.US);
+
         date = saveFormat.format(today.getTime());
         dateCalender.setText(showFormat.format(today.getTime()));
 
         calendar.setOnCalendarDayClickListener(calendarDay -> {
-
-            Calendar clicked = (Calendar) calendarDay.getCalendar().clone();
-
-            clicked.set(Calendar.HOUR_OF_DAY, 0);
-            clicked.set(Calendar.MINUTE, 0);
-            clicked.set(Calendar.SECOND, 0);
-            clicked.set(Calendar.MILLISECOND, 0);
-            if (clicked.before(today)) {
-                return;
+            Calendar clicked = calendarDay.getCalendar();
+            if (clicked.before(today)) return;
+            if (clicked.get(Calendar.MONTH) != calendar.getCurrentPageDate().get(Calendar.MONTH)) {
+                calendar.setDate(clicked.getTime());
             }
-            Calendar currentPage = calendar.getCurrentPageDate();
-            boolean sameMonth =
-                    clicked.get(Calendar.MONTH) == currentPage.get(Calendar.MONTH)
-                            && clicked.get(Calendar.YEAR) == currentPage.get(Calendar.YEAR);
-
-            if (!sameMonth) {
-                return;
-            }
-
             date = saveFormat.format(clicked.getTime());
-
-            dateCalender.setText(
-                    showFormat.format(clicked.getTime())
-            );
-
+            dateCalender.setText(showFormat.format(clicked.getTime()));
             Log.d(TAG, "Selected date: " + date);
+            showTimes();
         });
     }
 
@@ -164,5 +158,6 @@ public class SetMeetBookFragment extends Fragment {
         };
         calendar = view.findViewById(R.id.calendarBook);
         dateCalender = view.findViewById(R.id.date_calender);
+        timeSlots = view.findViewById(R.id.section_clock);
     }
 }
