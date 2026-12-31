@@ -83,39 +83,73 @@ public class SetMeetBookFragment extends Fragment {
 
     private void setupCalendar() {
         Calendar today = Calendar.getInstance();
+
         today.set(Calendar.HOUR_OF_DAY, 0);
         today.set(Calendar.MINUTE, 0);
         today.set(Calendar.SECOND, 0);
         today.set(Calendar.MILLISECOND, 0);
-        calendar.setMinimumDate(today);
-        List<CalendarDay> availableDays = new ArrayList<>();
-        for (int i = 0; i < 365; i++) {
-            Calendar day = (Calendar) today.clone();
-            day.add(Calendar.DAY_OF_MONTH, i);
 
-            CalendarDay item = new CalendarDay(day);
+        // Set the minimum selectable date
+        calendar.setMinimumDate((Calendar) today.clone());
+
+        // Create available calendar days
+        List<CalendarDay> availableDays = new ArrayList<>();
+
+        Calendar currentDay = (Calendar) today.clone();
+
+        for (int i = 0; i < 365; i++) {
+
+            CalendarDay item = new CalendarDay(
+                    (Calendar) currentDay.clone()
+            );
+
+            // Normal day background
             item.setBackgroundResource(R.drawable.bg_status);
+
+            // Selected day background
             item.setSelectedBackgroundResource(R.drawable.bg_gold_btn);
+
+            // Selected day text color
             item.setSelectedLabelColor(R.color.bg_color);
+
             availableDays.add(item);
+
+            currentDay.add(Calendar.DAY_OF_MONTH, 1);
         }
+
         calendar.setCalendarDays(availableDays);
 
         SimpleDateFormat saveFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
         SimpleDateFormat showFormat = new SimpleDateFormat("EEEE, MMM d", Locale.US);
-
         date = saveFormat.format(today.getTime());
         dateCalender.setText(showFormat.format(today.getTime()));
 
         calendar.setOnCalendarDayClickListener(calendarDay -> {
-            Calendar clicked = calendarDay.getCalendar();
-            if (clicked.before(today)) return;
 
-            int shownMonth = calendar.getCurrentPageDate().get(Calendar.MONTH);
-            if (clicked.get(Calendar.MONTH) != shownMonth) return;
+            Calendar clicked = (Calendar) calendarDay.getCalendar().clone();
+
+            clicked.set(Calendar.HOUR_OF_DAY, 0);
+            clicked.set(Calendar.MINUTE, 0);
+            clicked.set(Calendar.SECOND, 0);
+            clicked.set(Calendar.MILLISECOND, 0);
+            if (clicked.before(today)) {
+                return;
+            }
+            Calendar currentPage = calendar.getCurrentPageDate();
+            boolean sameMonth =
+                    clicked.get(Calendar.MONTH) == currentPage.get(Calendar.MONTH)
+                            && clicked.get(Calendar.YEAR) == currentPage.get(Calendar.YEAR);
+
+            if (!sameMonth) {
+                return;
+            }
 
             date = saveFormat.format(clicked.getTime());
-            dateCalender.setText(showFormat.format(clicked.getTime()));
+
+            dateCalender.setText(
+                    showFormat.format(clicked.getTime())
+            );
+
             Log.d(TAG, "Selected date: " + date);
         });
     }
