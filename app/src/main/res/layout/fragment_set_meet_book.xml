@@ -173,38 +173,93 @@
             android:id="@+id/section_clocks"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="40dp"
+            android:layout_marginStart="30dp"
             android:layout_marginTop="20dp"
-            android:layout_marginEnd="50dp"
+            android:layout_marginEnd="40dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/section_calender">
+
             <HorizontalScrollView
                 android:id="@+id/time_slots_scroll"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
                 android:fillViewport="false"
-                android:horizontalScrollBarEnabled="false"
-                android:overScrollMode="ifContentScrolls"
                 android:layoutDirection="locale"
-                app:layout_constraintStart_toStartOf="parent"
+                android:overScrollMode="ifContentScrolls"
+                android:scrollbars="none"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
                 <com.melikash98.mpa.Class.TimeSlotsView
-                android:id="@+id/section_clock"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginEnd="24dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                    android:id="@+id/section_clock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layoutDirection="locale" />
 
             </HorizontalScrollView>
+
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/section_vedioCall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="40dp"
+            android:layout_marginTop="5dp"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/section_clocks">
+
+            <ImageView
+                android:id="@+id/s"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:alpha="0.4"
+                android:src="@drawable/study"
+                android:tint="@color/gray"
+                tools:ignore="UseAppTint" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.4"
+                android:textColor="@color/gray"
+                app:layout_constraintTop_toTopOf="@id/s"
+                app:layout_constraintBottom_toBottomOf="@id/s"
+                app:layout_constraintStart_toEndOf="@id/s"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:textFontWeight="700"
+                android:textAlignment="center"
+                android:layout_marginStart="5dp"
+                android:textAllCaps="false"
+                android:text="@string/book_text"
+                android:textSize="16sp"
+                android:fontFamily="@font/body_entry_font"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/setBookingBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/section_vedioCall"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginStart="40dp"
+            android:layout_marginEnd="50dp"
+            android:background="@drawable/bg_status"
+            android:text="@string/book_text_btn"
+            android:textSize="18sp"
+            android:textAllCaps="false"
+            android:textAlignment="center"
+            android:textFontWeight="800"
+            android:enabled="false"
+            android:textColor="@color/bg_color"
+            android:fontFamily="@string/book_text_btn"
+            android:drawableStart="@drawable/ic_calender_meet"
+            android:drawableTint="@color/bg_color"
+            android:drawablePadding="5dp"/>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </FrameLayout>

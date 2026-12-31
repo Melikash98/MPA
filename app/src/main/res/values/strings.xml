@@ -133,4 +133,6 @@
     <string name="Copy_Code">Copy Code</string>
     <string name="bookTittle">Book a free call</string>
     <string name="time_zoon">Deutschland Time (GMT +3)</string>
+    <string name="book_text">Video Call With Google Meet</string>
+    <string name="book_text_btn">Confirm Booking</string>
 </resources>
