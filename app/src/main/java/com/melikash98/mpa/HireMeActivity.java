@@ -52,6 +52,7 @@ public class HireMeActivity extends AppCompatActivity {
             }
         });
 
+
     }
     private void openServiceFragment() {
         getSupportFragmentManager()

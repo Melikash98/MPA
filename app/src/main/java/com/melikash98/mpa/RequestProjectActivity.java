@@ -3,6 +3,7 @@ package com.melikash98.mpa;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.OvershootInterpolator;
@@ -49,6 +50,7 @@ public class RequestProjectActivity extends AppCompatActivity {
 
     private static final long PAGE_FADE_DURATION = 180;
     private static final long LINE_ANIMATION_DURATION = 350;
+    private static final String TAG = "RequestProjectActivity-SelectedTypeModel";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -86,23 +88,23 @@ public class RequestProjectActivity extends AppCompatActivity {
         });
 
     }
-    private void setUpTypeCardNav(){
+
+    private void setUpTypeCardNav() {
         List<TypeProjectModel> types = new ArrayList<>();
         types.add(new TypeProjectModel("android", "Android app", R.drawable.ic_mobile));
-        types.add(new TypeProjectModel("web", "Web application", R.drawable.ic_mobile));
+        types.add(new TypeProjectModel("web", "Web application", R.drawable.ic_web));
         types.add(new TypeProjectModel("backend", "Backend / API", R.drawable.ic_server));
         types.add(new TypeProjectModel("ui_ux", "UI / UX design", R.drawable.ic_palette));
-        types.add(new TypeProjectModel("library", "Library / SDK", R.drawable.ic_mobile));
+        types.add(new TypeProjectModel("library", "Library / SDK", R.drawable.ic_code_library));
         types.add(new TypeProjectModel("other", "Something else", R.drawable.ic_wand_sparkles));
 
         typeRec.setLayoutManager(new GridLayoutManager(this, 2));
         typeRec.setAdapter(new TypeProjectAdapter(types, (model, position) -> {
             selectedType = model;
-            Toast.makeText(this,
-                    "id: " + model.getId() + "\ntype: " + model.getType(),
-                    Toast.LENGTH_SHORT).show();
+            Log.d(TAG, "id: " + model.getId() + "\ntype: " + model.getType());
         }));
     }
+
     private boolean validateCurrentStep() {
 
         switch (currentStep) {
@@ -143,6 +145,7 @@ public class RequestProjectActivity extends AppCompatActivity {
     private boolean validateReviewLayout() {
         return true;
     }
+
     private void findID() {
 
         backBtn = findViewById(R.id.back_reuest_project_activity);
@@ -205,7 +208,7 @@ public class RequestProjectActivity extends AppCompatActivity {
                 findViewById(R.id.vt_fill),
                 findViewById(R.id.vth_fill)
         };
-        typeRec=findViewById(R.id.card_type_request);
+        typeRec = findViewById(R.id.card_type_request);
     }
 
     private void initializePages() {

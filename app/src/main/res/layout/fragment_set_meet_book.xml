@@ -1,14 +1,139 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/bg_color"
     tools:context=".SetMeetBookFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:layout_height="match_parent">
 
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/back_book_activity"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_margin="40dp"
+            android:background="@drawable/bg_status"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:background="@drawable/back_icon"
+                android:backgroundTint="@color/white"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:id="@+id/name_page"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/tittle_font"
+            android:text="@string/bookTittle"
+            android:textColor="@color/white"
+            android:textFontWeight="800"
+            android:textSize="20sp"
+            app:layout_constraintBottom_toBottomOf="@id/back_book_activity"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/back_book_activity" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/sectin_time"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="40dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="50dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/name_page">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_time_one"
+                android:layout_width="100dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_category_selector"
+                android:fontFamily="@font/body_entry_font"
+                android:text="15 min"
+                android:textAlignment="center"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textFontWeight="700"
+                android:textSize="16sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_time_two"
+                android:layout_width="100dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_category_selector"
+                android:fontFamily="@font/body_entry_font"
+                android:text="30 min"
+                android:textAlignment="center"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textFontWeight="700"
+                android:textSize="16sp"
+                app:layout_constraintBottom_toBottomOf="@id/btn_time_one"
+                app:layout_constraintStart_toEndOf="@id/btn_time_one"
+                app:layout_constraintTop_toTopOf="@id/btn_time_one" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_time_three"
+                android:layout_width="100dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_category_selector"
+                android:fontFamily="@font/body_entry_font"
+                android:text="60 min"
+                android:textAlignment="center"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textFontWeight="700"
+                android:textSize="16sp"
+                app:layout_constraintBottom_toBottomOf="@id/btn_time_two"
+                app:layout_constraintStart_toEndOf="@id/btn_time_two"
+                app:layout_constraintTop_toTopOf="@id/btn_time_two" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/section_calender"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="40dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="50dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/sectin_time">
+            <com.applandeo.materialcalendarview.CalendarView
+                android:id="@+id/calendarBook"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                app:type="one_day_picker"
+                app:headerColor="@color/bg_color"
+                app:headerLabelColor="@color/white"
+                app:abbreviationsBarColor="@color/bg_color"
+                app:abbreviationsLabelsColor="@color/white"
+                app:pagesColor="@color/bg_color"
+                app:daysLabelsColor="@color/white"
+                app:selectionColor="#FFC107"
+                app:selectionLabelColor="#000000"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/time_container" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </FrameLayout>

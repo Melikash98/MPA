@@ -2,63 +2,95 @@ package com.melikash98.mpa;
 
 import android.os.Bundle;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.widget.AppCompatButton;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.CalendarView;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link SetMeetBookFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Locale;
+
 public class SetMeetBookFragment extends Fragment {
-
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
-
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    private ConstraintLayout back;
+    private AppCompatButton[] btn;
+    private final int[] minutes = {15, 30, 60};
+    private int selectedIndex = -1;
+    private String min, date, time;
+    private static final String TAG = "SetMeetBook";
+    private CalendarView calendar;
 
     public SetMeetBookFragment() {
-        // Required empty public constructor
-    }
-
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment SetMeetBookFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static SetMeetBookFragment newInstance(String param1, String param2) {
-        SetMeetBookFragment fragment = new SetMeetBookFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
     }
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
+
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_set_meet_book, container, false);
+    }
+
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        findID(view);
+        back.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                requireActivity().getOnBackPressedDispatcher().onBackPressed();
+            }
+        });
+        for (int i = 0; i < btn.length; i++) {
+            final int index = i;
+            btn[i].setOnClickListener(v -> selectTime(index));
+        }
+        selectTime(selectedIndex);
+        Calendar today = Calendar.getInstance();
+        today.set(Calendar.HOUR_OF_DAY, 0);
+        today.set(Calendar.MINUTE, 0);
+        today.set(Calendar.SECOND, 0);
+        today.set(Calendar.MILLISECOND, 0);
+        calendar.setMinimumDate(today);
+
+        calendar.setOnCalendarDayClickListener(calendarDay -> {
+            if (calendarDay.getCalendar().before(today)) return;
+
+            date = new SimpleDateFormat("yyyy-MM-dd", Locale.US)
+                    .format(calendarDay.getCalendar().getTime());
+            Log.d(TAG, "Selected date: " + date);
+        });
+    }
+
+    private void selectTime(int index) {
+        selectedIndex = index;
+        for (int i = 0; i < btn.length; i++) {
+            btn[i].setSelected(i == index);
+        }
+        if (index == -1) return;
+
+        min = btn[index].getText().toString();
+        Log.d(TAG, "Selected time: " + min);
+    }
+
+    private void findID(View view) {
+        back = view.findViewById(R.id.back_book_activity);
+        btn = new AppCompatButton[]{
+                view.findViewById(R.id.btn_time_one),
+                view.findViewById(R.id.btn_time_two),
+                view.findViewById(R.id.btn_time_three)
+
+        };
+        calendar=view.findViewById(R.id.calendarBook);
     }
 }
