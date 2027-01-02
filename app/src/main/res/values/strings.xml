@@ -135,4 +135,7 @@
     <string name="time_zoon">Deutschland Time (GMT +3)</string>
     <string name="book_text">Video Call With Google Meet</string>
     <string name="book_text_btn">Confirm Booking</string>
+    <string name="text_banner_one">You`re Booked</string>
+    <string name="text_banner_two">A Confirmation Was Sent To Your Email </string>
+    <string name="send_link">Link Sent By Email</string>
 </resources>

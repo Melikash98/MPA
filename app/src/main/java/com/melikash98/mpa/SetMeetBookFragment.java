@@ -38,7 +38,7 @@ import java.util.Map;
 public class SetMeetBookFragment extends Fragment {
     private static final String TAG = "SetMeetBook";
 
-    private ConstraintLayout back;
+    private ConstraintLayout back,calenderPage,finallyPage;
     private AppCompatButton[] btn;
     private final int[] minutes = {15, 30, 60};
     private int selectedIndex = 0;
@@ -53,17 +53,12 @@ public class SetMeetBookFragment extends Fragment {
     }
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-
-    }
-
-    @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_set_meet_book, container, false);
     }
 
+    @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         findID(view);
@@ -83,6 +78,7 @@ public class SetMeetBookFragment extends Fragment {
         setupDurationButtons();
         updateSetButton();
     }
+
     private void updateSetButton() {
         boolean ready = !TextUtils.isEmpty(min)
                 && !TextUtils.isEmpty(date)
@@ -134,20 +130,23 @@ public class SetMeetBookFragment extends Fragment {
         }
 
         saving = true;
+        timeSlots.startSaving();
         updateSetButton();
 
         // All paths are written together, or none of them
         root.updateChildren(updates).addOnCompleteListener(task -> {
             saving = false;
             if (!isAdded() || getView() == null) return;
+            timeSlots.finishSaving(task.isSuccessful());
             updateSetButton();
 
             if (task.isSuccessful()) {
-                Toast.makeText(requireContext(), "Meeting booked", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), "Booked: " + day + " " + start,
+                        Toast.LENGTH_LONG).show();
             } else {
                 Log.e(TAG, "Booking failed", task.getException());
-                Toast.makeText(requireContext(), "Could not book this time",
-                        Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), "Not saved, please try again",
+                        Toast.LENGTH_LONG).show();
             }
         });
     }
@@ -225,6 +224,8 @@ public class SetMeetBookFragment extends Fragment {
         calendar = view.findViewById(R.id.calendarBook);
         dateCalender = view.findViewById(R.id.date_calender);
         timeSlots = view.findViewById(R.id.section_clock);
-        setBtn = view.findViewById(R.id.setBookingBtn);
+        setBtn = view.findViewById(R.id.setBooking);
+        calenderPage= view.findViewById(R.id.calender_page);
+        finallyPage=view.findViewById(R.id.finally_page);
     }
 }
