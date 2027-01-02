@@ -16,9 +16,7 @@ import com.melikash98.morphnavbar.MorphNavBar;
 import com.melikash98.morphnavbar.MorphNavTabItem;
 
 public class HireMeActivity extends AppCompatActivity {
-    private ConstraintLayout bacBtn;
-    private RelativeLayout customBtn,servicesBtn,meetBtn;
-
+    private ConstraintLayout bacBtn,customBtn,servicesBtn,meetBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -81,9 +79,9 @@ public class HireMeActivity extends AppCompatActivity {
     }
     private void findID(){
         bacBtn=findViewById(R.id.back_hire_activity);
-        customBtn=findViewById(R.id.customBtn);
-        servicesBtn = findViewById(R.id.servicesHBtn);
-        meetBtn=findViewById(R.id.callBookBtn);
+        customBtn=findViewById(R.id.customBtnCard);
+        servicesBtn = findViewById(R.id.servicesHBtnCard);
+        meetBtn=findViewById(R.id.callBookBtnCard);
     }
 
 }
