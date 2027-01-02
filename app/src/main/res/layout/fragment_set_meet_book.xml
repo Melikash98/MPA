@@ -11,7 +11,8 @@
         android:id="@+id/finally_page"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:visibility="gone">
+        android:visibility="gone"
+        android:paddingTop="70dp">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/bg_icon_banner"
