@@ -57,9 +57,6 @@ public class SetMeetBookFragment extends Fragment {
     private static final String USERS = "usersMAP";
     private static final String TIMEZONE = "Asia/Qatar";
 
-    private static final Class<?> AFTER_CONFIRM = HomeActivity.class;
-    private static final Class<?> AFTER_CANCEL = HomeActivity.class;
-
     private final int[] minutes = {15, 30, 60};
 
     private ConstraintLayout back, calenderPage, finallyPage;
@@ -277,7 +274,7 @@ public class SetMeetBookFragment extends Fragment {
             Log.d(TAG, "STEP3 local data cleared");
             if (!isAlive()) return;
             toast("Booking confirmed");
-            openActivity(AFTER_CONFIRM);
+            openHireMe();
         });
     }
 
@@ -312,7 +309,7 @@ public class SetMeetBookFragment extends Fragment {
         if (TextUtils.isEmpty(id)) {
             Log.d(TAG, "CANCEL nothing saved");
             store.clearAll();
-            openActivity(AFTER_CANCEL);
+            openHireMe();
             return;
         }
         busy = true;
@@ -332,7 +329,7 @@ public class SetMeetBookFragment extends Fragment {
             Log.d(TAG, "CANCEL OK, database and phone cleared");
             if (!isAlive()) return;
             toast("Temporary booking cancelled");
-            openActivity(AFTER_CANCEL);
+            openHireMe();
         });
     }
 
@@ -572,9 +569,9 @@ public class SetMeetBookFragment extends Fragment {
         Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show();
     }
 
-    private void openActivity(Class<?> target) {
-        Log.d(TAG, "NAVIGATE to " + target.getSimpleName());
-        Intent intent = new Intent(requireContext(), target);
+    private void openHireMe() {
+        Log.d(TAG, "NAVIGATE to HireMeActivity");
+        Intent intent = new Intent(requireContext(), HireMeActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         startActivity(intent);
         requireActivity().finish();
