@@ -143,4 +143,10 @@
     <string name="add_to_calender">Add To Calender</string>
     <string name="reschedule">Reschedule</string>
     <string name="cancel">Cancel booking</string>
+    <string name="text_tittle_detail_one">Tell Me About It</string>
+    <string name="text_tittle_detail_two">The More Detail,The Better The Quote</string>
+    <string name="text_tittle_detail_three">Project Tittle</string>
+    <string name="text_tittle_detail_four">Description</string>
+    <string name="text_tittle_detail_five">Features Needed</string>
+    <string name="text_tittle_detail_sex">Attach Files Or Wireframes</string>
 </resources>
