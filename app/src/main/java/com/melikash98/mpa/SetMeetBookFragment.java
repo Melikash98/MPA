@@ -152,7 +152,7 @@ public class SetMeetBookFragment extends Fragment {
                 saving = false;
                 updateSetButton();
                 if (task.isSuccessful()) {
-
+                    confirmBooking();
                     updateConfirmationUI();
                     showConfirmationPage();
 
@@ -167,13 +167,18 @@ public class SetMeetBookFragment extends Fragment {
     }
 
     private void showConfirmationPage() {
+        addToButton.setEnabled(true);
+        addNewButton.setEnabled(true);
+        cancelButton.setEnabled(true);
         calenderPage.setVisibility(View.GONE);
         finallyPage.setVisibility(View.VISIBLE);
 
         resetConfirmationAnimation();
 
         finallyPage.post(() -> {
-
+            addToButton.setEnabled(true);
+            addNewButton.setEnabled(true);
+            cancelButton.setEnabled(true);
             bannerIcon.animate()
                     .alpha(1f)
                     .scaleX(1f)
@@ -219,6 +224,7 @@ public class SetMeetBookFragment extends Fragment {
                 .setInterpolator(new DecelerateInterpolator())
                 .start();
     }
+
     private void resetConfirmationAnimation() {
         prepareView(bannerIcon, 0.4f, 0f, 0);
         View icon = bannerIcon.findViewById(
@@ -237,7 +243,7 @@ public class SetMeetBookFragment extends Fragment {
         prepareView(cancelButton, 0.95f, 0f, 18);
     }
 
-    private void prepareView( View bannerIcon, float scale, float alpha, float translationY) {
+    private void prepareView(View bannerIcon, float scale, float alpha, float translationY) {
         if (bannerIcon == null) return;
         bannerIcon.animate().cancel();
         bannerIcon.setScaleX(scale);
@@ -245,6 +251,7 @@ public class SetMeetBookFragment extends Fragment {
         bannerIcon.setAlpha(alpha);
         bannerIcon.setTranslationY(translationY);
     }
+
     private void showCalendarPage() {
 
         finallyPage.setVisibility(View.GONE);
@@ -253,6 +260,7 @@ public class SetMeetBookFragment extends Fragment {
 
         updateSetButton();
     }
+
     private void updateConfirmationUI() {
         dateCall.setText(dateCalender.getText());
         String[] parts = time.split(":");
@@ -279,6 +287,7 @@ public class SetMeetBookFragment extends Fragment {
         }
         selectDuration(selectedIndex);
     }
+
     private List<String> getTimeBlocks(String start, int duration) {
         List<String> blocks = new ArrayList<>();
         String[] parts = start.split(":");
@@ -288,13 +297,15 @@ public class SetMeetBookFragment extends Fragment {
         }
         return blocks;
     }
+
     private void confirmBooking() {
-        if (saving || pendingBookingId == null
-                || pendingBookingRef == null) {
+        Log.e(TAG, "1) CONFIRM saving=" + saving + " id=" + pendingBookingId);
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (saving || pendingBookingId == null || pendingBookingRef == null || user == null) {
+            Toast.makeText(requireContext(), "Stopped: saving=" + saving
+                    + " id=" + pendingBookingId, Toast.LENGTH_LONG).show();
             return;
         }
-        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-        if (user == null) return;
         String uid = user.getUid();
         String id = pendingBookingId;
         String bookingDate = date;
@@ -308,24 +319,22 @@ public class SetMeetBookFragment extends Fragment {
         addNewButton.setEnabled(false);
         cancelButton.setEnabled(false);
         timeSlots.startSaving();
-        availabilityRef.runTransaction(new Transaction.Handler() {
+        Toast.makeText(requireContext(), "Saving...", Toast.LENGTH_SHORT).show();
 
+        availabilityRef.runTransaction(new Transaction.Handler() {
             @NonNull
             @Override
             public Transaction.Result doTransaction(@NonNull MutableData currentData) {
                 for (String block : blocks) {
-                    if (currentData.child(block).getValue() != null) {
-                        return Transaction.abort();
-                    }
+                    if (currentData.child(block).getValue() != null) return Transaction.abort();
                 }
-                for (String block : blocks) {
-                    currentData.child(block).setValue(uid);
-                }
+                for (String block : blocks) currentData.child(block).setValue(id);
                 return Transaction.success(currentData);
             }
 
             @Override
             public void onComplete(@Nullable DatabaseError error, boolean committed, @NonNull DataSnapshot snapshot) {
+                Log.e(TAG, "2) committed=" + committed + " error=" + error);
                 if (error != null || !committed) {
                     saving = false;
                     if (!isAdded() || getView() == null) return;
@@ -333,20 +342,20 @@ public class SetMeetBookFragment extends Fragment {
                     addToButton.setEnabled(true);
                     addNewButton.setEnabled(true);
                     cancelButton.setEnabled(true);
-                    Toast.makeText(requireContext(), "This time is no longer available", Toast.LENGTH_LONG).show();
+                    String reason = error != null ? error.getMessage() : "Time already taken";
+                    Toast.makeText(requireContext(), reason, Toast.LENGTH_LONG).show();
                     timeSlots.show(date, duration);
                     return;
                 }
-                writeFinalBooking(root, availabilityRef, uid, user.getEmail(), id, bookingDate, start, duration, blocks);
+                writeFinalBooking(root, availabilityRef, uid, id, bookingDate, start, duration, blocks);
             }
         });
     }
 
-    private void writeFinalBooking(DatabaseReference root, DatabaseReference availabilityRef, String uid, String email, String id, String bookingDate, String start, int duration, List<String> blocks) {
+
+    private void writeFinalBooking(DatabaseReference root, DatabaseReference availabilityRef, String uid, String id, String bookingDate, String start, int duration, List<String> blocks) {
         Map<String, Object> booking = new HashMap<>();
         booking.put("id", id);
-        booking.put("uid", uid);
-        booking.put("email", email);
         booking.put("date", bookingDate);
         booking.put("start", start);
         booking.put("duration", duration);
@@ -354,35 +363,49 @@ public class SetMeetBookFragment extends Fragment {
         booking.put("status", "booked");
         booking.put("createdAt", ServerValue.TIMESTAMP);
         Map<String, Object> updates = new HashMap<>();
-        updates.put("portfolioApp/callBookings/" + id, booking);
-        updates.put("usersMAP/" + uid + "/callBookings/" + id, booking);
-        updates.put("portfolioApp/pendingCallBookings/" + uid + "/" + id, null);
-        root.updateChildren(updates).addOnCompleteListener(task -> {
-            if (task.isSuccessful()) {
-                pendingBookingId = null;
-                pendingBookingRef = null;
-                if (!isAdded() || getView() == null) return;
-                saving = false;
-                timeSlots.finishSaving(true);
-                addToButton.setEnabled(false);
-                addNewButton.setEnabled(false);
-                cancelButton.setEnabled(false);
-                Toast.makeText(requireContext(), "Booking confirmed", Toast.LENGTH_LONG).show();
-            } else {
-                Log.e(TAG, "Final booking failed", task.getException());
-                releaseAvailability(availabilityRef, uid, blocks
-                );
-            }
-        });
+        String globalPath = "portfolioApp/callBookings/" + id;
+        String userPath = "usersMAP/" + uid + "/callBookings/" + id;
+        String pendingPath = "portfolioApp/pendingCallBookings/" + uid + "/" + id;
+        updates.put(globalPath, booking);
+        updates.put(userPath, booking);
+        updates.put(pendingPath, null);
+        Log.d(TAG, "Final booking started");
+        Log.d(TAG, "Booking ID: " + id);
+        Log.d(TAG, "User path: " + userPath);
+        Log.d(TAG, "Global path: " + globalPath);
+        root.updateChildren(updates)
+                .addOnCompleteListener(task -> {
+                    if (!task.isSuccessful()) {
+                        Exception exception = task.getException();
+                        Log.e(TAG, "Final booking update failed", exception);
+                        if (exception != null) {
+                            Log.e(TAG, "Firebase error: " + exception.getMessage());
+                        }
+                        releaseAvailability(availabilityRef, id, blocks);
+                        return;
+                    }
+                    pendingBookingId = null;
+                    pendingBookingRef = null;
+                    if (!isAdded() || getView() == null) {
+                        return;
+                    }
+                    saving = false;
+                    updateConfirmationUI();
+                    showConfirmationPage();
+                    timeSlots.finishSaving(true);
+                    Toast.makeText(requireContext(), "Booking confirmed", Toast.LENGTH_LONG).show();
+                    Log.d(TAG, "Booking successfully saved: " + id);
+                });
     }
-    private void releaseAvailability(DatabaseReference ref, String uid, List<String> blocks) {
+
+    private void releaseAvailability(DatabaseReference ref, String bookingId, List<String> blocks) {
         ref.runTransaction(new Transaction.Handler() {
             @NonNull
             @Override
             public Transaction.Result doTransaction(@NonNull MutableData currentData) {
                 for (String block : blocks) {
-                    String currentUid = currentData.child(block).getValue(String.class);
-                    if (uid.equals(currentUid)) {
+                    String currentBookingId = currentData.child(block).getValue(String.class);
+                    if (bookingId.equals(currentBookingId)) {
                         currentData.child(block).setValue(null);
                     }
                 }
@@ -390,7 +413,9 @@ public class SetMeetBookFragment extends Fragment {
             }
             @Override
             public void onComplete(@Nullable DatabaseError error, boolean committed, @NonNull DataSnapshot snapshot) {
-                if (!isAdded() || getView() == null) return;
+                if (!isAdded() || getView() == null) {
+                    return;
+                }
                 saving = false;
                 timeSlots.finishSaving(false);
                 addToButton.setEnabled(true);
@@ -400,6 +425,7 @@ public class SetMeetBookFragment extends Fragment {
             }
         });
     }
+
     private void cancelPendingBooking() {
         if (saving) return;
         if (pendingBookingRef == null) {
@@ -429,6 +455,7 @@ public class SetMeetBookFragment extends Fragment {
                     }
                 });
     }
+
     private void resetSelection() {
         Calendar today = Calendar.getInstance();
         today.set(Calendar.HOUR_OF_DAY, 0);
@@ -444,6 +471,7 @@ public class SetMeetBookFragment extends Fragment {
         selectDuration(0);
         updateSetButton();
     }
+
     private void selectDuration(int index) {
         selectedIndex = index;
         for (int i = 0; i < btn.length; i++) {
@@ -499,7 +527,6 @@ public class SetMeetBookFragment extends Fragment {
             dateCalender.setText(showFormat.format(clicked.getTime()));
             time = null;
             updateSetButton();
-            showTimes();
             showTimes();
         });
     }
