@@ -9,6 +9,8 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.applandeo.materialcalendarview.CalendarDay;
 import com.applandeo.materialcalendarview.CalendarView;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
@@ -24,6 +26,8 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.OvershootInterpolator;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -38,16 +42,29 @@ import java.util.Map;
 public class SetMeetBookFragment extends Fragment {
     private static final String TAG = "SetMeetBook";
 
-    private ConstraintLayout back,calenderPage,finallyPage;
+    private ConstraintLayout back, calenderPage, finallyPage;
     private AppCompatButton[] btn;
     private final int[] minutes = {15, 30, 60};
     private int selectedIndex = 0;
     private String min, date, time;
     private boolean saving;
     private CalendarView calendar;
-    private TextView dateCalender,dateCall,timeCall;
+    private TextView dateCalender, dateCall, timeCall;
     private TimeSlotsView timeSlots;
     private AppCompatButton setBtn;
+    private ConstraintLayout sectionCard;
+    private ConstraintLayout bannerIcon;
+    private ConstraintLayout titleSection;
+    private ConstraintLayout dateCard;
+    private ConstraintLayout videoCard;
+    private ConstraintLayout personCard;
+    private AppCompatButton addToButton;
+    private AppCompatButton addNewButton;
+    private TextView cancelButton;
+    private String pendingBookingId;
+    private DatabaseReference pendingBookingRef;
+    private FirebaseUser user;
+    private FirebaseDatabase database;
 
     public SetMeetBookFragment() {
     }
@@ -64,11 +81,21 @@ public class SetMeetBookFragment extends Fragment {
         findID(view);
         saving = false;
         time = null;
-
+        user = FirebaseAuth.getInstance().getCurrentUser();
         back.setOnClickListener(v ->
                 requireActivity().getOnBackPressedDispatcher().onBackPressed());
-        setBtn.setOnClickListener(v -> saveMeeting());
-
+        setBtn.setOnClickListener(v -> {
+            savePendingBooking(user);
+        });
+        addToButton.setOnClickListener(v -> {
+            confirmBooking();
+        });
+        addNewButton.setOnClickListener(v -> {
+            showCalendarPage();
+        });
+        cancelButton.setOnClickListener(v -> {
+            cancelPendingBooking();
+        });
         timeSlots.setOnTimeSelectedListener(selected -> {
             time = selected;
             updateSetButton();
@@ -77,6 +104,154 @@ public class SetMeetBookFragment extends Fragment {
         setupCalendar();
         setupDurationButtons();
         updateSetButton();
+    }
+
+    private void savePendingBooking(FirebaseUser user) {
+        if (saving || TextUtils.isEmpty(date) || TextUtils.isEmpty(time) || TextUtils.isEmpty(min)) {
+            return;
+        }
+        if (user == null) {
+            Toast.makeText(requireContext(), "Please sign in first", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        DatabaseReference reference = FirebaseDatabase.getInstance().getReference();
+        boolean isNew = TextUtils.isEmpty(pendingBookingId);
+        if (isNew) {
+            pendingBookingId = reference.child("portfolioApp/pendingCallBookings").child(user.getUid()).push().getKey();
+        }
+        if (pendingBookingId == null) {
+            pendingBookingRef = reference.child("portfolioApp/pendingCallBookings").child(user.getUid()).child(pendingBookingId);
+        }
+        Map<String, Object> map = new HashMap<>();
+        map.put("id", pendingBookingId);
+        map.put("uid", user.getUid());
+        map.put("email", user.getEmail());
+        map.put("date", date);
+        map.put("start", time);
+        map.put("duration", minutes[selectedIndex]);
+        map.put("timezone", "Asia/Qatar");
+        map.put("status", "pending");
+        map.put("updatedAt", ServerValue.TIMESTAMP);
+        if (isNew) {
+            map.put("createdAt", ServerValue.TIMESTAMP);
+        }
+        saving = true;
+        updateSetButton();
+        pendingBookingRef.updateChildren(map).addOnCompleteListener(new OnCompleteListener<Void>() {
+            @Override
+            public void onComplete(@NonNull Task<Void> task) {
+                if (!isAdded() || getView() == null) {
+                    return;
+                }
+                if (task.isSuccessful()) {
+
+                    updateConfirmationUI();
+                    showConfirmationPage();
+
+                } else {
+                    Log.e(TAG, "Pending booking failed", task.getException());
+
+                    Toast.makeText(requireContext(), "Could not save temporary booking", Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+
+    }
+
+    private void showConfirmationPage() {
+        calenderPage.setVisibility(View.GONE);
+        finallyPage.setVisibility(View.VISIBLE);
+
+        resetConfirmationAnimation();
+
+        finallyPage.post(() -> {
+
+            bannerIcon.animate()
+                    .alpha(1f)
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .setDuration(400)
+                    .setInterpolator(new OvershootInterpolator(1.2f))
+                    .start();
+
+            View icon = bannerIcon.findViewById(
+                    R.id.icon_meet_banner
+            );
+
+            if (icon != null) {
+                icon.animate()
+                        .alpha(1f)
+                        .scaleX(1f)
+                        .scaleY(1f)
+                        .setStartDelay(100)
+                        .setDuration(350)
+                        .setInterpolator(new OvershootInterpolator())
+                        .start();
+            }
+            animateItem(titleSection, 150, 300, -15);
+            animateItem(sectionCard, 250, 400, 0);
+            animateItem(dateCard, 450, 300, -25);
+            animateItem(videoCard, 570, 300, -25);
+            animateItem(personCard, 690, 300, -25);
+            animateItem(addToButton, 820, 300, 18);
+            animateItem(addNewButton, 910, 300, 18);
+            animateItem(cancelButton, 1000, 300, 18);
+        });
+    }
+
+    private void animateItem(View view, long delay, long duration, float translationY) {
+        if (view == null) return;
+        view.animate()
+                .alpha(1f)
+                .scaleX(1f)
+                .scaleY(1f)
+                .translationY(0f)
+                .setStartDelay(delay)
+                .setDuration(duration)
+                .setInterpolator(new DecelerateInterpolator())
+                .start();
+    }
+    private void resetConfirmationAnimation() {
+        prepareView(bannerIcon, 0.4f, 0f, 0);
+        View icon = bannerIcon.findViewById(
+                R.id.icon_meet_banner
+        );
+        if (icon != null) {
+            prepareView(icon, 0.5f, 0f, 0);
+        }
+        prepareView(titleSection, 0.95f, 0f, -15);
+        prepareView(sectionCard, 0.90f, 0f, 0);
+        prepareView(dateCard, 0.95f, 0f, -25);
+        prepareView(videoCard, 0.95f, 0f, -25);
+        prepareView(personCard, 0.95f, 0f, -25);
+        prepareView(addToButton, 0.95f, 0f, 18);
+        prepareView(addNewButton, 0.95f, 0f, 18);
+        prepareView(cancelButton, 0.95f, 0f, 18);
+    }
+
+    private void prepareView( View bannerIcon, float scale, float alpha, float translationY) {
+        if (bannerIcon == null) return;
+        bannerIcon.animate().cancel();
+        bannerIcon.setScaleX(scale);
+        bannerIcon.setScaleY(scale);
+        bannerIcon.setAlpha(alpha);
+        bannerIcon.setTranslationY(translationY);
+    }
+    private void showCalendarPage() {
+
+        finallyPage.setVisibility(View.GONE);
+
+        calenderPage.setVisibility(View.VISIBLE);
+
+        updateSetButton();
+    }
+    private void updateConfirmationUI() {
+        dateCall.setText(dateCalender.getText());
+        String[] parts = time.split(":");
+        int startMinutes = Integer.parseInt(parts[0]) * 60 + Integer.parseInt(parts[1]);
+        int endMinutes = startMinutes + minutes[selectedIndex];
+        String endTime = String.format(Locale.US, "%02d:%02d", (endMinutes / 60) % 24, endMinutes % 60);
+        timeCall.setText(time + " - " + endTime);
     }
 
     private void updateSetButton() {
@@ -88,68 +263,6 @@ public class SetMeetBookFragment extends Fragment {
         setBtn.setEnabled(ready && !saving);
     }
 
-    private void saveMeeting() {
-        if (TextUtils.isEmpty(date) || TextUtils.isEmpty(time)) return;
-
-        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-        if (user == null) {
-            Toast.makeText(requireContext(), "Please sign in first", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        // Local copies: the fields change as soon as the slot turns gray
-        String uid = user.getUid();
-        String day = date;
-        String start = time;
-        int duration = minutes[selectedIndex];
-
-        DatabaseReference root = FirebaseDatabase.getInstance().getReference();
-        String id = root.child("portfolioApp/callBookings").push().getKey();
-
-        Map<String, Object> booking = new HashMap<>();
-        booking.put("id", id);
-        booking.put("uid", uid);
-        booking.put("email", user.getEmail());
-        booking.put("date", day);
-        booking.put("start", start);
-        booking.put("duration", duration);
-        booking.put("timezone", "Asia/Qatar");
-        booking.put("status", "booked");
-        booking.put("createdAt", ServerValue.TIMESTAMP);
-
-        Map<String, Object> updates = new HashMap<>();
-        updates.put("portfolioApp/callBookings/" + id, booking);
-        updates.put("usersMAP/" + uid + "/callBookings/" + id, booking);
-
-        // Lock every 15-minute block that this meeting covers
-        String[] parts = start.split(":");
-        int from = Integer.parseInt(parts[0]) * 60 + Integer.parseInt(parts[1]);
-        for (int m = from; m < from + duration; m += 15) {
-            String block = String.format(Locale.US, "%02d:%02d", m / 60, m % 60);
-            updates.put("portfolioApp/availability/" + day + "/" + block, uid);
-        }
-
-        saving = true;
-        timeSlots.startSaving();
-        updateSetButton();
-
-        // All paths are written together, or none of them
-        root.updateChildren(updates).addOnCompleteListener(task -> {
-            saving = false;
-            if (!isAdded() || getView() == null) return;
-            timeSlots.finishSaving(task.isSuccessful());
-            updateSetButton();
-
-            if (task.isSuccessful()) {
-                Toast.makeText(requireContext(), "Booked: " + day + " " + start,
-                        Toast.LENGTH_LONG).show();
-            } else {
-                Log.e(TAG, "Booking failed", task.getException());
-                Toast.makeText(requireContext(), "Not saved, please try again",
-                        Toast.LENGTH_LONG).show();
-            }
-        });
-    }
 
     private void setupDurationButtons() {
         for (int i = 0; i < btn.length; i++) {
@@ -225,9 +338,22 @@ public class SetMeetBookFragment extends Fragment {
         dateCalender = view.findViewById(R.id.date_calender);
         timeSlots = view.findViewById(R.id.section_clock);
         setBtn = view.findViewById(R.id.setBooking);
-        calenderPage= view.findViewById(R.id.calender_page);
-        finallyPage=view.findViewById(R.id.finally_page);
-        timeCall=view.findViewById(R.id.time_text);
-        dateCall =view.findViewById(R.id.date_text);
+        calenderPage = view.findViewById(R.id.calender_page);
+        finallyPage = view.findViewById(R.id.finally_page);
+        timeCall = view.findViewById(R.id.time_text);
+        dateCall = view.findViewById(R.id.date_text);
+        bannerIcon = view.findViewById(R.id.bg_icon_banner);
+
+        titleSection = view.findViewById(
+                R.id.section_text_titte_banner
+        );
+
+        sectionCard = view.findViewById(R.id.section_card);
+        dateCard = view.findViewById(R.id.dateCard);
+        videoCard = view.findViewById(R.id.vedioCard);
+        personCard = view.findViewById(R.id.personCard);
+        addToButton = view.findViewById(R.id.add_toBtn);
+        addNewButton = view.findViewById(R.id.add_newBtn);
+        cancelButton = view.findViewById(R.id.cancel_btn);
     }
 }

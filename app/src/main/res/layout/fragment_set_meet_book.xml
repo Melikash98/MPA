@@ -11,7 +11,7 @@
         android:id="@+id/finally_page"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:visibility="visible">
+        android:visibility="gone">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/bg_icon_banner"
@@ -26,6 +26,7 @@
             app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
+                android:id="@+id/icon_meet_banner"
                 android:layout_width="35dp"
                 android:layout_height="35dp"
                 android:src="@drawable/ic_calender_meet"
@@ -232,6 +233,7 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/personCard"
                     android:layout_width="300dp"
                     android:layout_height="50dp"
                     android:layout_gravity="center_vertical"
@@ -362,7 +364,7 @@
         android:id="@+id/calender_page"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:visibility="gone">
+        android:visibility="visible">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/back_book_activity"
