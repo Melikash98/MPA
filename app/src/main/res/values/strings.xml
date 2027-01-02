@@ -138,4 +138,9 @@
     <string name="text_banner_one">You`re Booked</string>
     <string name="text_banner_two">A Confirmation Was Sent To Your Email </string>
     <string name="send_link">Link Sent By Email</string>
+    <string name="with_me">With Melika Shooryabi</string>
+    <string name="with_des">Free 30-min Consultation</string>
+    <string name="add_to_calender">Add To Calender</string>
+    <string name="reschedule">Reschedule</string>
+    <string name="cancel">Cancel booking</string>
 </resources>

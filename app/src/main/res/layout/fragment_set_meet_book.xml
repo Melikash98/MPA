@@ -81,6 +81,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/section_card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="50dp"
@@ -94,9 +95,9 @@
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:orientation="vertical"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                android:orientation="vertical"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
@@ -104,8 +105,8 @@
                     android:id="@+id/dateCard"
                     android:layout_width="300dp"
                     android:layout_height="50dp"
-                    android:layout_marginTop="10dp"
-                    android:layout_gravity="center_vertical">
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginTop="10dp">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/bg_icon_cal"
@@ -128,45 +129,50 @@
                             app:layout_constraintTop_toTopOf="parent"
                             tools:ignore="UseAppTint" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
+
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
                         android:gravity="start"
                         android:orientation="vertical"
-                        android:layout_marginStart="10dp"
                         app:layout_constraintBottom_toBottomOf="@id/bg_icon_cal"
                         app:layout_constraintStart_toEndOf="@id/bg_icon_cal"
                         app:layout_constraintTop_toTopOf="@id/bg_icon_cal">
+
                         <TextView
                             android:id="@+id/date_text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/body_entry_font"
                             android:text="DateClender"
+                            android:textAlignment="center"
+                            android:textAllCaps="false"
                             android:textColor="@color/white"
                             android:textFontWeight="600"
-                            android:textAlignment="center"
-                            android:textAllCaps="false"
-                            android:textSize="18sp"
-                            android:fontFamily="@font/body_entry_font"/>
+                            android:textSize="18sp" />
+
                         <TextView
+                            android:id="@+id/time_text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="15:30 - 16:00"
-                            android:textColor="@color/gray"
-                            android:textFontWeight="400"
                             android:alpha="0.4"
+                            android:fontFamily="@font/body_entry_font"
+                            android:text="15:30 - 16:00"
                             android:textAlignment="center"
                             android:textAllCaps="false"
-                            android:textSize="12sp"
-                            android:fontFamily="@font/body_entry_font"/>
+                            android:textColor="@color/gray"
+                            android:textFontWeight="400"
+                            android:textSize="12sp" />
                     </LinearLayout>
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/vedioCard"
                     android:layout_width="300dp"
                     android:layout_height="50dp"
-                    android:layout_marginTop="20dp"
-                    android:layout_gravity="center_vertical">
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginTop="20dp">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/bg_icon_vedio"
@@ -189,46 +195,51 @@
                             app:layout_constraintTop_toTopOf="parent"
                             tools:ignore="UseAppTint" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
+
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
                         android:gravity="start"
                         android:orientation="vertical"
-                        android:layout_marginStart="10dp"
                         app:layout_constraintBottom_toBottomOf="@id/bg_icon_vedio"
                         app:layout_constraintStart_toEndOf="@id/bg_icon_vedio"
                         app:layout_constraintTop_toTopOf="@id/bg_icon_vedio">
+
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/body_entry_font"
                             android:text="Google Meet"
+                            android:textAlignment="center"
+                            android:textAllCaps="false"
                             android:textColor="@color/white"
                             android:textFontWeight="600"
-                            android:textAlignment="center"
-                            android:textAllCaps="false"
-                            android:textSize="18sp"
-                            android:fontFamily="@font/body_entry_font"/>
+                            android:textSize="18sp" />
+
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/send_link"
-                            android:textColor="@color/gray"
-                            android:textFontWeight="400"
                             android:alpha="0.4"
+                            android:fontFamily="@font/subtittle_entry_font"
+                            android:text="@string/send_link"
                             android:textAlignment="center"
                             android:textAllCaps="false"
-                            android:textSize="12sp"
-                            android:fontFamily="@font/subtittle_entry_font"/>
+                            android:textColor="@color/gray"
+                            android:textFontWeight="400"
+                            android:textSize="12sp" />
                     </LinearLayout>
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="300dp"
                     android:layout_height="50dp"
+                    android:layout_gravity="center_vertical"
                     android:layout_marginTop="20dp"
-                    android:layout_gravity="center_vertical">
+                    android:layout_marginBottom="20dp">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
-                        android:id="@+id/bg_icon_cal"
+                        android:id="@+id/bg_icon_call"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
                         android:layout_marginStart="30dp"
@@ -240,7 +251,7 @@
                         <ImageView
                             android:layout_width="22dp"
                             android:layout_height="22dp"
-                            android:src="@drawable/ic_calender_meet"
+                            android:src="@drawable/me"
                             android:tint="@color/gold"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
@@ -248,42 +259,103 @@
                             app:layout_constraintTop_toTopOf="parent"
                             tools:ignore="UseAppTint" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
+
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
                         android:gravity="start"
                         android:orientation="vertical"
-                        android:layout_marginStart="10dp"
-                        app:layout_constraintBottom_toBottomOf="@id/bg_icon_cal"
-                        app:layout_constraintStart_toEndOf="@id/bg_icon_cal"
-                        app:layout_constraintTop_toTopOf="@id/bg_icon_cal">
+                        app:layout_constraintBottom_toBottomOf="@id/bg_icon_call"
+                        app:layout_constraintStart_toEndOf="@id/bg_icon_call"
+                        app:layout_constraintTop_toTopOf="@id/bg_icon_call">
+
                         <TextView
-                            android:id="@+id/date_text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="DateClender"
+                            android:fontFamily="@font/body_entry_font"
+                            android:text="@string/with_me"
+                            android:textAlignment="center"
+                            android:textAllCaps="false"
                             android:textColor="@color/white"
                             android:textFontWeight="600"
-                            android:textAlignment="center"
-                            android:textAllCaps="false"
-                            android:textSize="18sp"
-                            android:fontFamily="@font/body_entry_font"/>
+                            android:textSize="18sp" />
+
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="15:30 - 16:00"
-                            android:textColor="@color/gray"
-                            android:textFontWeight="400"
                             android:alpha="0.4"
+                            android:fontFamily="@font/body_entry_font"
+                            android:text="@string/with_des"
                             android:textAlignment="center"
                             android:textAllCaps="false"
-                            android:textSize="12sp"
-                            android:fontFamily="@font/body_entry_font"/>
+                            android:textColor="@color/gray"
+                            android:textFontWeight="400"
+                            android:textSize="12sp" />
                     </LinearLayout>
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </LinearLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/add_toBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="60dp"
+            android:layout_marginTop="30dp"
+            android:layout_marginEnd="60dp"
+            android:background="@drawable/bg_gold_btn"
+            android:drawableStart="@drawable/ic_calender_meet"
+            android:drawablePadding="-60dp"
+            android:drawableTint="@color/bg_color"
+            android:fontFamily="@font/body_entry_font"
+            android:paddingStart="70dp"
+            android:text="@string/add_to_calender"
+            android:textAlignment="center"
+            android:textAllCaps="false"
+            android:textColor="@color/bg_color"
+            android:textFontWeight="700"
+            android:textSize="18sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/section_card" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/add_newBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="60dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="60dp"
+            android:background="@drawable/bg_gold_border_btn"
+            android:fontFamily="@font/body_entry_font"
+            android:text="@string/reschedule"
+            android:textAlignment="center"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textFontWeight="700"
+            android:textSize="18sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/add_toBtn" />
+
+        <TextView
+            android:id="@+id/cancel_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/body_entry_font"
+            android:text="@string/cancel"
+            android:textAlignment="center"
+            android:textAllCaps="false"
+            android:textColor="@color/red_light"
+            android:textFontWeight="700"
+            android:textSize="18sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/add_newBtn" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout

@@ -45,7 +45,7 @@ public class SetMeetBookFragment extends Fragment {
     private String min, date, time;
     private boolean saving;
     private CalendarView calendar;
-    private TextView dateCalender;
+    private TextView dateCalender,dateCall,timeCall;
     private TimeSlotsView timeSlots;
     private AppCompatButton setBtn;
 
@@ -227,5 +227,7 @@ public class SetMeetBookFragment extends Fragment {
         setBtn = view.findViewById(R.id.setBooking);
         calenderPage= view.findViewById(R.id.calender_page);
         finallyPage=view.findViewById(R.id.finally_page);
+        timeCall=view.findViewById(R.id.time_text);
+        dateCall =view.findViewById(R.id.date_text);
     }
 }
