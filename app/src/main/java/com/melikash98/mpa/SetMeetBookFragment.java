@@ -54,6 +54,7 @@ public class SetMeetBookFragment extends Fragment {
     private static final String AVAILABILITY = "portfolioApp/availability";
     private static final String USERS = "usersMAP";
     private static final String TIMEZONE = "Asia/Qatar";
+    private static final float ANIMATION_SPEED = 1.6f;
 
     private final int[] minutes = {15, 30, 60};
 
@@ -64,6 +65,7 @@ public class SetMeetBookFragment extends Fragment {
     private TextView dateCalender, dateCall, timeCall, cancelButton;
     private CalendarView calendar;
     private TimeSlotsView timeSlots;
+    private View loading;
 
     private PendingBookingStore store;
     private int selectedIndex = 0;
@@ -147,11 +149,11 @@ public class SetMeetBookFragment extends Fragment {
         map.put("updatedAt", ServerValue.TIMESTAMP);
         if (isNew) map.put("createdAt", ServerValue.TIMESTAMP);
 
-        busy = true;
+        setBusy(true);
         updateSetButton();
         Log.d(TAG, "STEP1 " + (isNew ? "creating " : "updating ") + PENDING + "/" + id);
         root().child(PENDING).child(id).updateChildren(map).addOnCompleteListener(task -> {
-            busy = false;
+            setBusy(false);
             if (!task.isSuccessful()) {
                 Log.e(TAG, "STEP1 FAILED", task.getException());
                 if (isNew) store.clearAll();
@@ -202,7 +204,7 @@ public class SetMeetBookFragment extends Fragment {
         }
 
         List<String> blocks = getTimeBlocks(start, duration);
-        busy = true;
+        setBusy(true);
         setConfirmationButtonsEnabled(false);
         Log.d(TAG, "STEP2 locking " + blocks + " on " + bookingDate);
 
@@ -227,7 +229,7 @@ public class SetMeetBookFragment extends Fragment {
                     writeFinalBooking(user, id, bookingDate, start, duration, blocks);
                     return;
                 }
-                busy = false;
+                setBusy(false);
                 if (!isAlive()) return;
                 setConfirmationButtonsEnabled(true);
                 if (error != null) {
@@ -261,7 +263,7 @@ public class SetMeetBookFragment extends Fragment {
             if (!task.isSuccessful()) {
                 Log.e(TAG, "STEP3 FAILED", task.getException());
                 releaseSlots(bookingDate, id, blocks);
-                busy = false;
+                setBusy(false);
                 if (!isAlive()) return;
                 setConfirmationButtonsEnabled(true);
                 toast("Booking was not saved, try again");
@@ -310,11 +312,11 @@ public class SetMeetBookFragment extends Fragment {
             openHireMe();
             return;
         }
-        busy = true;
+        setBusy(true);
         setConfirmationButtonsEnabled(false);
         Log.d(TAG, "CANCEL deleting " + PENDING + "/" + id);
         root().child(PENDING).child(id).removeValue().addOnCompleteListener(task -> {
-            busy = false;
+            setBusy(false);
             if (!task.isSuccessful()) {
                 Log.e(TAG, "CANCEL FAILED", task.getException());
                 if (!isAlive()) return;
@@ -360,10 +362,10 @@ public class SetMeetBookFragment extends Fragment {
         selectDuration(index);
         showConfirmationPage();
 
-        busy = true;
+        setBusy(true);
         setConfirmationButtonsEnabled(false);
         root().child(BOOKINGS).child(store.getId()).get().addOnCompleteListener(task -> {
-            busy = false;
+            setBusy(false);
             boolean booked = task.isSuccessful() && task.getResult().exists();
             if (booked) {
                 Log.d(TAG, "RESTORE already booked, clearing phone");
@@ -396,7 +398,7 @@ public class SetMeetBookFragment extends Fragment {
                     .alpha(1f)
                     .scaleX(1f)
                     .scaleY(1f)
-                    .setDuration(400)
+                    .setDuration(slow(400))
                     .setInterpolator(new OvershootInterpolator(1.2f))
                     .start();
 
@@ -406,8 +408,8 @@ public class SetMeetBookFragment extends Fragment {
                         .alpha(1f)
                         .scaleX(1f)
                         .scaleY(1f)
-                        .setStartDelay(100)
-                        .setDuration(350)
+                        .setStartDelay(slow(100))
+                        .setDuration(slow(350))
                         .setInterpolator(new OvershootInterpolator())
                         .start();
             }
@@ -436,10 +438,14 @@ public class SetMeetBookFragment extends Fragment {
                 .scaleX(1f)
                 .scaleY(1f)
                 .translationY(0f)
-                .setStartDelay(delay)
-                .setDuration(duration)
+                .setStartDelay(slow(delay))
+                .setDuration(slow(duration))
                 .setInterpolator(new DecelerateInterpolator())
                 .start();
+    }
+
+    private static long slow(long millis) {
+        return (long) (millis * ANIMATION_SPEED);
     }
 
     private void resetConfirmationAnimation() {
@@ -533,6 +539,11 @@ public class SetMeetBookFragment extends Fragment {
         boolean ready = !TextUtils.isEmpty(date) && !TextUtils.isEmpty(time);
         setBtn.setBackgroundResource(ready ? R.drawable.bg_gold_btn : R.drawable.bg_status);
         setBtn.setEnabled(ready && !busy);
+    }
+
+    private void setBusy(boolean value) {
+        busy = value;
+        loading.setVisibility(value ? View.VISIBLE : View.GONE);
     }
 
     private void setConfirmationButtonsEnabled(boolean enabled) {
@@ -642,5 +653,6 @@ public class SetMeetBookFragment extends Fragment {
         addToButton = view.findViewById(R.id.add_toBtn);
         addNewButton = view.findViewById(R.id.add_newBtn);
         cancelButton = view.findViewById(R.id.cancel_btn);
+        loading = view.findViewById(R.id.loading_view);
     }
 }
